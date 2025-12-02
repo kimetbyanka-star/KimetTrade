@@ -1,5 +1,7 @@
 <?php
-
+/*
+ * Класс для обработки задание для парсинга списка новостей РБК
+ */
 namespace Kimet\Trade\Tasks\WWW\Rbk;
 
 use Kimet\Trade\Parsers\WWW\Rbk\RbkDetailParser;
@@ -14,6 +16,8 @@ class RbkParserListTask extends BaseTask
 
     public  function execute(): bool
     {
+        $app = Application::getInstance();
+
         $url = $this->getParam('url');
         $platform = $this->getParam('platform');
         $parserClass = $this->getParam('parser');
@@ -27,7 +31,7 @@ class RbkParserListTask extends BaseTask
             $parser = new $parserClass($urlJson);
             $returnData = $parser->execute();
 
-            if($returnData) {
+            if($returnData && isset($returnData["items"])) {
 
                 foreach($returnData["items"] as $item) {
 
@@ -44,6 +48,18 @@ class RbkParserListTask extends BaseTask
 
                     $this->queueTask(Application::getQueuesBrokerExchange('news'), $type, $data, false, false);
                 }
+
+            } else {
+
+                $app->getLogger()->error("Empty RBK list news", [
+                    'url' => $url,
+                    'platform' => $platform,
+                    'parserClass' => $parserClass,
+                    'ticker' => $ticker,
+                    'tags' => $tags,
+                    'urlJson' => $urlJson,
+                    'response' => $returnData
+                ]);
             }
         }
 

@@ -26,7 +26,7 @@ class EstimationInitTask extends BaseTask
          *    2.1. Если есть, то реинициализуем вопрос с новой датой, старый закрываем с ошибкой
          *    2.2. Если нет, то создаем новый вопрос
          */
-        if(!$this->existUnprocessedTasks('-30 minutes')) {
+        if(!$this->existUnprocessedTasks('-5 minutes')) {
 
             if($this->existUnprocessedTasks()) {
 

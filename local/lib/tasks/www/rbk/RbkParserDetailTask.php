@@ -2,6 +2,7 @@
 
 namespace Kimet\Trade\Tasks\WWW\Rbk;
 
+use Kimet\Trade\Application;
 use Kimet\Trade\Tasks\BaseTask;
 use Bitrix\Iblock\ORM\PropertyValue;
 
@@ -11,6 +12,8 @@ class RbkParserDetailTask extends BaseTask
 
     public  function execute(): bool
     {
+        $app = Application::getInstance();
+
         $url = $this->getParam('fronturl');
         $platform = $this->getParam('platform');
         $parserClass = $this->getParam('parser');
@@ -40,30 +43,44 @@ class RbkParserDetailTask extends BaseTask
                 $parser = new $parserClass($url);
                 $returnData = $parser->execute();
 
-                $news = new \Bitrix\Iblock\Elements\EO_ElementNews;
-                $news->setName($this->getParam('title'));
-                $news->setXmlId($xmlId);
+                if($returnData && isset($returnData["content"])) {
 
-                $datetime = \Bitrix\Main\Type\DateTime::createFromTimestamp($this->getParam("publish_date_t"));
-                $news->setActiveFrom($datetime);
+                    $news = new \Bitrix\Iblock\Elements\EO_ElementNews;
+                    $news->setName($this->getParam('title'));
+                    $news->setXmlId($xmlId);
 
-                $picture = $this->getParam('picture');
-                if ($picture) {
+                    $datetime = \Bitrix\Main\Type\DateTime::createFromTimestamp($this->getParam("publish_date_t"));
+                    $news->setActiveFrom($datetime);
 
-                    $pictureData = \CFile::MakeFileArray($picture);
-                    $fId = \CFile::SaveFile($pictureData, "main");
-                    $news->setDetailPicture($fId);
-                }
+                    $picture = $this->getParam('picture');
+                    if ($picture) {
 
-                $news->setDetailText($returnData["content"]);
-                $news->setDetailTextType("html");
-                $news->setUrl($url);
-                $news->setContentPlatform($platformObject->getId());
+                        $pictureData = \CFile::MakeFileArray($picture);
+                        $fId = \CFile::SaveFile($pictureData, "main");
+                        $news->setDetailPicture($fId);
+                    }
 
-                if ($news->save()) {
+                    $news->setDetailText($returnData["content"]);
+                    $news->setDetailTextType("html");
+                    $news->setUrl($url);
+                    $news->setContentPlatform($platformObject->getId());
 
-                    $news->addToTicker($tickerObject->getId());
-                    $news->save();
+                    if ($news->save()) {
+
+                        $news->addToTicker($tickerObject->getId());
+                        $news->save();
+                    }
+
+                } else {
+
+                    $app->getLogger()->error("Empty RBK detail news", [
+                        'url' => $url,
+                        'platform' => $platform,
+                        'parserClass' => $parserClass,
+                        'ticker' => $ticker,
+                        'tags' => $tags,
+                        'response' => $returnData
+                    ]);
                 }
             }
 

@@ -1,5 +1,7 @@
 <?php
-
+/*
+ * Инициализация задания в очередь, которое инициализирует парсеры новостей РБК
+ */
 namespace Kimet\Trade\Tasks\WWW\Rbk;
 
 use Kimet\Trade\Tasks\BaseTask;

@@ -229,6 +229,17 @@ abstract class BaseTask
         return self::getTasksEntityClass()::add($fields);
     }
 
+    protected function sendMessageInBot(string $message, int $chatId) {
+
+        $app = \Kimet\Trade\Application::getInstance();
+        $bot = $app->getNutgramInstance();
+
+        $bot->sendMessage(
+            text: $message,
+            chat_id: $chatId
+        );
+    }
+
     protected function sendMessageInBotYN(string $message, int $chatId, string $questionPrefix) {
 
         $app = \Kimet\Trade\Application::getInstance();
@@ -243,6 +254,20 @@ abstract class BaseTask
                     InlineKeyboardButton::make('Нет', callback_data: $questionPrefix . ':no')
                 )
         );
+    }
+
+    protected function sendMessageInBotManagers(string $message) {
+
+        $userIds = \Kimet\Trade\Bots\Telegram\Helpers\Bot::getManageUserIds();
+        foreach ($userIds as $userId) {
+
+            $chatId = \Kimet\Trade\Bots\Telegram\Helpers\Bot::getChatId($userId);
+
+            $this->sendMessageInBot(
+                message: $message,
+                chatId: $chatId
+            );
+        }
     }
 
     protected function sendMessageInBotYN2Managers(string $message, $task) {
