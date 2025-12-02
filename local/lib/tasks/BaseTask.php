@@ -138,7 +138,7 @@ abstract class BaseTask
         if($nowOld) {
 
             $formDatetime->add($nowOld);
-            $filter['>UF_DATETIME_INIT'] = $formDatetime;
+            $filter['<UF_DATETIME_INIT'] = $formDatetime;
         }
 
         $existActiveQuestions = self::getTasksEntityClass()::getList([

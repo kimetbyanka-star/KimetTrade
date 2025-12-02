@@ -19,68 +19,59 @@ class EstimationInitTask extends BaseTask
 
     public  function execute(): bool
     {
-        /*
-         * Проверяем, есть ли необработанные новости за 30 минут:
-         *  1. Если есть, то ничего не делаем.
-         *  2. Если нет, то проверяем есть ли вообще необработанные новости:
-         *    2.1. Если есть, то реинициализуем вопрос с новой датой, старый закрываем с ошибкой
-         *    2.2. Если нет, то создаем новый вопрос
-         */
-        if(!$this->existUnprocessedTasks('-5 minutes')) {
 
-            if($this->existUnprocessedTasks()) {
+        if($this->existUnprocessedTasks('-24 hours')) {
 
-                $task = $this->getLastUnprocessedTask();
-                $newTask = $this->reinitTask($task);
+            $task = $this->getLastUnprocessedTask();
+            $newTask = $this->reinitTask($task);
 
-                if($newTask) {
+            if($newTask) {
 
-                    $newObject = \Bitrix\Iblock\Elements\ElementNewsTable::getList([
-                        'select' => ['ID', 'XML_ID', 'NAME', 'URL'],
-                        'filter' => ['ID' => $task->getUfEntityId()],
-                    ])->fetchObject();
-                    $tickerObject = \Bitrix\Iblock\Elements\ElementTickersTable::getById($task->getUfParam_0())->fetchObject();
+                $newObject = \Bitrix\Iblock\Elements\ElementNewsTable::getList([
+                    'select' => ['ID', 'XML_ID', 'NAME', 'URL'],
+                    'filter' => ['ID' => $task->getUfEntityId()],
+                ])->fetchObject();
+                $tickerObject = \Bitrix\Iblock\Elements\ElementTickersTable::getById($task->getUfParam_0())->fetchObject();
 
-                    $this->sendMessageInBotYN2Managers(
-                        "Внимание! Повторно! \n".$tickerObject->getName() . "\n" . $newObject->getName() . "\n" . $newObject->getUrl()->getValue() . "\n\nУчаствует ли новость в оценке?",
-                        $newTask
-                    );
-                }
+                $this->sendMessageInBotYN2Managers(
+                    "Внимание! Повторно! \n".$tickerObject->getName() . "\n" . $newObject->getName() . "\n" . $newObject->getUrl()->getValue() . "\n\nУчаствует ли новость в оценке?",
+                    $newTask
+                );
+            }
 
-            } else {
+        } else {
 
-                $rsNews = \Bitrix\Iblock\Elements\ElementNewsTable::getList([
-                    'select' => ['ID', 'XML_ID', 'NAME', 'NEED_ESTIMATION', 'URL', 'TICKER.ELEMENT'],
-                    'filter' => [
-                        'ACTIVE' => 'Y',
-                        'NEED_ESTIMATION.VALUE' => false
-                    ],
-                    'order' => ['ID' => 'ASC']
-                ]);
+            $rsNews = \Bitrix\Iblock\Elements\ElementNewsTable::getList([
+                'select' => ['ID', 'XML_ID', 'NAME', 'NEED_ESTIMATION', 'URL', 'TICKER.ELEMENT'],
+                'filter' => [
+                    'ACTIVE' => 'Y',
+                    'NEED_ESTIMATION.VALUE' => false
+                ],
+                'order' => ['ID' => 'ASC']
+            ]);
 
-                while ($newObject = $rsNews->fetchObject()) {
+            while ($newObject = $rsNews->fetchObject()) {
 
-                    foreach ($newObject->getTicker() as $ticker) {
+                foreach ($newObject->getTicker() as $ticker) {
 
-                        $tickerId = $ticker->getElement()->getId();
-                        $tickerName = $ticker->getElement()->getName();
+                    $tickerId = $ticker->getElement()->getId();
+                    $tickerName = $ticker->getElement()->getName();
 
-                        $existNewsQuestion = $this->getTask($newObject->getId(), [$tickerId]);
+                    $existNewsQuestion = $this->getTask($newObject->getId(), [$tickerId]);
 
-                        if (!$existNewsQuestion) {
+                    if (!$existNewsQuestion) {
 
-                            $taskResult = $this->newTask($newObject->getId(), [$tickerId]);
+                        $taskResult = $this->newTask($newObject->getId(), [$tickerId]);
 
-                            if ($taskResult) {
+                        if ($taskResult) {
 
-                                $this->sendMessageInBotYN2Managers(
-                                    $tickerName . "\n" . $newObject->getName() . "\n" . $newObject->getUrl()->getValue() . "\n\nУчаствует ли новость в оценке?",
-                                    $taskResult
-                                );
-                            }
-
-                            return true;
+                            $this->sendMessageInBotYN2Managers(
+                                $tickerName . "\n" . $newObject->getName() . "\n" . $newObject->getUrl()->getValue() . "\n\nУчаствует ли новость в оценке?",
+                                $taskResult
+                            );
                         }
+
+                        return true;
                     }
                 }
             }
