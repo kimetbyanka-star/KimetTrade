@@ -78,6 +78,11 @@ class Application
         );
 
         FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/ai/router',
+            ['Data.php', 'Collection.php']
+        );
+
+        FileLoader::includeFromDirectory(
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/entities/base',
             ['ElementsCollection.php', 'SectionsCollection.php']
         );

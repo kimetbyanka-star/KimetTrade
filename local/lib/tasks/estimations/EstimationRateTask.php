@@ -2,6 +2,7 @@
 
 namespace Kimet\Trade\Tasks\Estimations;
 
+use Bitrix\Main\Entity\ExpressionField;
 use Kimet\Trade\Tasks\BaseTask;
 use \Kimet\Trade\Application;
 use CloudDark\OpenRouter\OpenRouter;
@@ -40,19 +41,30 @@ class EstimationRateTask extends BaseTask
 
     protected function getAIChatForNews($news, $ticker) {
 
-        $token = Application::getEnvConfigParam("ai.openrouter.key");
-        $model = Application::getEnvConfigParam("ai.openrouter.model");
+        $routerObject = \Bitrix\Iblock\Elements\ElementAIChatsTable::getList([
+            'select' => ['ID', 'CODE', 'NAME', 'TOKEN', 'CLASS'],
+            'runtime' => [
+                new ExpressionField('RAND', 'RAND()')
+            ],
+            'filter' => ['ACTIVE' => 'Y'],
+            'order' => ['RAND' => 'ASC'],
+            'limit' => 1
+        ])->fetchObject();
 
-        $openRouter = new OpenRouter(
-            $token,
-            $model
-        );
+        if($routerObject) {
 
-        return $openRouter;
+            $class = $routerObject->getClass()->getValue();
+            $openRouter = new $class($routerObject);
+
+            return $openRouter;
+        }
+
+        return null;
     }
 
     public function execute(): bool
     {
+        $app = Application::getInstance();
         $estimationEntityClass = self::getAIEstimationNewsEntityClass();
 
         if($news = $this->getNews()) {
@@ -73,15 +85,15 @@ class EstimationRateTask extends BaseTask
                     ]
                 ];
 
-                $response = json_decode($chat->chat($messages, false));
+                $response = $chat->chat($messages, false);
                 if($response->choices) {
 
                     foreach($response->choices as $choice) {
 
                         if($choice->message && $choice->message->content) {
 
-                            $content = $choice->message->content;
-                            $reasoning = $choice->message->reasoning;
+                            $content = trim($choice->message->content);
+                            $reasoning = trim($choice->message->reasoning);
 
                             $contentLines = explode("\n", $content);
 
@@ -92,7 +104,7 @@ class EstimationRateTask extends BaseTask
                             if(is_numeric($rate) && is_numeric($ratePower)) {
 
                                 $estimationEntityClass::add([
-                                    'UF_AI_CHAT' => 360,
+                                    'UF_AI_CHAT' => $chat->getId(),
                                     'UF_NEWS' => $news->getId(),
                                     'UF_TICKER' => $ticker->getElement()->getId(),
                                     'UF_RATE' => $rate,
@@ -128,6 +140,15 @@ class EstimationRateTask extends BaseTask
                             }
                         }
                     }
+
+                } else {
+
+                    $app->getLogger()->error($response->error->message, [
+                        'code' => $response->error->code ?? '',
+                        'userId' => $response->error->user_id ?? '',
+                        'newsId' => $news->getId(),
+                        'tickerId' => $ticker->getElement()->getId(),
+                    ]);
                 }
             }
         }
