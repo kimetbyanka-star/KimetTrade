@@ -1,0 +1,57 @@
+<?php
+
+namespace Kimet\Trade\Parsers\WWW\Rbk;
+
+use Kimet\Trade\Connectors\BaseHttpConnector;
+use Kimet\Trade\Parsers\BaseParser;
+
+class RbkDetailParser extends BaseParser
+{
+    function __construct($parseUrl)
+    {
+        parent::__construct($parseUrl);
+    }
+
+    public function execute(): array
+    {
+
+        $data = $this->fetch($this->parseUrl);
+
+        $dom = new \DOMDocument();
+        @$dom->loadHTML($data);
+        $xpath = new \DOMXPath($dom);
+        $nodes = $xpath->query("//*[contains(concat(' ', normalize-space(@class), ' '), ' article__text ') and contains(concat(' ', normalize-space(@class), ' '), ' article__text_free ')]");
+        $contentNode =  $nodes->item(0);
+
+        $pNodes = $contentNode->getElementsByTagName('p');
+        $paragraphs = [];
+        foreach ($pNodes as $p) {
+            $text = trim($p->textContent);
+            if ($text !== '') {
+                $paragraphs[] = $dom->saveHTML($p);
+            }
+        }
+        $content = implode("\n", $paragraphs);
+
+        return ["content" => $content];
+    }
+
+    /**
+     * Получает HTML по URL
+     *
+     * @param string $url
+     * @return string
+     */
+    protected function fetch(string $url): string
+    {
+        $options = [
+            'http' => [
+                'header' => "User-Agent: Mozilla/5.0\r\n"
+            ]
+        ];
+        $context = stream_context_create($options);
+        $content = file_get_contents($url, false, $context);
+
+        return $content;
+    }
+}

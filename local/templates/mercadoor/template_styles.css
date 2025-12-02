@@ -1,0 +1,14 @@
+@media (max-width: 979px) {
+	.navbar-fixed-top.navbar-absolute {
+		position: absolute;
+		margin: 0;
+	}
+}
+
+.navbar-absolute + div {
+	margin-top: 68px;
+}
+
+.card-estimations-block .card {
+	margin-bottom: 12px;
+}

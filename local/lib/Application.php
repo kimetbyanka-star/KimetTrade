@@ -1,0 +1,139 @@
+<?php
+
+namespace Kimet\Trade;
+
+use Monolog\Level;
+use Monolog\Logger;
+use Monolog\Handler\StreamHandler;
+use Kimet\Trade\Monolog\Handler\BitrixHlblHandler;
+use SergiX44\Nutgram\Nutgram;
+use Symfony\Component\Cache\Adapter\FilesystemAdapter;
+use Symfony\Component\Cache\Psr16Cache;
+use SergiX44\Nutgram\Configuration;
+
+class Application
+{
+    private static ?Application $instance = null;
+    private $logger;
+
+    private function __construct()
+    {
+        \Bitrix\Main\Loader::includeModule('iblock');
+        $this->loadDependencies();
+        $this->initLogger();
+    }
+
+    public static function getInstance(): Application
+    {
+        if (self::$instance === null) {
+            self::$instance = new self();
+        }
+        return self::$instance;
+    }
+
+    public static function getNutgramInstance():Nutgram
+    {
+        $psr6Cache = new FilesystemAdapter();
+        $psr16Cache = new Psr16Cache($psr6Cache);
+
+        $bot = new Nutgram(Application::getEnvConfigParam('telegram-bot.token'), new Configuration(
+            cache: $psr16Cache
+        ));
+
+        return $bot;
+    }
+
+    public static function getEnvConfigParam(string $name, $default = null)
+    {
+        global $envConfig;
+
+        $value = $envConfig;
+        $namePath = explode('.', $name);
+        if(is_array($namePath) && count($namePath) > 0) {
+            foreach ($namePath as $path) {
+                if (isset($value[$path])) $value = $value[$path];
+                else return $default;
+            }
+        }
+
+        return $value;
+    }
+
+    public static function getQueuesBrokerExchange(string $name, string $queue = null)
+    {
+        return self::getEnvConfigParam("queues-broker.prefix").$name.($queue ? '.'.$queue : '');
+    }
+
+    private function loadDependencies(): void
+    {
+        $autoload = __DIR__ . '/../vendor/autoload.php';
+        if (file_exists($autoload)) require_once $autoload;
+
+        include_once __DIR__ . '/../config.php';
+        include_once __DIR__ . '/FileLoader.php';
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/data',
+            ['Data.php', 'Collection.php']
+        );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/entities/base',
+            ['ElementsCollection.php', 'SectionsCollection.php']
+        );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/entities/content',
+            ['ContentPlatformsElementTable.php']
+        );
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/entities/helpers'
+        );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/tasks',
+            ['BaseTask.php']
+        );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/parsers',
+            ['BaseParser.php']
+        );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/connectors',
+            ['BaseConnector.php', 'BaseHttpConnector.php', 'JsonHttpConnector.php']
+        );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/log'
+        );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/bots/telegram/helpers'
+        );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/bots/telegram/conversations'
+        );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/bots/telegram/manager'
+        );
+    }
+
+    private function initLogger(): void
+    {
+        $this->logger = new Logger('app');
+        $this->logger->pushHandler(new BitrixHlblHandler(
+            2,
+            Logger::DEBUG,
+            true
+        ));
+    }
+
+    public function getLogger()
+    {
+        return $this->logger;
+    }
+}

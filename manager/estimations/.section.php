@@ -1,0 +1,6 @@
+<?
+$sSectionName = "Оценки";
+$arDirProperties = Array(
+
+);
+?>

@@ -1,0 +1,53 @@
+<?php
+
+namespace Kimet\Trade\Data;
+
+use Kimet\Trade\Data\Data;
+
+class Collection implements \IteratorAggregate, \Countable
+{
+    /**
+     * @var array
+     */
+    protected array $items = [];
+
+    public function __construct(array $items = [])
+    {
+        $this->items = $items;
+    }
+
+    public function add(object $item): void
+    {
+        $this->items[] = $item;
+    }
+
+    public function get(int $index): ?object
+    {
+        return $this->items[$index] ?? null;
+    }
+
+    public function all(): array
+    {
+        return $this->items;
+    }
+
+    public function count(): int
+    {
+        return count($this->items);
+    }
+
+    public function getIterator(): \ArrayIterator
+    {
+        return new \ArrayIterator($this->items);
+    }
+
+    public static function fromArray(array $data, $dataClass): self
+    {
+        $items = [];
+        foreach ($data as $key => $objectData) {
+            $objectData["key"] = $key; // Ensure 'code' is set
+            $items[$key] = $dataClass::fromArray($objectData);
+        }
+        return new static($items);
+    }
+}

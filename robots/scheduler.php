@@ -1,0 +1,15 @@
+<?php
+$_SERVER["DOCUMENT_ROOT"] = realpath(__DIR__ . '/..');
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
+
+use GO\Scheduler;
+
+$scheduler = new Scheduler();
+
+$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/news/robot.tasks.init.php')->at('0 */4 * * *');
+$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/news/robot.tasks.estimation.init.php')->at('*/5 * * * *');
+$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/news/robot.tasks.estimation.rate.php')->at('*/10 * * * *');
+
+$scheduler->run();
+
+//echo $scheduler->getVerboseOutput();
