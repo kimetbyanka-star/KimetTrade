@@ -3,6 +3,7 @@
 namespace Kimet\Trade\Tasks\Estimations;
 
 use Bitrix\Main\Entity\ExpressionField;
+use Kimet\Trade\Parsers\WWW\Rbk\RbkDetailParser;
 use Kimet\Trade\Tasks\BaseTask;
 use \Kimet\Trade\Application;
 use CloudDark\OpenRouter\OpenRouter;
@@ -137,6 +138,7 @@ class EstimationRateTask extends BaseTask
                                 }
 
                                 $news->save();
+                                $this->createTickerRateTask($ticker->getElement()->getId());
                             }
                         }
                     }
@@ -154,5 +156,18 @@ class EstimationRateTask extends BaseTask
         }
 
         return true;
+    }
+
+    protected function createTickerRateTask(int $tickerId): void
+    {
+        $type = 'ticker.rate';
+        $data = [
+            'command' => \Kimet\Trade\Tasks\Estimations\TickerRateTask::class,
+            'params' => [
+                "ticker" => $tickerId
+            ]
+        ];
+
+        $this->queueTask(Application::getQueuesBrokerExchange('news'), $type, $data, false, false);
     }
 }

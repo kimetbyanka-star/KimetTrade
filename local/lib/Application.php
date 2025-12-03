@@ -91,9 +91,16 @@ class Application
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/entities/content',
             ['ContentPlatformsElementTable.php']
         );
+
         FileLoader::includeFromDirectory(
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/entities/helpers'
         );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/entities/tickers',
+            ['ContentPlatformsElementTable.php']
+        );
+
 
         FileLoader::includeFromDirectory(
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/tasks',
