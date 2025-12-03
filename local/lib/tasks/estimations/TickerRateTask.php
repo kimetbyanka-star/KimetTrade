@@ -54,7 +54,6 @@ class TickerRateTask extends BaseTask
         return $result;
     }
 
-
     public function execute(): bool
     {
         $tickerId = $this->getParam('ticker');

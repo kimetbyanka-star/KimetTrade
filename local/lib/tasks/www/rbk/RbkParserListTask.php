@@ -51,7 +51,7 @@ class RbkParserListTask extends BaseTask
 
             } else {
 
-                $app->getLogger()->error("Empty RBK list news", [
+                $app->getLogger()->warning("Empty RBK list news", [
                     'url' => $url,
                     'platform' => $platform,
                     'parserClass' => $parserClass,

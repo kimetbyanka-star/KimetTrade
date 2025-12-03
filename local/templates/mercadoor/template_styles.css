@@ -12,3 +12,9 @@
 .card-estimations-block .card {
 	margin-bottom: 12px;
 }
+
+.rate-row .rate-cell {
+	padding: 2px 12px;
+	border-radius: 2px;
+	display: inline-block;
+}

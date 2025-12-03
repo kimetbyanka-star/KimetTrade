@@ -1,6 +1,103 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Индекс информационного фона биржевых котировок");
+$APPLICATION->SetTitle("Индекс информационного фона акций");
 ?>
+<h1>Индекс информационного фона акций</h1>
+<table class="table">
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Дата обновления</th>
+        <th>Индекс</th>
+        <th>Индекс + Россия</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?
+    function getRateType($rate)
+    {
 
+        $rateTypes = [
+            -10 => [
+                'NAME' => 'Крайне негативный',
+                'COLOR' => '#ff0000'
+            ],
+            -5 => [
+                'NAME' => 'Негативный',
+                'COLOR' => '#ff8000'
+            ],
+            -3 => [
+                'NAME' => 'Умеренно негативный',
+                'COLOR' => '#ffff00'
+            ],
+            0 => [
+                'NAME' => 'Нейтральный',
+                'COLOR' => '#eeeeee'
+            ],
+            2 => [
+                'NAME' => 'Умеренно позитивный',
+                'COLOR' => '#ddf2d3'
+            ],
+            5 => [
+                'NAME' => 'Позитивный',
+                'COLOR' => '#aadf92'
+            ],
+            7 => [
+                'NAME' => 'Крайне позитивный',
+                'COLOR' => '#55bf24'
+            ]
+        ];
+
+        $resultType = [];
+        foreach ($rateTypes as $keyType => $rateType) {
+
+            if ($rate >= $keyType) $resultType = $rateType;
+            else break;
+        }
+
+        return $resultType;
+    }
+    $ticketIds = [];
+    $tickers = \Bitrix\Iblock\Elements\ElementTickersTable::getList([
+        'select' => ['ID', 'CODE', 'NAME', 'SHORTNAME'],
+        'filter' => ['=ACTIVE' => 'Y', 'VISIBLE.ITEM.XML_ID' => 'Y'],
+        'order' => ['SORT' => 'ASC']
+    ])->fetchCollection();
+
+    foreach ($tickers as $ticker) $ticketIds[] = $ticker->getId();
+
+    $estimations = \Kimet\Trade\Entities\Tickers\TickerEstimationsTable::getList([
+        'select' => ['ID', 'UF_RATE', 'UF_DATETIME', 'UF_TICKER'],
+        'filter' => [
+            'UF_TICKER' => $ticketIds
+        ]
+    ])->fetchCollection();
+
+    $estimationByTicker = [];
+    foreach ($estimations as $estimation) {
+
+        $estimationByTicker[$estimation->getUfTicker()] = $estimation;
+    }
+
+    foreach ($tickers as $ticker) {
+
+        $rate = $estimationByTicker[$ticker->getId()]?->getUfRate();
+        $rateRussia = round(($rate + 2 * $estimationByTicker[361]?->getUfRate()) / 3, 1);
+
+        $rateType = getRateType($rate);
+        $rateRussiaType = getRateType($rateRussia);
+
+        if($rate) {
+        ?>
+        <tr class="rate-row">
+            <th scope="row"><?=$ticker->getShortname()->getValue()?></th>
+            <td><?=$estimationByTicker[$ticker->getId()]?->getUfDatetime()?></td>
+            <td><div class="rate-cell" style="background-color: <?=$rateType["COLOR"]?>;"><?=$rateType["NAME"]?> [<?=$rate?>]</div></td>
+            <td><div class="rate-cell" style="background-color: <?=$rateRussiaType["COLOR"]?>;"><?=$rateRussiaType["NAME"]?> [<?=$rateRussia?>]</div></td>
+        </tr>
+        <?php
+        }
+    }
+    ?>
+    </tbody>
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
