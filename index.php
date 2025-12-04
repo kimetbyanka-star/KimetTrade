@@ -7,9 +7,10 @@ $APPLICATION->SetTitle("Индекс информационного фона а�
     <thead>
     <tr>
         <th>#</th>
+        <th>Название</th>
         <th>Дата обновления</th>
-        <th>Индекс</th>
-        <th>Индекс + Россия</th>
+        <th>Новостной фон</th>
+        <th>Новостной фон + Россия</th>
     </tr>
     </thead>
     <tbody>
@@ -81,22 +82,21 @@ $APPLICATION->SetTitle("Индекс информационного фона а�
 
     foreach ($tickers as $ticker) {
 
-        $rate = $estimationByTicker[$ticker->getId()]?->getUfRate();
+        $rate = $estimationByTicker[$ticker->getId()] ? $estimationByTicker[$ticker->getId()]->getUfRate() : 0;
         $rateRussia = round(($rate + 2 * $estimationByTicker[361]?->getUfRate()) / 3, 1);
 
         $rateType = getRateType($rate);
         $rateRussiaType = getRateType($rateRussia);
 
-        if($rate) {
         ?>
         <tr class="rate-row">
-            <th scope="row"><?=$ticker->getShortname()->getValue()?></th>
+            <th scope="row"><?=$ticker->getCode()?></th>
+            <td><?=$ticker->getShortname()->getValue()?></td>
             <td><?=$estimationByTicker[$ticker->getId()]?->getUfDatetime()?></td>
             <td><div class="rate-cell" style="background-color: <?=$rateType["COLOR"]?>;"><?=$rateType["NAME"]?> [<?=$rate?>]</div></td>
             <td><div class="rate-cell" style="background-color: <?=$rateRussiaType["COLOR"]?>;"><?=$rateRussiaType["NAME"]?> [<?=$rateRussia?>]</div></td>
         </tr>
         <?php
-        }
     }
     ?>
     </tbody>

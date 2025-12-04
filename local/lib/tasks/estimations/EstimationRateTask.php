@@ -32,7 +32,8 @@ class EstimationRateTask extends BaseTask
                 ]
             ],
             'order' => [
-                'CNT_ESTIMATIONS_VALUE' => 'ASC'
+                'CNT_ESTIMATIONS_VALUE' => 'ASC',
+                'ACTIVE_FROM' => 'DESC'
             ],
             'limit' => 1
         ]);
@@ -43,12 +44,12 @@ class EstimationRateTask extends BaseTask
     protected function getAIChatForNews($news, $ticker) {
 
         $routerObject = \Bitrix\Iblock\Elements\ElementAIChatsTable::getList([
-            'select' => ['ID', 'CODE', 'NAME', 'TOKEN', 'CLASS'],
-            'runtime' => [
+            'select' => ['ID', 'CODE', 'NAME', 'TOKEN', 'CLASS', 'SORT'],
+            /*'runtime' => [
                 new ExpressionField('RAND', 'RAND()')
-            ],
+            ],*/
             'filter' => ['ACTIVE' => 'Y'],
-            'order' => ['RAND' => 'ASC'],
+            'order' => ['SORT' => 'ASC', 'ID' => 'ASC'],
             'limit' => 1
         ])->fetchObject();
 
@@ -144,6 +145,9 @@ class EstimationRateTask extends BaseTask
                     }
 
                 } else {
+
+                    $chat->getRouterObject()->setSort($chat->getRouterObject()->getSort() + 1);
+                    $chat->getRouterObject()->save();
 
                     $app->getLogger()->error($response->error->message, [
                         'code' => $response->error->code ?? '',

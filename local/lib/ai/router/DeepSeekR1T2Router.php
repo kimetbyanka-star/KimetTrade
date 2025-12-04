@@ -30,4 +30,9 @@ class DeepSeekR1T2Router extends OpenRouter
         $response = parent::chat($messages, $stream);
         return $this->preprocessResponse($response);
     }
+
+    public function getRouterObject(): \Bitrix\Iblock\Elements\EO_ElementAIChats {
+
+        return $this->routerObject;
+    }
 }
