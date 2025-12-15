@@ -6967,6 +6967,16 @@ namespace Bitrix\Iblock\Elements {
 	 * @method bool isShortnameFilled()
 	 * @method bool isShortnameChanged()
 	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty13 fillShortname()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 getVisible()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 remindActualVisible()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 requireVisible()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementTickers setVisible(\Bitrix\Iblock\Elements\EO_IblockProperty17|\Bitrix\Iblock\ORM\PropertyValue|\int $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementTickers resetVisible()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementTickers unsetVisible()
+	 * @method bool hasVisible()
+	 * @method bool isVisibleFilled()
+	 * @method bool isVisibleChanged()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 fillVisible()
 	 *
 	 * Common methods:
 	 * ---------------
@@ -7097,6 +7107,9 @@ namespace Bitrix\Iblock\Elements {
 	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty13[] getShortnameList()
 	 * @method \Bitrix\Iblock\Elements\EO_ElementTickers_Collection getShortnameCollection()
 	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty13_Collection fillShortname()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17[] getVisibleList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementTickers_Collection getVisibleCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17_Collection fillVisible()
 	 *
 	 * Common methods:
 	 * ---------------
@@ -8799,6 +8812,26 @@ namespace Bitrix\Iblock\Elements {
 	 * @method void removeAllSections()
 	 * @method \Bitrix\Iblock\Elements\EO_ElementAIChats resetSections()
 	 * @method \Bitrix\Iblock\Elements\EO_ElementAIChats unsetSections()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15 getToken()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15 remindActualToken()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15 requireToken()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementAIChats setToken(\Bitrix\Iblock\Elements\EO_IblockProperty15|\Bitrix\Iblock\ORM\PropertyValue|\string $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementAIChats resetToken()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementAIChats unsetToken()
+	 * @method bool hasToken()
+	 * @method bool isTokenFilled()
+	 * @method bool isTokenChanged()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15 fillToken()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16 getClass()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16 remindActualClass()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16 requireClass()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementAIChats setClass(\Bitrix\Iblock\Elements\EO_IblockProperty16|\Bitrix\Iblock\ORM\PropertyValue|\string $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementAIChats resetClass()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementAIChats unsetClass()
+	 * @method bool hasClass()
+	 * @method bool isClassFilled()
+	 * @method bool isClassChanged()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16 fillClass()
 	 *
 	 * Common methods:
 	 * ---------------
@@ -8926,6 +8959,12 @@ namespace Bitrix\Iblock\Elements {
 	 * @method \Bitrix\Iblock\EO_Section_Collection[] getSectionsList()
 	 * @method \Bitrix\Iblock\EO_Section_Collection getSectionsCollection()
 	 * @method \Bitrix\Iblock\EO_Section_Collection fillSections()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15[] getTokenList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementAIChats_Collection getTokenCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15_Collection fillToken()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16[] getClassList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementAIChats_Collection getClassCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16_Collection fillClass()
 	 *
 	 * Common methods:
 	 * ---------------
@@ -9133,4 +9172,2604 @@ namespace Bitrix\Iblock\Elements {
 	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty14_Collection wakeUpCollection($rows)
 	 */
 	class EO_IblockProperty14_Entity extends \Bitrix\Main\ORM\Entity {}
+}
+/* ORMENTITYANNOTATION:Bitrix\Iblock\Elements\IblockProperty15Table */
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty15
+	 * @see \Bitrix\Iblock\Elements\IblockProperty15Table
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int getIblockElementId()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15 setIblockElementId(\int|\Bitrix\Main\DB\SqlExpression $iblockElementId)
+	 * @method bool hasIblockElementId()
+	 * @method bool isIblockElementIdFilled()
+	 * @method bool isIblockElementIdChanged()
+	 * @method \string getValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15 setValue(\string|\Bitrix\Main\DB\SqlExpression $value)
+	 * @method bool hasValue()
+	 * @method bool isValueFilled()
+	 * @method bool isValueChanged()
+	 * @method \string remindActualValue()
+	 * @method \string requireValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15 resetValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15 unsetValue()
+	 * @method \string fillValue()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @property-read array $primary
+	 * @property-read int $state @see \Bitrix\Main\ORM\Objectify\State
+	 * @property-read \Bitrix\Main\Type\Dictionary $customData
+	 * @property \Bitrix\Main\Authentication\Context $authContext
+	 * @method mixed get($fieldName)
+	 * @method mixed remindActual($fieldName)
+	 * @method mixed require($fieldName)
+	 * @method bool has($fieldName)
+	 * @method bool isFilled($fieldName)
+	 * @method bool isChanged($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15 set($fieldName, $value)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15 reset($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15 unset($fieldName)
+	 * @method void addTo($fieldName, $value)
+	 * @method void removeFrom($fieldName, $value)
+	 * @method void removeAll($fieldName)
+	 * @method \Bitrix\Main\ORM\Data\Result delete()
+	 * @method mixed fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method mixed[] collectValues($valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL)
+	 * @method \Bitrix\Main\ORM\Data\AddResult|\Bitrix\Main\ORM\Data\UpdateResult|\Bitrix\Main\ORM\Data\Result save()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty15 wakeUp($data)
+	 */
+	class EO_IblockProperty15 {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty15Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty15Table';
+		/**
+		 * @param bool|array $setDefaultValues
+		 */
+		public function __construct($setDefaultValues = true) {}
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty15_Collection
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int[] getIblockElementIdList()
+	 * @method \string[] getValueList()
+	 * @method \string[] fillValue()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @method void add(\Bitrix\Iblock\Elements\EO_IblockProperty15 $object)
+	 * @method bool has(\Bitrix\Iblock\Elements\EO_IblockProperty15 $object)
+	 * @method bool hasByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15 getByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15[] getAll()
+	 * @method bool remove(\Bitrix\Iblock\Elements\EO_IblockProperty15 $object)
+	 * @method void removeByPrimary($primary)
+	 * @method array|\Bitrix\Main\ORM\Objectify\Collection|null fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty15_Collection wakeUp($data)
+	 * @method \Bitrix\Main\ORM\Data\Result save($ignoreEvents = false)
+	 * @method void offsetSet() ArrayAccess
+	 * @method void offsetExists() ArrayAccess
+	 * @method void offsetUnset() ArrayAccess
+	 * @method void offsetGet() ArrayAccess
+	 * @method void rewind() Iterator
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15 current() Iterator
+	 * @method mixed key() Iterator
+	 * @method void next() Iterator
+	 * @method bool valid() Iterator
+	 * @method int count() Countable
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15_Collection merge(?\Bitrix\Iblock\Elements\EO_IblockProperty15_Collection $collection)
+	 * @method bool isEmpty()
+	 * @method array collectValues(int $valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, int $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL, bool $recursive = false)
+	 */
+	class EO_IblockProperty15_Collection implements \ArrayAccess, \Iterator, \Countable {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty15Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty15Table';
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * @method static EO_IblockProperty15_Query query()
+	 * @method static EO_IblockProperty15_Result getByPrimary($primary, array $parameters = [])
+	 * @method static EO_IblockProperty15_Result getById($id)
+	 * @method static EO_IblockProperty15_Result getList(array $parameters = [])
+	 * @method static EO_IblockProperty15_Entity getEntity()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty15 createObject($setDefaultValues = true)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty15_Collection createCollection()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty15 wakeUpObject($row)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty15_Collection wakeUpCollection($rows)
+	 */
+	class IblockProperty15Table extends \Bitrix\Main\ORM\Data\DataManager {}
+	/**
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @method EO_IblockProperty15_Result exec()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15_Collection fetchCollection()
+	 */
+	class EO_IblockProperty15_Query extends \Bitrix\Main\ORM\Query\Query {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15_Collection fetchCollection()
+	 */
+	class EO_IblockProperty15_Result extends \Bitrix\Main\ORM\Query\Result {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15 createObject($setDefaultValues = true)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15_Collection createCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15 wakeUpObject($row)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty15_Collection wakeUpCollection($rows)
+	 */
+	class EO_IblockProperty15_Entity extends \Bitrix\Main\ORM\Entity {}
+}
+/* ORMENTITYANNOTATION:Bitrix\Iblock\Elements\IblockProperty16Table */
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty16
+	 * @see \Bitrix\Iblock\Elements\IblockProperty16Table
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int getIblockElementId()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16 setIblockElementId(\int|\Bitrix\Main\DB\SqlExpression $iblockElementId)
+	 * @method bool hasIblockElementId()
+	 * @method bool isIblockElementIdFilled()
+	 * @method bool isIblockElementIdChanged()
+	 * @method \string getValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16 setValue(\string|\Bitrix\Main\DB\SqlExpression $value)
+	 * @method bool hasValue()
+	 * @method bool isValueFilled()
+	 * @method bool isValueChanged()
+	 * @method \string remindActualValue()
+	 * @method \string requireValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16 resetValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16 unsetValue()
+	 * @method \string fillValue()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @property-read array $primary
+	 * @property-read int $state @see \Bitrix\Main\ORM\Objectify\State
+	 * @property-read \Bitrix\Main\Type\Dictionary $customData
+	 * @property \Bitrix\Main\Authentication\Context $authContext
+	 * @method mixed get($fieldName)
+	 * @method mixed remindActual($fieldName)
+	 * @method mixed require($fieldName)
+	 * @method bool has($fieldName)
+	 * @method bool isFilled($fieldName)
+	 * @method bool isChanged($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16 set($fieldName, $value)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16 reset($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16 unset($fieldName)
+	 * @method void addTo($fieldName, $value)
+	 * @method void removeFrom($fieldName, $value)
+	 * @method void removeAll($fieldName)
+	 * @method \Bitrix\Main\ORM\Data\Result delete()
+	 * @method mixed fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method mixed[] collectValues($valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL)
+	 * @method \Bitrix\Main\ORM\Data\AddResult|\Bitrix\Main\ORM\Data\UpdateResult|\Bitrix\Main\ORM\Data\Result save()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty16 wakeUp($data)
+	 */
+	class EO_IblockProperty16 {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty16Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty16Table';
+		/**
+		 * @param bool|array $setDefaultValues
+		 */
+		public function __construct($setDefaultValues = true) {}
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty16_Collection
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int[] getIblockElementIdList()
+	 * @method \string[] getValueList()
+	 * @method \string[] fillValue()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @method void add(\Bitrix\Iblock\Elements\EO_IblockProperty16 $object)
+	 * @method bool has(\Bitrix\Iblock\Elements\EO_IblockProperty16 $object)
+	 * @method bool hasByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16 getByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16[] getAll()
+	 * @method bool remove(\Bitrix\Iblock\Elements\EO_IblockProperty16 $object)
+	 * @method void removeByPrimary($primary)
+	 * @method array|\Bitrix\Main\ORM\Objectify\Collection|null fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty16_Collection wakeUp($data)
+	 * @method \Bitrix\Main\ORM\Data\Result save($ignoreEvents = false)
+	 * @method void offsetSet() ArrayAccess
+	 * @method void offsetExists() ArrayAccess
+	 * @method void offsetUnset() ArrayAccess
+	 * @method void offsetGet() ArrayAccess
+	 * @method void rewind() Iterator
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16 current() Iterator
+	 * @method mixed key() Iterator
+	 * @method void next() Iterator
+	 * @method bool valid() Iterator
+	 * @method int count() Countable
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16_Collection merge(?\Bitrix\Iblock\Elements\EO_IblockProperty16_Collection $collection)
+	 * @method bool isEmpty()
+	 * @method array collectValues(int $valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, int $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL, bool $recursive = false)
+	 */
+	class EO_IblockProperty16_Collection implements \ArrayAccess, \Iterator, \Countable {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty16Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty16Table';
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * @method static EO_IblockProperty16_Query query()
+	 * @method static EO_IblockProperty16_Result getByPrimary($primary, array $parameters = [])
+	 * @method static EO_IblockProperty16_Result getById($id)
+	 * @method static EO_IblockProperty16_Result getList(array $parameters = [])
+	 * @method static EO_IblockProperty16_Entity getEntity()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty16 createObject($setDefaultValues = true)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty16_Collection createCollection()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty16 wakeUpObject($row)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty16_Collection wakeUpCollection($rows)
+	 */
+	class IblockProperty16Table extends \Bitrix\Main\ORM\Data\DataManager {}
+	/**
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @method EO_IblockProperty16_Result exec()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16_Collection fetchCollection()
+	 */
+	class EO_IblockProperty16_Query extends \Bitrix\Main\ORM\Query\Query {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16_Collection fetchCollection()
+	 */
+	class EO_IblockProperty16_Result extends \Bitrix\Main\ORM\Query\Result {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16 createObject($setDefaultValues = true)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16_Collection createCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16 wakeUpObject($row)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty16_Collection wakeUpCollection($rows)
+	 */
+	class EO_IblockProperty16_Entity extends \Bitrix\Main\ORM\Entity {}
+}
+/* ORMENTITYANNOTATION:Bitrix\Iblock\Elements\ElementIndicatorsTable */
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_ElementIndicators
+	 * @see \Bitrix\Iblock\Elements\ElementIndicatorsTable
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int getId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setId(\int|\Bitrix\Main\DB\SqlExpression $id)
+	 * @method bool hasId()
+	 * @method bool isIdFilled()
+	 * @method bool isIdChanged()
+	 * @method \Bitrix\Main\Type\DateTime getTimestampX()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setTimestampX(\Bitrix\Main\Type\DateTime|\Bitrix\Main\DB\SqlExpression $timestampX)
+	 * @method bool hasTimestampX()
+	 * @method bool isTimestampXFilled()
+	 * @method bool isTimestampXChanged()
+	 * @method \Bitrix\Main\Type\DateTime remindActualTimestampX()
+	 * @method \Bitrix\Main\Type\DateTime requireTimestampX()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetTimestampX()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetTimestampX()
+	 * @method \Bitrix\Main\Type\DateTime fillTimestampX()
+	 * @method \int getModifiedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setModifiedBy(\int|\Bitrix\Main\DB\SqlExpression $modifiedBy)
+	 * @method bool hasModifiedBy()
+	 * @method bool isModifiedByFilled()
+	 * @method bool isModifiedByChanged()
+	 * @method \int remindActualModifiedBy()
+	 * @method \int requireModifiedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetModifiedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetModifiedBy()
+	 * @method \int fillModifiedBy()
+	 * @method \Bitrix\Main\Type\DateTime getDateCreate()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setDateCreate(\Bitrix\Main\Type\DateTime|\Bitrix\Main\DB\SqlExpression $dateCreate)
+	 * @method bool hasDateCreate()
+	 * @method bool isDateCreateFilled()
+	 * @method bool isDateCreateChanged()
+	 * @method \Bitrix\Main\Type\DateTime remindActualDateCreate()
+	 * @method \Bitrix\Main\Type\DateTime requireDateCreate()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetDateCreate()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetDateCreate()
+	 * @method \Bitrix\Main\Type\DateTime fillDateCreate()
+	 * @method \int getCreatedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setCreatedBy(\int|\Bitrix\Main\DB\SqlExpression $createdBy)
+	 * @method bool hasCreatedBy()
+	 * @method bool isCreatedByFilled()
+	 * @method bool isCreatedByChanged()
+	 * @method \int remindActualCreatedBy()
+	 * @method \int requireCreatedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetCreatedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetCreatedBy()
+	 * @method \int fillCreatedBy()
+	 * @method \int getIblockId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setIblockId(\int|\Bitrix\Main\DB\SqlExpression $iblockId)
+	 * @method bool hasIblockId()
+	 * @method bool isIblockIdFilled()
+	 * @method bool isIblockIdChanged()
+	 * @method \int remindActualIblockId()
+	 * @method \int requireIblockId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetIblockId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetIblockId()
+	 * @method \int fillIblockId()
+	 * @method \int getIblockSectionId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setIblockSectionId(\int|\Bitrix\Main\DB\SqlExpression $iblockSectionId)
+	 * @method bool hasIblockSectionId()
+	 * @method bool isIblockSectionIdFilled()
+	 * @method bool isIblockSectionIdChanged()
+	 * @method \int remindActualIblockSectionId()
+	 * @method \int requireIblockSectionId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetIblockSectionId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetIblockSectionId()
+	 * @method \int fillIblockSectionId()
+	 * @method \boolean getActive()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setActive(\boolean|\Bitrix\Main\DB\SqlExpression $active)
+	 * @method bool hasActive()
+	 * @method bool isActiveFilled()
+	 * @method bool isActiveChanged()
+	 * @method \boolean remindActualActive()
+	 * @method \boolean requireActive()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetActive()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetActive()
+	 * @method \boolean fillActive()
+	 * @method \Bitrix\Main\Type\DateTime getActiveFrom()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setActiveFrom(\Bitrix\Main\Type\DateTime|\Bitrix\Main\DB\SqlExpression $activeFrom)
+	 * @method bool hasActiveFrom()
+	 * @method bool isActiveFromFilled()
+	 * @method bool isActiveFromChanged()
+	 * @method \Bitrix\Main\Type\DateTime remindActualActiveFrom()
+	 * @method \Bitrix\Main\Type\DateTime requireActiveFrom()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetActiveFrom()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetActiveFrom()
+	 * @method \Bitrix\Main\Type\DateTime fillActiveFrom()
+	 * @method \Bitrix\Main\Type\DateTime getActiveTo()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setActiveTo(\Bitrix\Main\Type\DateTime|\Bitrix\Main\DB\SqlExpression $activeTo)
+	 * @method bool hasActiveTo()
+	 * @method bool isActiveToFilled()
+	 * @method bool isActiveToChanged()
+	 * @method \Bitrix\Main\Type\DateTime remindActualActiveTo()
+	 * @method \Bitrix\Main\Type\DateTime requireActiveTo()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetActiveTo()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetActiveTo()
+	 * @method \Bitrix\Main\Type\DateTime fillActiveTo()
+	 * @method \int getSort()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setSort(\int|\Bitrix\Main\DB\SqlExpression $sort)
+	 * @method bool hasSort()
+	 * @method bool isSortFilled()
+	 * @method bool isSortChanged()
+	 * @method \int remindActualSort()
+	 * @method \int requireSort()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetSort()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetSort()
+	 * @method \int fillSort()
+	 * @method \string getName()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setName(\string|\Bitrix\Main\DB\SqlExpression $name)
+	 * @method bool hasName()
+	 * @method bool isNameFilled()
+	 * @method bool isNameChanged()
+	 * @method \string remindActualName()
+	 * @method \string requireName()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetName()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetName()
+	 * @method \string fillName()
+	 * @method \int getPreviewPicture()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setPreviewPicture(\int|\Bitrix\Main\DB\SqlExpression $previewPicture)
+	 * @method bool hasPreviewPicture()
+	 * @method bool isPreviewPictureFilled()
+	 * @method bool isPreviewPictureChanged()
+	 * @method \int remindActualPreviewPicture()
+	 * @method \int requirePreviewPicture()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetPreviewPicture()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetPreviewPicture()
+	 * @method \int fillPreviewPicture()
+	 * @method \string getPreviewText()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setPreviewText(\string|\Bitrix\Main\DB\SqlExpression $previewText)
+	 * @method bool hasPreviewText()
+	 * @method bool isPreviewTextFilled()
+	 * @method bool isPreviewTextChanged()
+	 * @method \string remindActualPreviewText()
+	 * @method \string requirePreviewText()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetPreviewText()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetPreviewText()
+	 * @method \string fillPreviewText()
+	 * @method \string getPreviewTextType()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setPreviewTextType(\string|\Bitrix\Main\DB\SqlExpression $previewTextType)
+	 * @method bool hasPreviewTextType()
+	 * @method bool isPreviewTextTypeFilled()
+	 * @method bool isPreviewTextTypeChanged()
+	 * @method \string remindActualPreviewTextType()
+	 * @method \string requirePreviewTextType()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetPreviewTextType()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetPreviewTextType()
+	 * @method \string fillPreviewTextType()
+	 * @method \int getDetailPicture()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setDetailPicture(\int|\Bitrix\Main\DB\SqlExpression $detailPicture)
+	 * @method bool hasDetailPicture()
+	 * @method bool isDetailPictureFilled()
+	 * @method bool isDetailPictureChanged()
+	 * @method \int remindActualDetailPicture()
+	 * @method \int requireDetailPicture()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetDetailPicture()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetDetailPicture()
+	 * @method \int fillDetailPicture()
+	 * @method \string getDetailText()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setDetailText(\string|\Bitrix\Main\DB\SqlExpression $detailText)
+	 * @method bool hasDetailText()
+	 * @method bool isDetailTextFilled()
+	 * @method bool isDetailTextChanged()
+	 * @method \string remindActualDetailText()
+	 * @method \string requireDetailText()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetDetailText()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetDetailText()
+	 * @method \string fillDetailText()
+	 * @method \string getDetailTextType()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setDetailTextType(\string|\Bitrix\Main\DB\SqlExpression $detailTextType)
+	 * @method bool hasDetailTextType()
+	 * @method bool isDetailTextTypeFilled()
+	 * @method bool isDetailTextTypeChanged()
+	 * @method \string remindActualDetailTextType()
+	 * @method \string requireDetailTextType()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetDetailTextType()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetDetailTextType()
+	 * @method \string fillDetailTextType()
+	 * @method \string getSearchableContent()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setSearchableContent(\string|\Bitrix\Main\DB\SqlExpression $searchableContent)
+	 * @method bool hasSearchableContent()
+	 * @method bool isSearchableContentFilled()
+	 * @method bool isSearchableContentChanged()
+	 * @method \string remindActualSearchableContent()
+	 * @method \string requireSearchableContent()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetSearchableContent()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetSearchableContent()
+	 * @method \string fillSearchableContent()
+	 * @method \int getWfStatusId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setWfStatusId(\int|\Bitrix\Main\DB\SqlExpression $wfStatusId)
+	 * @method bool hasWfStatusId()
+	 * @method bool isWfStatusIdFilled()
+	 * @method bool isWfStatusIdChanged()
+	 * @method \int remindActualWfStatusId()
+	 * @method \int requireWfStatusId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetWfStatusId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetWfStatusId()
+	 * @method \int fillWfStatusId()
+	 * @method \int getWfParentElementId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setWfParentElementId(\int|\Bitrix\Main\DB\SqlExpression $wfParentElementId)
+	 * @method bool hasWfParentElementId()
+	 * @method bool isWfParentElementIdFilled()
+	 * @method bool isWfParentElementIdChanged()
+	 * @method \int remindActualWfParentElementId()
+	 * @method \int requireWfParentElementId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetWfParentElementId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetWfParentElementId()
+	 * @method \int fillWfParentElementId()
+	 * @method \string getWfNew()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setWfNew(\string|\Bitrix\Main\DB\SqlExpression $wfNew)
+	 * @method bool hasWfNew()
+	 * @method bool isWfNewFilled()
+	 * @method bool isWfNewChanged()
+	 * @method \string remindActualWfNew()
+	 * @method \string requireWfNew()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetWfNew()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetWfNew()
+	 * @method \string fillWfNew()
+	 * @method \int getWfLockedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setWfLockedBy(\int|\Bitrix\Main\DB\SqlExpression $wfLockedBy)
+	 * @method bool hasWfLockedBy()
+	 * @method bool isWfLockedByFilled()
+	 * @method bool isWfLockedByChanged()
+	 * @method \int remindActualWfLockedBy()
+	 * @method \int requireWfLockedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetWfLockedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetWfLockedBy()
+	 * @method \int fillWfLockedBy()
+	 * @method \Bitrix\Main\Type\DateTime getWfDateLock()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setWfDateLock(\Bitrix\Main\Type\DateTime|\Bitrix\Main\DB\SqlExpression $wfDateLock)
+	 * @method bool hasWfDateLock()
+	 * @method bool isWfDateLockFilled()
+	 * @method bool isWfDateLockChanged()
+	 * @method \Bitrix\Main\Type\DateTime remindActualWfDateLock()
+	 * @method \Bitrix\Main\Type\DateTime requireWfDateLock()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetWfDateLock()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetWfDateLock()
+	 * @method \Bitrix\Main\Type\DateTime fillWfDateLock()
+	 * @method \string getWfComments()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setWfComments(\string|\Bitrix\Main\DB\SqlExpression $wfComments)
+	 * @method bool hasWfComments()
+	 * @method bool isWfCommentsFilled()
+	 * @method bool isWfCommentsChanged()
+	 * @method \string remindActualWfComments()
+	 * @method \string requireWfComments()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetWfComments()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetWfComments()
+	 * @method \string fillWfComments()
+	 * @method \boolean getInSections()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setInSections(\boolean|\Bitrix\Main\DB\SqlExpression $inSections)
+	 * @method bool hasInSections()
+	 * @method bool isInSectionsFilled()
+	 * @method bool isInSectionsChanged()
+	 * @method \boolean remindActualInSections()
+	 * @method \boolean requireInSections()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetInSections()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetInSections()
+	 * @method \boolean fillInSections()
+	 * @method \string getXmlId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setXmlId(\string|\Bitrix\Main\DB\SqlExpression $xmlId)
+	 * @method bool hasXmlId()
+	 * @method bool isXmlIdFilled()
+	 * @method bool isXmlIdChanged()
+	 * @method \string remindActualXmlId()
+	 * @method \string requireXmlId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetXmlId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetXmlId()
+	 * @method \string fillXmlId()
+	 * @method \string getCode()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setCode(\string|\Bitrix\Main\DB\SqlExpression $code)
+	 * @method bool hasCode()
+	 * @method bool isCodeFilled()
+	 * @method bool isCodeChanged()
+	 * @method \string remindActualCode()
+	 * @method \string requireCode()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetCode()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetCode()
+	 * @method \string fillCode()
+	 * @method \string getTags()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setTags(\string|\Bitrix\Main\DB\SqlExpression $tags)
+	 * @method bool hasTags()
+	 * @method bool isTagsFilled()
+	 * @method bool isTagsChanged()
+	 * @method \string remindActualTags()
+	 * @method \string requireTags()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetTags()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetTags()
+	 * @method \string fillTags()
+	 * @method \string getTmpId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setTmpId(\string|\Bitrix\Main\DB\SqlExpression $tmpId)
+	 * @method bool hasTmpId()
+	 * @method bool isTmpIdFilled()
+	 * @method bool isTmpIdChanged()
+	 * @method \string remindActualTmpId()
+	 * @method \string requireTmpId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetTmpId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetTmpId()
+	 * @method \string fillTmpId()
+	 * @method \int getShowCounter()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setShowCounter(\int|\Bitrix\Main\DB\SqlExpression $showCounter)
+	 * @method bool hasShowCounter()
+	 * @method bool isShowCounterFilled()
+	 * @method bool isShowCounterChanged()
+	 * @method \int remindActualShowCounter()
+	 * @method \int requireShowCounter()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetShowCounter()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetShowCounter()
+	 * @method \int fillShowCounter()
+	 * @method \Bitrix\Main\Type\DateTime getShowCounterStart()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setShowCounterStart(\Bitrix\Main\Type\DateTime|\Bitrix\Main\DB\SqlExpression $showCounterStart)
+	 * @method bool hasShowCounterStart()
+	 * @method bool isShowCounterStartFilled()
+	 * @method bool isShowCounterStartChanged()
+	 * @method \Bitrix\Main\Type\DateTime remindActualShowCounterStart()
+	 * @method \Bitrix\Main\Type\DateTime requireShowCounterStart()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetShowCounterStart()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetShowCounterStart()
+	 * @method \Bitrix\Main\Type\DateTime fillShowCounterStart()
+	 * @method \Bitrix\Iblock\Iblock getIblock()
+	 * @method \Bitrix\Iblock\Iblock remindActualIblock()
+	 * @method \Bitrix\Iblock\Iblock requireIblock()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setIblock(\Bitrix\Iblock\Iblock $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetIblock()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetIblock()
+	 * @method bool hasIblock()
+	 * @method bool isIblockFilled()
+	 * @method bool isIblockChanged()
+	 * @method \Bitrix\Iblock\Iblock fillIblock()
+	 * @method \Bitrix\Iblock\EO_Element getWfParentElement()
+	 * @method \Bitrix\Iblock\EO_Element remindActualWfParentElement()
+	 * @method \Bitrix\Iblock\EO_Element requireWfParentElement()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setWfParentElement(\Bitrix\Iblock\EO_Element $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetWfParentElement()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetWfParentElement()
+	 * @method bool hasWfParentElement()
+	 * @method bool isWfParentElementFilled()
+	 * @method bool isWfParentElementChanged()
+	 * @method \Bitrix\Iblock\EO_Element fillWfParentElement()
+	 * @method \Bitrix\Iblock\EO_Section getIblockSection()
+	 * @method \Bitrix\Iblock\EO_Section remindActualIblockSection()
+	 * @method \Bitrix\Iblock\EO_Section requireIblockSection()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setIblockSection(\Bitrix\Iblock\EO_Section $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetIblockSection()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetIblockSection()
+	 * @method bool hasIblockSection()
+	 * @method bool isIblockSectionFilled()
+	 * @method bool isIblockSectionChanged()
+	 * @method \Bitrix\Iblock\EO_Section fillIblockSection()
+	 * @method \Bitrix\Main\EO_User getModifiedByUser()
+	 * @method \Bitrix\Main\EO_User remindActualModifiedByUser()
+	 * @method \Bitrix\Main\EO_User requireModifiedByUser()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setModifiedByUser(\Bitrix\Main\EO_User $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetModifiedByUser()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetModifiedByUser()
+	 * @method bool hasModifiedByUser()
+	 * @method bool isModifiedByUserFilled()
+	 * @method bool isModifiedByUserChanged()
+	 * @method \Bitrix\Main\EO_User fillModifiedByUser()
+	 * @method \Bitrix\Main\EO_User getCreatedByUser()
+	 * @method \Bitrix\Main\EO_User remindActualCreatedByUser()
+	 * @method \Bitrix\Main\EO_User requireCreatedByUser()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setCreatedByUser(\Bitrix\Main\EO_User $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetCreatedByUser()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetCreatedByUser()
+	 * @method bool hasCreatedByUser()
+	 * @method bool isCreatedByUserFilled()
+	 * @method bool isCreatedByUserChanged()
+	 * @method \Bitrix\Main\EO_User fillCreatedByUser()
+	 * @method \Bitrix\Main\EO_User getWfLockedByUser()
+	 * @method \Bitrix\Main\EO_User remindActualWfLockedByUser()
+	 * @method \Bitrix\Main\EO_User requireWfLockedByUser()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setWfLockedByUser(\Bitrix\Main\EO_User $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetWfLockedByUser()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetWfLockedByUser()
+	 * @method bool hasWfLockedByUser()
+	 * @method bool isWfLockedByUserFilled()
+	 * @method bool isWfLockedByUserChanged()
+	 * @method \Bitrix\Main\EO_User fillWfLockedByUser()
+	 * @method \Bitrix\Iblock\EO_Section_Collection getSections()
+	 * @method \Bitrix\Iblock\EO_Section_Collection requireSections()
+	 * @method \Bitrix\Iblock\EO_Section_Collection fillSections()
+	 * @method bool hasSections()
+	 * @method bool isSectionsFilled()
+	 * @method bool isSectionsChanged()
+	 * @method void addToSections(\Bitrix\Iblock\EO_Section $section)
+	 * @method void removeFromSections(\Bitrix\Iblock\EO_Section $section)
+	 * @method void removeAllSections()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetSections()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetSections()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18 getClass()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18 remindActualClass()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18 requireClass()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators setClass(\Bitrix\Iblock\Elements\EO_IblockProperty18|\Bitrix\Iblock\ORM\PropertyValue|\string $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators resetClass()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unsetClass()
+	 * @method bool hasClass()
+	 * @method bool isClassFilled()
+	 * @method bool isClassChanged()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18 fillClass()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @property-read array $primary
+	 * @property-read int $state @see \Bitrix\Main\ORM\Objectify\State
+	 * @property-read \Bitrix\Main\Type\Dictionary $customData
+	 * @property \Bitrix\Main\Authentication\Context $authContext
+	 * @method mixed get($fieldName)
+	 * @method mixed remindActual($fieldName)
+	 * @method mixed require($fieldName)
+	 * @method bool has($fieldName)
+	 * @method bool isFilled($fieldName)
+	 * @method bool isChanged($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators set($fieldName, $value)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators reset($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators unset($fieldName)
+	 * @method void addTo($fieldName, $value)
+	 * @method void removeFrom($fieldName, $value)
+	 * @method void removeAll($fieldName)
+	 * @method \Bitrix\Main\ORM\Data\Result delete()
+	 * @method mixed fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method mixed[] collectValues($valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL)
+	 * @method \Bitrix\Main\ORM\Data\AddResult|\Bitrix\Main\ORM\Data\UpdateResult|\Bitrix\Main\ORM\Data\Result save()
+	 * @method static \Bitrix\Iblock\Elements\EO_ElementIndicators wakeUp($data)
+	 */
+	class EO_ElementIndicators {
+		/* @var \Bitrix\Iblock\Elements\ElementIndicatorsTable */
+		static public $dataClass = '\Bitrix\Iblock\Elements\ElementIndicatorsTable';
+		/**
+		 * @param bool|array $setDefaultValues
+		 */
+		public function __construct($setDefaultValues = true) {}
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_ElementIndicators_Collection
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int[] getIdList()
+	 * @method \Bitrix\Main\Type\DateTime[] getTimestampXList()
+	 * @method \Bitrix\Main\Type\DateTime[] fillTimestampX()
+	 * @method \int[] getModifiedByList()
+	 * @method \int[] fillModifiedBy()
+	 * @method \Bitrix\Main\Type\DateTime[] getDateCreateList()
+	 * @method \Bitrix\Main\Type\DateTime[] fillDateCreate()
+	 * @method \int[] getCreatedByList()
+	 * @method \int[] fillCreatedBy()
+	 * @method \int[] getIblockIdList()
+	 * @method \int[] fillIblockId()
+	 * @method \int[] getIblockSectionIdList()
+	 * @method \int[] fillIblockSectionId()
+	 * @method \boolean[] getActiveList()
+	 * @method \boolean[] fillActive()
+	 * @method \Bitrix\Main\Type\DateTime[] getActiveFromList()
+	 * @method \Bitrix\Main\Type\DateTime[] fillActiveFrom()
+	 * @method \Bitrix\Main\Type\DateTime[] getActiveToList()
+	 * @method \Bitrix\Main\Type\DateTime[] fillActiveTo()
+	 * @method \int[] getSortList()
+	 * @method \int[] fillSort()
+	 * @method \string[] getNameList()
+	 * @method \string[] fillName()
+	 * @method \int[] getPreviewPictureList()
+	 * @method \int[] fillPreviewPicture()
+	 * @method \string[] getPreviewTextList()
+	 * @method \string[] fillPreviewText()
+	 * @method \string[] getPreviewTextTypeList()
+	 * @method \string[] fillPreviewTextType()
+	 * @method \int[] getDetailPictureList()
+	 * @method \int[] fillDetailPicture()
+	 * @method \string[] getDetailTextList()
+	 * @method \string[] fillDetailText()
+	 * @method \string[] getDetailTextTypeList()
+	 * @method \string[] fillDetailTextType()
+	 * @method \string[] getSearchableContentList()
+	 * @method \string[] fillSearchableContent()
+	 * @method \int[] getWfStatusIdList()
+	 * @method \int[] fillWfStatusId()
+	 * @method \int[] getWfParentElementIdList()
+	 * @method \int[] fillWfParentElementId()
+	 * @method \string[] getWfNewList()
+	 * @method \string[] fillWfNew()
+	 * @method \int[] getWfLockedByList()
+	 * @method \int[] fillWfLockedBy()
+	 * @method \Bitrix\Main\Type\DateTime[] getWfDateLockList()
+	 * @method \Bitrix\Main\Type\DateTime[] fillWfDateLock()
+	 * @method \string[] getWfCommentsList()
+	 * @method \string[] fillWfComments()
+	 * @method \boolean[] getInSectionsList()
+	 * @method \boolean[] fillInSections()
+	 * @method \string[] getXmlIdList()
+	 * @method \string[] fillXmlId()
+	 * @method \string[] getCodeList()
+	 * @method \string[] fillCode()
+	 * @method \string[] getTagsList()
+	 * @method \string[] fillTags()
+	 * @method \string[] getTmpIdList()
+	 * @method \string[] fillTmpId()
+	 * @method \int[] getShowCounterList()
+	 * @method \int[] fillShowCounter()
+	 * @method \Bitrix\Main\Type\DateTime[] getShowCounterStartList()
+	 * @method \Bitrix\Main\Type\DateTime[] fillShowCounterStart()
+	 * @method \Bitrix\Iblock\Iblock[] getIblockList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators_Collection getIblockCollection()
+	 * @method \Bitrix\Iblock\EO_Iblock_Collection fillIblock()
+	 * @method \Bitrix\Iblock\EO_Element[] getWfParentElementList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators_Collection getWfParentElementCollection()
+	 * @method \Bitrix\Iblock\EO_Element_Collection fillWfParentElement()
+	 * @method \Bitrix\Iblock\EO_Section[] getIblockSectionList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators_Collection getIblockSectionCollection()
+	 * @method \Bitrix\Iblock\EO_Section_Collection fillIblockSection()
+	 * @method \Bitrix\Main\EO_User[] getModifiedByUserList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators_Collection getModifiedByUserCollection()
+	 * @method \Bitrix\Main\EO_User_Collection fillModifiedByUser()
+	 * @method \Bitrix\Main\EO_User[] getCreatedByUserList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators_Collection getCreatedByUserCollection()
+	 * @method \Bitrix\Main\EO_User_Collection fillCreatedByUser()
+	 * @method \Bitrix\Main\EO_User[] getWfLockedByUserList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators_Collection getWfLockedByUserCollection()
+	 * @method \Bitrix\Main\EO_User_Collection fillWfLockedByUser()
+	 * @method \Bitrix\Iblock\EO_Section_Collection[] getSectionsList()
+	 * @method \Bitrix\Iblock\EO_Section_Collection getSectionsCollection()
+	 * @method \Bitrix\Iblock\EO_Section_Collection fillSections()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18[] getClassList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators_Collection getClassCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18_Collection fillClass()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @method void add(\Bitrix\Iblock\Elements\EO_ElementIndicators $object)
+	 * @method bool has(\Bitrix\Iblock\Elements\EO_ElementIndicators $object)
+	 * @method bool hasByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators getByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators[] getAll()
+	 * @method bool remove(\Bitrix\Iblock\Elements\EO_ElementIndicators $object)
+	 * @method void removeByPrimary($primary)
+	 * @method array|\Bitrix\Main\ORM\Objectify\Collection|null fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method static \Bitrix\Iblock\Elements\EO_ElementIndicators_Collection wakeUp($data)
+	 * @method \Bitrix\Main\ORM\Data\Result save($ignoreEvents = false)
+	 * @method void offsetSet() ArrayAccess
+	 * @method void offsetExists() ArrayAccess
+	 * @method void offsetUnset() ArrayAccess
+	 * @method void offsetGet() ArrayAccess
+	 * @method void rewind() Iterator
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators current() Iterator
+	 * @method mixed key() Iterator
+	 * @method void next() Iterator
+	 * @method bool valid() Iterator
+	 * @method int count() Countable
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators_Collection merge(?\Bitrix\Iblock\Elements\EO_ElementIndicators_Collection $collection)
+	 * @method bool isEmpty()
+	 * @method array collectValues(int $valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, int $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL, bool $recursive = false)
+	 */
+	class EO_ElementIndicators_Collection implements \ArrayAccess, \Iterator, \Countable {
+		/* @var \Bitrix\Iblock\Elements\ElementIndicatorsTable */
+		static public $dataClass = '\Bitrix\Iblock\Elements\ElementIndicatorsTable';
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * @method static \Bitrix\Iblock\ORM\Query query()
+	 * @method static EO_ElementIndicators_Result getByPrimary($primary, array $parameters = [])
+	 * @method static EO_ElementIndicators_Result getById($id)
+	 * @method static EO_ElementIndicators_Result getList(array $parameters = [])
+	 * @method static EO_ElementIndicators_Entity getEntity()
+	 * @method static \Bitrix\Iblock\Elements\EO_ElementIndicators createObject($setDefaultValues = true)
+	 * @method static \Bitrix\Iblock\Elements\EO_ElementIndicators_Collection createCollection()
+	 * @method static \Bitrix\Iblock\Elements\EO_ElementIndicators wakeUpObject($row)
+	 * @method static \Bitrix\Iblock\Elements\EO_ElementIndicators_Collection wakeUpCollection($rows)
+	 */
+	class ElementIndicatorsTable extends \Bitrix\Main\ORM\Data\DataManager {}
+	/**
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @method EO_ElementIndicators_Result exec()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators_Collection fetchCollection()
+	 */
+	class EO_ElementIndicators_Query extends \Bitrix\Main\ORM\Query\Query {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators_Collection fetchCollection()
+	 */
+	class EO_ElementIndicators_Result extends \Bitrix\Main\ORM\Query\Result {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators createObject($setDefaultValues = true)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators_Collection createCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators wakeUpObject($row)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators_Collection wakeUpCollection($rows)
+	 */
+	class EO_ElementIndicators_Entity extends \Bitrix\Main\ORM\Entity {}
+}
+/* ORMENTITYANNOTATION:Bitrix\Iblock\Elements\IblockProperty18Table */
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty18
+	 * @see \Bitrix\Iblock\Elements\IblockProperty18Table
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int getIblockElementId()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18 setIblockElementId(\int|\Bitrix\Main\DB\SqlExpression $iblockElementId)
+	 * @method bool hasIblockElementId()
+	 * @method bool isIblockElementIdFilled()
+	 * @method bool isIblockElementIdChanged()
+	 * @method \string getValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18 setValue(\string|\Bitrix\Main\DB\SqlExpression $value)
+	 * @method bool hasValue()
+	 * @method bool isValueFilled()
+	 * @method bool isValueChanged()
+	 * @method \string remindActualValue()
+	 * @method \string requireValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18 resetValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18 unsetValue()
+	 * @method \string fillValue()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @property-read array $primary
+	 * @property-read int $state @see \Bitrix\Main\ORM\Objectify\State
+	 * @property-read \Bitrix\Main\Type\Dictionary $customData
+	 * @property \Bitrix\Main\Authentication\Context $authContext
+	 * @method mixed get($fieldName)
+	 * @method mixed remindActual($fieldName)
+	 * @method mixed require($fieldName)
+	 * @method bool has($fieldName)
+	 * @method bool isFilled($fieldName)
+	 * @method bool isChanged($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18 set($fieldName, $value)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18 reset($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18 unset($fieldName)
+	 * @method void addTo($fieldName, $value)
+	 * @method void removeFrom($fieldName, $value)
+	 * @method void removeAll($fieldName)
+	 * @method \Bitrix\Main\ORM\Data\Result delete()
+	 * @method mixed fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method mixed[] collectValues($valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL)
+	 * @method \Bitrix\Main\ORM\Data\AddResult|\Bitrix\Main\ORM\Data\UpdateResult|\Bitrix\Main\ORM\Data\Result save()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty18 wakeUp($data)
+	 */
+	class EO_IblockProperty18 {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty18Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty18Table';
+		/**
+		 * @param bool|array $setDefaultValues
+		 */
+		public function __construct($setDefaultValues = true) {}
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty18_Collection
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int[] getIblockElementIdList()
+	 * @method \string[] getValueList()
+	 * @method \string[] fillValue()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @method void add(\Bitrix\Iblock\Elements\EO_IblockProperty18 $object)
+	 * @method bool has(\Bitrix\Iblock\Elements\EO_IblockProperty18 $object)
+	 * @method bool hasByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18 getByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18[] getAll()
+	 * @method bool remove(\Bitrix\Iblock\Elements\EO_IblockProperty18 $object)
+	 * @method void removeByPrimary($primary)
+	 * @method array|\Bitrix\Main\ORM\Objectify\Collection|null fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty18_Collection wakeUp($data)
+	 * @method \Bitrix\Main\ORM\Data\Result save($ignoreEvents = false)
+	 * @method void offsetSet() ArrayAccess
+	 * @method void offsetExists() ArrayAccess
+	 * @method void offsetUnset() ArrayAccess
+	 * @method void offsetGet() ArrayAccess
+	 * @method void rewind() Iterator
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18 current() Iterator
+	 * @method mixed key() Iterator
+	 * @method void next() Iterator
+	 * @method bool valid() Iterator
+	 * @method int count() Countable
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18_Collection merge(?\Bitrix\Iblock\Elements\EO_IblockProperty18_Collection $collection)
+	 * @method bool isEmpty()
+	 * @method array collectValues(int $valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, int $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL, bool $recursive = false)
+	 */
+	class EO_IblockProperty18_Collection implements \ArrayAccess, \Iterator, \Countable {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty18Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty18Table';
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * @method static EO_IblockProperty18_Query query()
+	 * @method static EO_IblockProperty18_Result getByPrimary($primary, array $parameters = [])
+	 * @method static EO_IblockProperty18_Result getById($id)
+	 * @method static EO_IblockProperty18_Result getList(array $parameters = [])
+	 * @method static EO_IblockProperty18_Entity getEntity()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty18 createObject($setDefaultValues = true)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty18_Collection createCollection()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty18 wakeUpObject($row)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty18_Collection wakeUpCollection($rows)
+	 */
+	class IblockProperty18Table extends \Bitrix\Main\ORM\Data\DataManager {}
+	/**
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @method EO_IblockProperty18_Result exec()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18_Collection fetchCollection()
+	 */
+	class EO_IblockProperty18_Query extends \Bitrix\Main\ORM\Query\Query {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18_Collection fetchCollection()
+	 */
+	class EO_IblockProperty18_Result extends \Bitrix\Main\ORM\Query\Result {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18 createObject($setDefaultValues = true)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18_Collection createCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18 wakeUpObject($row)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty18_Collection wakeUpCollection($rows)
+	 */
+	class EO_IblockProperty18_Entity extends \Bitrix\Main\ORM\Entity {}
+}
+/* ORMENTITYANNOTATION:Bitrix\Iblock\Elements\IblockProperty17Table */
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty17
+	 * @see \Bitrix\Iblock\Elements\IblockProperty17Table
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int getIblockElementId()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 setIblockElementId(\int|\Bitrix\Main\DB\SqlExpression $iblockElementId)
+	 * @method bool hasIblockElementId()
+	 * @method bool isIblockElementIdFilled()
+	 * @method bool isIblockElementIdChanged()
+	 * @method \int getValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 setValue(\int|\Bitrix\Main\DB\SqlExpression $value)
+	 * @method bool hasValue()
+	 * @method bool isValueFilled()
+	 * @method bool isValueChanged()
+	 * @method \int remindActualValue()
+	 * @method \int requireValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 resetValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 unsetValue()
+	 * @method \int fillValue()
+	 * @method \Bitrix\Iblock\EO_PropertyEnumeration getItem()
+	 * @method \Bitrix\Iblock\EO_PropertyEnumeration remindActualItem()
+	 * @method \Bitrix\Iblock\EO_PropertyEnumeration requireItem()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 setItem(\Bitrix\Iblock\EO_PropertyEnumeration $object)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 resetItem()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 unsetItem()
+	 * @method bool hasItem()
+	 * @method bool isItemFilled()
+	 * @method bool isItemChanged()
+	 * @method \Bitrix\Iblock\EO_PropertyEnumeration fillItem()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @property-read array $primary
+	 * @property-read int $state @see \Bitrix\Main\ORM\Objectify\State
+	 * @property-read \Bitrix\Main\Type\Dictionary $customData
+	 * @property \Bitrix\Main\Authentication\Context $authContext
+	 * @method mixed get($fieldName)
+	 * @method mixed remindActual($fieldName)
+	 * @method mixed require($fieldName)
+	 * @method bool has($fieldName)
+	 * @method bool isFilled($fieldName)
+	 * @method bool isChanged($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 set($fieldName, $value)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 reset($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 unset($fieldName)
+	 * @method void addTo($fieldName, $value)
+	 * @method void removeFrom($fieldName, $value)
+	 * @method void removeAll($fieldName)
+	 * @method \Bitrix\Main\ORM\Data\Result delete()
+	 * @method mixed fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method mixed[] collectValues($valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL)
+	 * @method \Bitrix\Main\ORM\Data\AddResult|\Bitrix\Main\ORM\Data\UpdateResult|\Bitrix\Main\ORM\Data\Result save()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty17 wakeUp($data)
+	 */
+	class EO_IblockProperty17 {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty17Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty17Table';
+		/**
+		 * @param bool|array $setDefaultValues
+		 */
+		public function __construct($setDefaultValues = true) {}
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty17_Collection
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int[] getIblockElementIdList()
+	 * @method \int[] getValueList()
+	 * @method \int[] fillValue()
+	 * @method \Bitrix\Iblock\EO_PropertyEnumeration[] getItemList()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17_Collection getItemCollection()
+	 * @method \Bitrix\Iblock\EO_PropertyEnumeration_Collection fillItem()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @method void add(\Bitrix\Iblock\Elements\EO_IblockProperty17 $object)
+	 * @method bool has(\Bitrix\Iblock\Elements\EO_IblockProperty17 $object)
+	 * @method bool hasByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 getByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17[] getAll()
+	 * @method bool remove(\Bitrix\Iblock\Elements\EO_IblockProperty17 $object)
+	 * @method void removeByPrimary($primary)
+	 * @method array|\Bitrix\Main\ORM\Objectify\Collection|null fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty17_Collection wakeUp($data)
+	 * @method \Bitrix\Main\ORM\Data\Result save($ignoreEvents = false)
+	 * @method void offsetSet() ArrayAccess
+	 * @method void offsetExists() ArrayAccess
+	 * @method void offsetUnset() ArrayAccess
+	 * @method void offsetGet() ArrayAccess
+	 * @method void rewind() Iterator
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 current() Iterator
+	 * @method mixed key() Iterator
+	 * @method void next() Iterator
+	 * @method bool valid() Iterator
+	 * @method int count() Countable
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17_Collection merge(?\Bitrix\Iblock\Elements\EO_IblockProperty17_Collection $collection)
+	 * @method bool isEmpty()
+	 * @method array collectValues(int $valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, int $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL, bool $recursive = false)
+	 */
+	class EO_IblockProperty17_Collection implements \ArrayAccess, \Iterator, \Countable {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty17Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty17Table';
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * @method static EO_IblockProperty17_Query query()
+	 * @method static EO_IblockProperty17_Result getByPrimary($primary, array $parameters = [])
+	 * @method static EO_IblockProperty17_Result getById($id)
+	 * @method static EO_IblockProperty17_Result getList(array $parameters = [])
+	 * @method static EO_IblockProperty17_Entity getEntity()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty17 createObject($setDefaultValues = true)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty17_Collection createCollection()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty17 wakeUpObject($row)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty17_Collection wakeUpCollection($rows)
+	 */
+	class IblockProperty17Table extends \Bitrix\Main\ORM\Data\DataManager {}
+	/**
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @method EO_IblockProperty17_Result exec()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17_Collection fetchCollection()
+	 */
+	class EO_IblockProperty17_Query extends \Bitrix\Main\ORM\Query\Query {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17_Collection fetchCollection()
+	 */
+	class EO_IblockProperty17_Result extends \Bitrix\Main\ORM\Query\Result {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 createObject($setDefaultValues = true)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17_Collection createCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17 wakeUpObject($row)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty17_Collection wakeUpCollection($rows)
+	 */
+	class EO_IblockProperty17_Entity extends \Bitrix\Main\ORM\Entity {}
+}
+/* ORMENTITYANNOTATION:Bitrix\Iblock\Elements\ElementIndicatorVariantsTable */
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_ElementIndicatorVariants
+	 * @see \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int getId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setId(\int|\Bitrix\Main\DB\SqlExpression $id)
+	 * @method bool hasId()
+	 * @method bool isIdFilled()
+	 * @method bool isIdChanged()
+	 * @method \Bitrix\Main\Type\DateTime getTimestampX()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setTimestampX(\Bitrix\Main\Type\DateTime|\Bitrix\Main\DB\SqlExpression $timestampX)
+	 * @method bool hasTimestampX()
+	 * @method bool isTimestampXFilled()
+	 * @method bool isTimestampXChanged()
+	 * @method \Bitrix\Main\Type\DateTime remindActualTimestampX()
+	 * @method \Bitrix\Main\Type\DateTime requireTimestampX()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetTimestampX()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetTimestampX()
+	 * @method \Bitrix\Main\Type\DateTime fillTimestampX()
+	 * @method \int getModifiedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setModifiedBy(\int|\Bitrix\Main\DB\SqlExpression $modifiedBy)
+	 * @method bool hasModifiedBy()
+	 * @method bool isModifiedByFilled()
+	 * @method bool isModifiedByChanged()
+	 * @method \int remindActualModifiedBy()
+	 * @method \int requireModifiedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetModifiedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetModifiedBy()
+	 * @method \int fillModifiedBy()
+	 * @method \Bitrix\Main\Type\DateTime getDateCreate()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setDateCreate(\Bitrix\Main\Type\DateTime|\Bitrix\Main\DB\SqlExpression $dateCreate)
+	 * @method bool hasDateCreate()
+	 * @method bool isDateCreateFilled()
+	 * @method bool isDateCreateChanged()
+	 * @method \Bitrix\Main\Type\DateTime remindActualDateCreate()
+	 * @method \Bitrix\Main\Type\DateTime requireDateCreate()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetDateCreate()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetDateCreate()
+	 * @method \Bitrix\Main\Type\DateTime fillDateCreate()
+	 * @method \int getCreatedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setCreatedBy(\int|\Bitrix\Main\DB\SqlExpression $createdBy)
+	 * @method bool hasCreatedBy()
+	 * @method bool isCreatedByFilled()
+	 * @method bool isCreatedByChanged()
+	 * @method \int remindActualCreatedBy()
+	 * @method \int requireCreatedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetCreatedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetCreatedBy()
+	 * @method \int fillCreatedBy()
+	 * @method \int getIblockId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setIblockId(\int|\Bitrix\Main\DB\SqlExpression $iblockId)
+	 * @method bool hasIblockId()
+	 * @method bool isIblockIdFilled()
+	 * @method bool isIblockIdChanged()
+	 * @method \int remindActualIblockId()
+	 * @method \int requireIblockId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetIblockId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetIblockId()
+	 * @method \int fillIblockId()
+	 * @method \int getIblockSectionId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setIblockSectionId(\int|\Bitrix\Main\DB\SqlExpression $iblockSectionId)
+	 * @method bool hasIblockSectionId()
+	 * @method bool isIblockSectionIdFilled()
+	 * @method bool isIblockSectionIdChanged()
+	 * @method \int remindActualIblockSectionId()
+	 * @method \int requireIblockSectionId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetIblockSectionId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetIblockSectionId()
+	 * @method \int fillIblockSectionId()
+	 * @method \boolean getActive()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setActive(\boolean|\Bitrix\Main\DB\SqlExpression $active)
+	 * @method bool hasActive()
+	 * @method bool isActiveFilled()
+	 * @method bool isActiveChanged()
+	 * @method \boolean remindActualActive()
+	 * @method \boolean requireActive()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetActive()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetActive()
+	 * @method \boolean fillActive()
+	 * @method \Bitrix\Main\Type\DateTime getActiveFrom()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setActiveFrom(\Bitrix\Main\Type\DateTime|\Bitrix\Main\DB\SqlExpression $activeFrom)
+	 * @method bool hasActiveFrom()
+	 * @method bool isActiveFromFilled()
+	 * @method bool isActiveFromChanged()
+	 * @method \Bitrix\Main\Type\DateTime remindActualActiveFrom()
+	 * @method \Bitrix\Main\Type\DateTime requireActiveFrom()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetActiveFrom()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetActiveFrom()
+	 * @method \Bitrix\Main\Type\DateTime fillActiveFrom()
+	 * @method \Bitrix\Main\Type\DateTime getActiveTo()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setActiveTo(\Bitrix\Main\Type\DateTime|\Bitrix\Main\DB\SqlExpression $activeTo)
+	 * @method bool hasActiveTo()
+	 * @method bool isActiveToFilled()
+	 * @method bool isActiveToChanged()
+	 * @method \Bitrix\Main\Type\DateTime remindActualActiveTo()
+	 * @method \Bitrix\Main\Type\DateTime requireActiveTo()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetActiveTo()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetActiveTo()
+	 * @method \Bitrix\Main\Type\DateTime fillActiveTo()
+	 * @method \int getSort()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setSort(\int|\Bitrix\Main\DB\SqlExpression $sort)
+	 * @method bool hasSort()
+	 * @method bool isSortFilled()
+	 * @method bool isSortChanged()
+	 * @method \int remindActualSort()
+	 * @method \int requireSort()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetSort()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetSort()
+	 * @method \int fillSort()
+	 * @method \string getName()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setName(\string|\Bitrix\Main\DB\SqlExpression $name)
+	 * @method bool hasName()
+	 * @method bool isNameFilled()
+	 * @method bool isNameChanged()
+	 * @method \string remindActualName()
+	 * @method \string requireName()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetName()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetName()
+	 * @method \string fillName()
+	 * @method \int getPreviewPicture()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setPreviewPicture(\int|\Bitrix\Main\DB\SqlExpression $previewPicture)
+	 * @method bool hasPreviewPicture()
+	 * @method bool isPreviewPictureFilled()
+	 * @method bool isPreviewPictureChanged()
+	 * @method \int remindActualPreviewPicture()
+	 * @method \int requirePreviewPicture()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetPreviewPicture()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetPreviewPicture()
+	 * @method \int fillPreviewPicture()
+	 * @method \string getPreviewText()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setPreviewText(\string|\Bitrix\Main\DB\SqlExpression $previewText)
+	 * @method bool hasPreviewText()
+	 * @method bool isPreviewTextFilled()
+	 * @method bool isPreviewTextChanged()
+	 * @method \string remindActualPreviewText()
+	 * @method \string requirePreviewText()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetPreviewText()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetPreviewText()
+	 * @method \string fillPreviewText()
+	 * @method \string getPreviewTextType()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setPreviewTextType(\string|\Bitrix\Main\DB\SqlExpression $previewTextType)
+	 * @method bool hasPreviewTextType()
+	 * @method bool isPreviewTextTypeFilled()
+	 * @method bool isPreviewTextTypeChanged()
+	 * @method \string remindActualPreviewTextType()
+	 * @method \string requirePreviewTextType()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetPreviewTextType()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetPreviewTextType()
+	 * @method \string fillPreviewTextType()
+	 * @method \int getDetailPicture()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setDetailPicture(\int|\Bitrix\Main\DB\SqlExpression $detailPicture)
+	 * @method bool hasDetailPicture()
+	 * @method bool isDetailPictureFilled()
+	 * @method bool isDetailPictureChanged()
+	 * @method \int remindActualDetailPicture()
+	 * @method \int requireDetailPicture()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetDetailPicture()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetDetailPicture()
+	 * @method \int fillDetailPicture()
+	 * @method \string getDetailText()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setDetailText(\string|\Bitrix\Main\DB\SqlExpression $detailText)
+	 * @method bool hasDetailText()
+	 * @method bool isDetailTextFilled()
+	 * @method bool isDetailTextChanged()
+	 * @method \string remindActualDetailText()
+	 * @method \string requireDetailText()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetDetailText()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetDetailText()
+	 * @method \string fillDetailText()
+	 * @method \string getDetailTextType()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setDetailTextType(\string|\Bitrix\Main\DB\SqlExpression $detailTextType)
+	 * @method bool hasDetailTextType()
+	 * @method bool isDetailTextTypeFilled()
+	 * @method bool isDetailTextTypeChanged()
+	 * @method \string remindActualDetailTextType()
+	 * @method \string requireDetailTextType()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetDetailTextType()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetDetailTextType()
+	 * @method \string fillDetailTextType()
+	 * @method \string getSearchableContent()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setSearchableContent(\string|\Bitrix\Main\DB\SqlExpression $searchableContent)
+	 * @method bool hasSearchableContent()
+	 * @method bool isSearchableContentFilled()
+	 * @method bool isSearchableContentChanged()
+	 * @method \string remindActualSearchableContent()
+	 * @method \string requireSearchableContent()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetSearchableContent()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetSearchableContent()
+	 * @method \string fillSearchableContent()
+	 * @method \int getWfStatusId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setWfStatusId(\int|\Bitrix\Main\DB\SqlExpression $wfStatusId)
+	 * @method bool hasWfStatusId()
+	 * @method bool isWfStatusIdFilled()
+	 * @method bool isWfStatusIdChanged()
+	 * @method \int remindActualWfStatusId()
+	 * @method \int requireWfStatusId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetWfStatusId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetWfStatusId()
+	 * @method \int fillWfStatusId()
+	 * @method \int getWfParentElementId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setWfParentElementId(\int|\Bitrix\Main\DB\SqlExpression $wfParentElementId)
+	 * @method bool hasWfParentElementId()
+	 * @method bool isWfParentElementIdFilled()
+	 * @method bool isWfParentElementIdChanged()
+	 * @method \int remindActualWfParentElementId()
+	 * @method \int requireWfParentElementId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetWfParentElementId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetWfParentElementId()
+	 * @method \int fillWfParentElementId()
+	 * @method \string getWfNew()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setWfNew(\string|\Bitrix\Main\DB\SqlExpression $wfNew)
+	 * @method bool hasWfNew()
+	 * @method bool isWfNewFilled()
+	 * @method bool isWfNewChanged()
+	 * @method \string remindActualWfNew()
+	 * @method \string requireWfNew()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetWfNew()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetWfNew()
+	 * @method \string fillWfNew()
+	 * @method \int getWfLockedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setWfLockedBy(\int|\Bitrix\Main\DB\SqlExpression $wfLockedBy)
+	 * @method bool hasWfLockedBy()
+	 * @method bool isWfLockedByFilled()
+	 * @method bool isWfLockedByChanged()
+	 * @method \int remindActualWfLockedBy()
+	 * @method \int requireWfLockedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetWfLockedBy()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetWfLockedBy()
+	 * @method \int fillWfLockedBy()
+	 * @method \Bitrix\Main\Type\DateTime getWfDateLock()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setWfDateLock(\Bitrix\Main\Type\DateTime|\Bitrix\Main\DB\SqlExpression $wfDateLock)
+	 * @method bool hasWfDateLock()
+	 * @method bool isWfDateLockFilled()
+	 * @method bool isWfDateLockChanged()
+	 * @method \Bitrix\Main\Type\DateTime remindActualWfDateLock()
+	 * @method \Bitrix\Main\Type\DateTime requireWfDateLock()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetWfDateLock()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetWfDateLock()
+	 * @method \Bitrix\Main\Type\DateTime fillWfDateLock()
+	 * @method \string getWfComments()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setWfComments(\string|\Bitrix\Main\DB\SqlExpression $wfComments)
+	 * @method bool hasWfComments()
+	 * @method bool isWfCommentsFilled()
+	 * @method bool isWfCommentsChanged()
+	 * @method \string remindActualWfComments()
+	 * @method \string requireWfComments()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetWfComments()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetWfComments()
+	 * @method \string fillWfComments()
+	 * @method \boolean getInSections()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setInSections(\boolean|\Bitrix\Main\DB\SqlExpression $inSections)
+	 * @method bool hasInSections()
+	 * @method bool isInSectionsFilled()
+	 * @method bool isInSectionsChanged()
+	 * @method \boolean remindActualInSections()
+	 * @method \boolean requireInSections()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetInSections()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetInSections()
+	 * @method \boolean fillInSections()
+	 * @method \string getXmlId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setXmlId(\string|\Bitrix\Main\DB\SqlExpression $xmlId)
+	 * @method bool hasXmlId()
+	 * @method bool isXmlIdFilled()
+	 * @method bool isXmlIdChanged()
+	 * @method \string remindActualXmlId()
+	 * @method \string requireXmlId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetXmlId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetXmlId()
+	 * @method \string fillXmlId()
+	 * @method \string getCode()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setCode(\string|\Bitrix\Main\DB\SqlExpression $code)
+	 * @method bool hasCode()
+	 * @method bool isCodeFilled()
+	 * @method bool isCodeChanged()
+	 * @method \string remindActualCode()
+	 * @method \string requireCode()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetCode()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetCode()
+	 * @method \string fillCode()
+	 * @method \string getTags()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setTags(\string|\Bitrix\Main\DB\SqlExpression $tags)
+	 * @method bool hasTags()
+	 * @method bool isTagsFilled()
+	 * @method bool isTagsChanged()
+	 * @method \string remindActualTags()
+	 * @method \string requireTags()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetTags()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetTags()
+	 * @method \string fillTags()
+	 * @method \string getTmpId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setTmpId(\string|\Bitrix\Main\DB\SqlExpression $tmpId)
+	 * @method bool hasTmpId()
+	 * @method bool isTmpIdFilled()
+	 * @method bool isTmpIdChanged()
+	 * @method \string remindActualTmpId()
+	 * @method \string requireTmpId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetTmpId()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetTmpId()
+	 * @method \string fillTmpId()
+	 * @method \int getShowCounter()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setShowCounter(\int|\Bitrix\Main\DB\SqlExpression $showCounter)
+	 * @method bool hasShowCounter()
+	 * @method bool isShowCounterFilled()
+	 * @method bool isShowCounterChanged()
+	 * @method \int remindActualShowCounter()
+	 * @method \int requireShowCounter()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetShowCounter()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetShowCounter()
+	 * @method \int fillShowCounter()
+	 * @method \Bitrix\Main\Type\DateTime getShowCounterStart()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setShowCounterStart(\Bitrix\Main\Type\DateTime|\Bitrix\Main\DB\SqlExpression $showCounterStart)
+	 * @method bool hasShowCounterStart()
+	 * @method bool isShowCounterStartFilled()
+	 * @method bool isShowCounterStartChanged()
+	 * @method \Bitrix\Main\Type\DateTime remindActualShowCounterStart()
+	 * @method \Bitrix\Main\Type\DateTime requireShowCounterStart()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetShowCounterStart()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetShowCounterStart()
+	 * @method \Bitrix\Main\Type\DateTime fillShowCounterStart()
+	 * @method \Bitrix\Iblock\Iblock getIblock()
+	 * @method \Bitrix\Iblock\Iblock remindActualIblock()
+	 * @method \Bitrix\Iblock\Iblock requireIblock()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setIblock(\Bitrix\Iblock\Iblock $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetIblock()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetIblock()
+	 * @method bool hasIblock()
+	 * @method bool isIblockFilled()
+	 * @method bool isIblockChanged()
+	 * @method \Bitrix\Iblock\Iblock fillIblock()
+	 * @method \Bitrix\Iblock\EO_Element getWfParentElement()
+	 * @method \Bitrix\Iblock\EO_Element remindActualWfParentElement()
+	 * @method \Bitrix\Iblock\EO_Element requireWfParentElement()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setWfParentElement(\Bitrix\Iblock\EO_Element $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetWfParentElement()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetWfParentElement()
+	 * @method bool hasWfParentElement()
+	 * @method bool isWfParentElementFilled()
+	 * @method bool isWfParentElementChanged()
+	 * @method \Bitrix\Iblock\EO_Element fillWfParentElement()
+	 * @method \Bitrix\Iblock\EO_Section getIblockSection()
+	 * @method \Bitrix\Iblock\EO_Section remindActualIblockSection()
+	 * @method \Bitrix\Iblock\EO_Section requireIblockSection()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setIblockSection(\Bitrix\Iblock\EO_Section $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetIblockSection()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetIblockSection()
+	 * @method bool hasIblockSection()
+	 * @method bool isIblockSectionFilled()
+	 * @method bool isIblockSectionChanged()
+	 * @method \Bitrix\Iblock\EO_Section fillIblockSection()
+	 * @method \Bitrix\Main\EO_User getModifiedByUser()
+	 * @method \Bitrix\Main\EO_User remindActualModifiedByUser()
+	 * @method \Bitrix\Main\EO_User requireModifiedByUser()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setModifiedByUser(\Bitrix\Main\EO_User $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetModifiedByUser()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetModifiedByUser()
+	 * @method bool hasModifiedByUser()
+	 * @method bool isModifiedByUserFilled()
+	 * @method bool isModifiedByUserChanged()
+	 * @method \Bitrix\Main\EO_User fillModifiedByUser()
+	 * @method \Bitrix\Main\EO_User getCreatedByUser()
+	 * @method \Bitrix\Main\EO_User remindActualCreatedByUser()
+	 * @method \Bitrix\Main\EO_User requireCreatedByUser()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setCreatedByUser(\Bitrix\Main\EO_User $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetCreatedByUser()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetCreatedByUser()
+	 * @method bool hasCreatedByUser()
+	 * @method bool isCreatedByUserFilled()
+	 * @method bool isCreatedByUserChanged()
+	 * @method \Bitrix\Main\EO_User fillCreatedByUser()
+	 * @method \Bitrix\Main\EO_User getWfLockedByUser()
+	 * @method \Bitrix\Main\EO_User remindActualWfLockedByUser()
+	 * @method \Bitrix\Main\EO_User requireWfLockedByUser()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setWfLockedByUser(\Bitrix\Main\EO_User $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetWfLockedByUser()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetWfLockedByUser()
+	 * @method bool hasWfLockedByUser()
+	 * @method bool isWfLockedByUserFilled()
+	 * @method bool isWfLockedByUserChanged()
+	 * @method \Bitrix\Main\EO_User fillWfLockedByUser()
+	 * @method \Bitrix\Iblock\EO_Section_Collection getSections()
+	 * @method \Bitrix\Iblock\EO_Section_Collection requireSections()
+	 * @method \Bitrix\Iblock\EO_Section_Collection fillSections()
+	 * @method bool hasSections()
+	 * @method bool isSectionsFilled()
+	 * @method bool isSectionsChanged()
+	 * @method void addToSections(\Bitrix\Iblock\EO_Section $section)
+	 * @method void removeFromSections(\Bitrix\Iblock\EO_Section $section)
+	 * @method void removeAllSections()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetSections()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetSections()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 getIndicator()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 remindActualIndicator()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 requireIndicator()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setIndicator(\Bitrix\Iblock\Elements\EO_IblockProperty19|\Bitrix\Iblock\ORM\PropertyValue|\int $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetIndicator()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetIndicator()
+	 * @method bool hasIndicator()
+	 * @method bool isIndicatorFilled()
+	 * @method bool isIndicatorChanged()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 fillIndicator()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 getTicker()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 remindActualTicker()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 requireTicker()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setTicker(\Bitrix\Iblock\Elements\EO_IblockProperty20|\Bitrix\Iblock\ORM\PropertyValue|\int $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetTicker()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetTicker()
+	 * @method bool hasTicker()
+	 * @method bool isTickerFilled()
+	 * @method bool isTickerChanged()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 fillTicker()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21_Collection getParams()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21_Collection requireParams()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21_Collection fillParams()
+	 * @method bool hasParams()
+	 * @method bool isParamsFilled()
+	 * @method bool isParamsChanged()
+	 * @method void addToParams(\Bitrix\Iblock\Elements\EO_IblockProperty21|\Bitrix\Iblock\ORM\PropertyValue|\string $iblockProperty21)
+	 * @method void removeFromParams(\Bitrix\Iblock\Elements\EO_IblockProperty21|\Bitrix\Iblock\ORM\PropertyValue|\string $iblockProperty21)
+	 * @method void removeAllParams()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetParams()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetParams()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22 getUpdatePeriod()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22 remindActualUpdatePeriod()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22 requireUpdatePeriod()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setUpdatePeriod(\Bitrix\Iblock\Elements\EO_IblockProperty22|\Bitrix\Iblock\ORM\PropertyValue|\float $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetUpdatePeriod()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetUpdatePeriod()
+	 * @method bool hasUpdatePeriod()
+	 * @method bool isUpdatePeriodFilled()
+	 * @method bool isUpdatePeriodChanged()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22 fillUpdatePeriod()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23 getUpdatedDatatime()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23 remindActualUpdatedDatatime()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23 requireUpdatedDatatime()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants setUpdatedDatatime(\Bitrix\Iblock\Elements\EO_IblockProperty23|\Bitrix\Iblock\ORM\PropertyValue|\string $object)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants resetUpdatedDatatime()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unsetUpdatedDatatime()
+	 * @method bool hasUpdatedDatatime()
+	 * @method bool isUpdatedDatatimeFilled()
+	 * @method bool isUpdatedDatatimeChanged()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23 fillUpdatedDatatime()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @property-read array $primary
+	 * @property-read int $state @see \Bitrix\Main\ORM\Objectify\State
+	 * @property-read \Bitrix\Main\Type\Dictionary $customData
+	 * @property \Bitrix\Main\Authentication\Context $authContext
+	 * @method mixed get($fieldName)
+	 * @method mixed remindActual($fieldName)
+	 * @method mixed require($fieldName)
+	 * @method bool has($fieldName)
+	 * @method bool isFilled($fieldName)
+	 * @method bool isChanged($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants set($fieldName, $value)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants reset($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants unset($fieldName)
+	 * @method void addTo($fieldName, $value)
+	 * @method void removeFrom($fieldName, $value)
+	 * @method void removeAll($fieldName)
+	 * @method \Bitrix\Main\ORM\Data\Result delete()
+	 * @method mixed fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method mixed[] collectValues($valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL)
+	 * @method \Bitrix\Main\ORM\Data\AddResult|\Bitrix\Main\ORM\Data\UpdateResult|\Bitrix\Main\ORM\Data\Result save()
+	 * @method static \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants wakeUp($data)
+	 */
+	class EO_ElementIndicatorVariants {
+		/* @var \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable */
+		static public $dataClass = '\Bitrix\Iblock\Elements\ElementIndicatorVariantsTable';
+		/**
+		 * @param bool|array $setDefaultValues
+		 */
+		public function __construct($setDefaultValues = true) {}
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_ElementIndicatorVariants_Collection
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int[] getIdList()
+	 * @method \Bitrix\Main\Type\DateTime[] getTimestampXList()
+	 * @method \Bitrix\Main\Type\DateTime[] fillTimestampX()
+	 * @method \int[] getModifiedByList()
+	 * @method \int[] fillModifiedBy()
+	 * @method \Bitrix\Main\Type\DateTime[] getDateCreateList()
+	 * @method \Bitrix\Main\Type\DateTime[] fillDateCreate()
+	 * @method \int[] getCreatedByList()
+	 * @method \int[] fillCreatedBy()
+	 * @method \int[] getIblockIdList()
+	 * @method \int[] fillIblockId()
+	 * @method \int[] getIblockSectionIdList()
+	 * @method \int[] fillIblockSectionId()
+	 * @method \boolean[] getActiveList()
+	 * @method \boolean[] fillActive()
+	 * @method \Bitrix\Main\Type\DateTime[] getActiveFromList()
+	 * @method \Bitrix\Main\Type\DateTime[] fillActiveFrom()
+	 * @method \Bitrix\Main\Type\DateTime[] getActiveToList()
+	 * @method \Bitrix\Main\Type\DateTime[] fillActiveTo()
+	 * @method \int[] getSortList()
+	 * @method \int[] fillSort()
+	 * @method \string[] getNameList()
+	 * @method \string[] fillName()
+	 * @method \int[] getPreviewPictureList()
+	 * @method \int[] fillPreviewPicture()
+	 * @method \string[] getPreviewTextList()
+	 * @method \string[] fillPreviewText()
+	 * @method \string[] getPreviewTextTypeList()
+	 * @method \string[] fillPreviewTextType()
+	 * @method \int[] getDetailPictureList()
+	 * @method \int[] fillDetailPicture()
+	 * @method \string[] getDetailTextList()
+	 * @method \string[] fillDetailText()
+	 * @method \string[] getDetailTextTypeList()
+	 * @method \string[] fillDetailTextType()
+	 * @method \string[] getSearchableContentList()
+	 * @method \string[] fillSearchableContent()
+	 * @method \int[] getWfStatusIdList()
+	 * @method \int[] fillWfStatusId()
+	 * @method \int[] getWfParentElementIdList()
+	 * @method \int[] fillWfParentElementId()
+	 * @method \string[] getWfNewList()
+	 * @method \string[] fillWfNew()
+	 * @method \int[] getWfLockedByList()
+	 * @method \int[] fillWfLockedBy()
+	 * @method \Bitrix\Main\Type\DateTime[] getWfDateLockList()
+	 * @method \Bitrix\Main\Type\DateTime[] fillWfDateLock()
+	 * @method \string[] getWfCommentsList()
+	 * @method \string[] fillWfComments()
+	 * @method \boolean[] getInSectionsList()
+	 * @method \boolean[] fillInSections()
+	 * @method \string[] getXmlIdList()
+	 * @method \string[] fillXmlId()
+	 * @method \string[] getCodeList()
+	 * @method \string[] fillCode()
+	 * @method \string[] getTagsList()
+	 * @method \string[] fillTags()
+	 * @method \string[] getTmpIdList()
+	 * @method \string[] fillTmpId()
+	 * @method \int[] getShowCounterList()
+	 * @method \int[] fillShowCounter()
+	 * @method \Bitrix\Main\Type\DateTime[] getShowCounterStartList()
+	 * @method \Bitrix\Main\Type\DateTime[] fillShowCounterStart()
+	 * @method \Bitrix\Iblock\Iblock[] getIblockList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection getIblockCollection()
+	 * @method \Bitrix\Iblock\EO_Iblock_Collection fillIblock()
+	 * @method \Bitrix\Iblock\EO_Element[] getWfParentElementList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection getWfParentElementCollection()
+	 * @method \Bitrix\Iblock\EO_Element_Collection fillWfParentElement()
+	 * @method \Bitrix\Iblock\EO_Section[] getIblockSectionList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection getIblockSectionCollection()
+	 * @method \Bitrix\Iblock\EO_Section_Collection fillIblockSection()
+	 * @method \Bitrix\Main\EO_User[] getModifiedByUserList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection getModifiedByUserCollection()
+	 * @method \Bitrix\Main\EO_User_Collection fillModifiedByUser()
+	 * @method \Bitrix\Main\EO_User[] getCreatedByUserList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection getCreatedByUserCollection()
+	 * @method \Bitrix\Main\EO_User_Collection fillCreatedByUser()
+	 * @method \Bitrix\Main\EO_User[] getWfLockedByUserList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection getWfLockedByUserCollection()
+	 * @method \Bitrix\Main\EO_User_Collection fillWfLockedByUser()
+	 * @method \Bitrix\Iblock\EO_Section_Collection[] getSectionsList()
+	 * @method \Bitrix\Iblock\EO_Section_Collection getSectionsCollection()
+	 * @method \Bitrix\Iblock\EO_Section_Collection fillSections()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19[] getIndicatorList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection getIndicatorCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19_Collection fillIndicator()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20[] getTickerList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection getTickerCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20_Collection fillTicker()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21_Collection[] getParamsList()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21_Collection getParamsCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21_Collection fillParams()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22[] getUpdatePeriodList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection getUpdatePeriodCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22_Collection fillUpdatePeriod()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23[] getUpdatedDatatimeList()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection getUpdatedDatatimeCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23_Collection fillUpdatedDatatime()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @method void add(\Bitrix\Iblock\Elements\EO_ElementIndicatorVariants $object)
+	 * @method bool has(\Bitrix\Iblock\Elements\EO_ElementIndicatorVariants $object)
+	 * @method bool hasByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants getByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants[] getAll()
+	 * @method bool remove(\Bitrix\Iblock\Elements\EO_ElementIndicatorVariants $object)
+	 * @method void removeByPrimary($primary)
+	 * @method array|\Bitrix\Main\ORM\Objectify\Collection|null fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method static \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection wakeUp($data)
+	 * @method \Bitrix\Main\ORM\Data\Result save($ignoreEvents = false)
+	 * @method void offsetSet() ArrayAccess
+	 * @method void offsetExists() ArrayAccess
+	 * @method void offsetUnset() ArrayAccess
+	 * @method void offsetGet() ArrayAccess
+	 * @method void rewind() Iterator
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants current() Iterator
+	 * @method mixed key() Iterator
+	 * @method void next() Iterator
+	 * @method bool valid() Iterator
+	 * @method int count() Countable
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection merge(?\Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection $collection)
+	 * @method bool isEmpty()
+	 * @method array collectValues(int $valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, int $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL, bool $recursive = false)
+	 */
+	class EO_ElementIndicatorVariants_Collection implements \ArrayAccess, \Iterator, \Countable {
+		/* @var \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable */
+		static public $dataClass = '\Bitrix\Iblock\Elements\ElementIndicatorVariantsTable';
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * @method static \Bitrix\Iblock\ORM\Query query()
+	 * @method static EO_ElementIndicatorVariants_Result getByPrimary($primary, array $parameters = [])
+	 * @method static EO_ElementIndicatorVariants_Result getById($id)
+	 * @method static EO_ElementIndicatorVariants_Result getList(array $parameters = [])
+	 * @method static EO_ElementIndicatorVariants_Entity getEntity()
+	 * @method static \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants createObject($setDefaultValues = true)
+	 * @method static \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection createCollection()
+	 * @method static \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants wakeUpObject($row)
+	 * @method static \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection wakeUpCollection($rows)
+	 */
+	class ElementIndicatorVariantsTable extends \Bitrix\Main\ORM\Data\DataManager {}
+	/**
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @method EO_ElementIndicatorVariants_Result exec()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection fetchCollection()
+	 */
+	class EO_ElementIndicatorVariants_Query extends \Bitrix\Main\ORM\Query\Query {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection fetchCollection()
+	 */
+	class EO_ElementIndicatorVariants_Result extends \Bitrix\Main\ORM\Query\Result {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants createObject($setDefaultValues = true)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection createCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants wakeUpObject($row)
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection wakeUpCollection($rows)
+	 */
+	class EO_ElementIndicatorVariants_Entity extends \Bitrix\Main\ORM\Entity {}
+}
+/* ORMENTITYANNOTATION:Bitrix\Iblock\Elements\IblockProperty19Table */
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty19
+	 * @see \Bitrix\Iblock\Elements\IblockProperty19Table
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int getIblockElementId()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 setIblockElementId(\int|\Bitrix\Main\DB\SqlExpression $iblockElementId)
+	 * @method bool hasIblockElementId()
+	 * @method bool isIblockElementIdFilled()
+	 * @method bool isIblockElementIdChanged()
+	 * @method \int getValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 setValue(\int|\Bitrix\Main\DB\SqlExpression $value)
+	 * @method bool hasValue()
+	 * @method bool isValueFilled()
+	 * @method bool isValueChanged()
+	 * @method \int remindActualValue()
+	 * @method \int requireValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 resetValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 unsetValue()
+	 * @method \int fillValue()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators getElement()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators remindActualElement()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators requireElement()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 setElement(\Bitrix\Iblock\Elements\EO_ElementIndicators $object)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 resetElement()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 unsetElement()
+	 * @method bool hasElement()
+	 * @method bool isElementFilled()
+	 * @method bool isElementChanged()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators fillElement()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @property-read array $primary
+	 * @property-read int $state @see \Bitrix\Main\ORM\Objectify\State
+	 * @property-read \Bitrix\Main\Type\Dictionary $customData
+	 * @property \Bitrix\Main\Authentication\Context $authContext
+	 * @method mixed get($fieldName)
+	 * @method mixed remindActual($fieldName)
+	 * @method mixed require($fieldName)
+	 * @method bool has($fieldName)
+	 * @method bool isFilled($fieldName)
+	 * @method bool isChanged($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 set($fieldName, $value)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 reset($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 unset($fieldName)
+	 * @method void addTo($fieldName, $value)
+	 * @method void removeFrom($fieldName, $value)
+	 * @method void removeAll($fieldName)
+	 * @method \Bitrix\Main\ORM\Data\Result delete()
+	 * @method mixed fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method mixed[] collectValues($valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL)
+	 * @method \Bitrix\Main\ORM\Data\AddResult|\Bitrix\Main\ORM\Data\UpdateResult|\Bitrix\Main\ORM\Data\Result save()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty19 wakeUp($data)
+	 */
+	class EO_IblockProperty19 {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty19Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty19Table';
+		/**
+		 * @param bool|array $setDefaultValues
+		 */
+		public function __construct($setDefaultValues = true) {}
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty19_Collection
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int[] getIblockElementIdList()
+	 * @method \int[] getValueList()
+	 * @method \int[] fillValue()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators[] getElementList()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19_Collection getElementCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicators_Collection fillElement()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @method void add(\Bitrix\Iblock\Elements\EO_IblockProperty19 $object)
+	 * @method bool has(\Bitrix\Iblock\Elements\EO_IblockProperty19 $object)
+	 * @method bool hasByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 getByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19[] getAll()
+	 * @method bool remove(\Bitrix\Iblock\Elements\EO_IblockProperty19 $object)
+	 * @method void removeByPrimary($primary)
+	 * @method array|\Bitrix\Main\ORM\Objectify\Collection|null fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty19_Collection wakeUp($data)
+	 * @method \Bitrix\Main\ORM\Data\Result save($ignoreEvents = false)
+	 * @method void offsetSet() ArrayAccess
+	 * @method void offsetExists() ArrayAccess
+	 * @method void offsetUnset() ArrayAccess
+	 * @method void offsetGet() ArrayAccess
+	 * @method void rewind() Iterator
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 current() Iterator
+	 * @method mixed key() Iterator
+	 * @method void next() Iterator
+	 * @method bool valid() Iterator
+	 * @method int count() Countable
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19_Collection merge(?\Bitrix\Iblock\Elements\EO_IblockProperty19_Collection $collection)
+	 * @method bool isEmpty()
+	 * @method array collectValues(int $valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, int $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL, bool $recursive = false)
+	 */
+	class EO_IblockProperty19_Collection implements \ArrayAccess, \Iterator, \Countable {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty19Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty19Table';
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * @method static EO_IblockProperty19_Query query()
+	 * @method static EO_IblockProperty19_Result getByPrimary($primary, array $parameters = [])
+	 * @method static EO_IblockProperty19_Result getById($id)
+	 * @method static EO_IblockProperty19_Result getList(array $parameters = [])
+	 * @method static EO_IblockProperty19_Entity getEntity()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty19 createObject($setDefaultValues = true)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty19_Collection createCollection()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty19 wakeUpObject($row)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty19_Collection wakeUpCollection($rows)
+	 */
+	class IblockProperty19Table extends \Bitrix\Main\ORM\Data\DataManager {}
+	/**
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @method EO_IblockProperty19_Result exec()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19_Collection fetchCollection()
+	 */
+	class EO_IblockProperty19_Query extends \Bitrix\Main\ORM\Query\Query {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19_Collection fetchCollection()
+	 */
+	class EO_IblockProperty19_Result extends \Bitrix\Main\ORM\Query\Result {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 createObject($setDefaultValues = true)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19_Collection createCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19 wakeUpObject($row)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty19_Collection wakeUpCollection($rows)
+	 */
+	class EO_IblockProperty19_Entity extends \Bitrix\Main\ORM\Entity {}
+}
+/* ORMENTITYANNOTATION:Bitrix\Iblock\Elements\IblockProperty20Table */
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty20
+	 * @see \Bitrix\Iblock\Elements\IblockProperty20Table
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int getIblockElementId()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 setIblockElementId(\int|\Bitrix\Main\DB\SqlExpression $iblockElementId)
+	 * @method bool hasIblockElementId()
+	 * @method bool isIblockElementIdFilled()
+	 * @method bool isIblockElementIdChanged()
+	 * @method \int getValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 setValue(\int|\Bitrix\Main\DB\SqlExpression $value)
+	 * @method bool hasValue()
+	 * @method bool isValueFilled()
+	 * @method bool isValueChanged()
+	 * @method \int remindActualValue()
+	 * @method \int requireValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 resetValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 unsetValue()
+	 * @method \int fillValue()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementTickers getElement()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementTickers remindActualElement()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementTickers requireElement()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 setElement(\Bitrix\Iblock\Elements\EO_ElementTickers $object)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 resetElement()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 unsetElement()
+	 * @method bool hasElement()
+	 * @method bool isElementFilled()
+	 * @method bool isElementChanged()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementTickers fillElement()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @property-read array $primary
+	 * @property-read int $state @see \Bitrix\Main\ORM\Objectify\State
+	 * @property-read \Bitrix\Main\Type\Dictionary $customData
+	 * @property \Bitrix\Main\Authentication\Context $authContext
+	 * @method mixed get($fieldName)
+	 * @method mixed remindActual($fieldName)
+	 * @method mixed require($fieldName)
+	 * @method bool has($fieldName)
+	 * @method bool isFilled($fieldName)
+	 * @method bool isChanged($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 set($fieldName, $value)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 reset($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 unset($fieldName)
+	 * @method void addTo($fieldName, $value)
+	 * @method void removeFrom($fieldName, $value)
+	 * @method void removeAll($fieldName)
+	 * @method \Bitrix\Main\ORM\Data\Result delete()
+	 * @method mixed fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method mixed[] collectValues($valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL)
+	 * @method \Bitrix\Main\ORM\Data\AddResult|\Bitrix\Main\ORM\Data\UpdateResult|\Bitrix\Main\ORM\Data\Result save()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty20 wakeUp($data)
+	 */
+	class EO_IblockProperty20 {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty20Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty20Table';
+		/**
+		 * @param bool|array $setDefaultValues
+		 */
+		public function __construct($setDefaultValues = true) {}
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty20_Collection
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int[] getIblockElementIdList()
+	 * @method \int[] getValueList()
+	 * @method \int[] fillValue()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementTickers[] getElementList()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20_Collection getElementCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementTickers_Collection fillElement()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @method void add(\Bitrix\Iblock\Elements\EO_IblockProperty20 $object)
+	 * @method bool has(\Bitrix\Iblock\Elements\EO_IblockProperty20 $object)
+	 * @method bool hasByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 getByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20[] getAll()
+	 * @method bool remove(\Bitrix\Iblock\Elements\EO_IblockProperty20 $object)
+	 * @method void removeByPrimary($primary)
+	 * @method array|\Bitrix\Main\ORM\Objectify\Collection|null fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty20_Collection wakeUp($data)
+	 * @method \Bitrix\Main\ORM\Data\Result save($ignoreEvents = false)
+	 * @method void offsetSet() ArrayAccess
+	 * @method void offsetExists() ArrayAccess
+	 * @method void offsetUnset() ArrayAccess
+	 * @method void offsetGet() ArrayAccess
+	 * @method void rewind() Iterator
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 current() Iterator
+	 * @method mixed key() Iterator
+	 * @method void next() Iterator
+	 * @method bool valid() Iterator
+	 * @method int count() Countable
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20_Collection merge(?\Bitrix\Iblock\Elements\EO_IblockProperty20_Collection $collection)
+	 * @method bool isEmpty()
+	 * @method array collectValues(int $valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, int $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL, bool $recursive = false)
+	 */
+	class EO_IblockProperty20_Collection implements \ArrayAccess, \Iterator, \Countable {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty20Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty20Table';
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * @method static EO_IblockProperty20_Query query()
+	 * @method static EO_IblockProperty20_Result getByPrimary($primary, array $parameters = [])
+	 * @method static EO_IblockProperty20_Result getById($id)
+	 * @method static EO_IblockProperty20_Result getList(array $parameters = [])
+	 * @method static EO_IblockProperty20_Entity getEntity()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty20 createObject($setDefaultValues = true)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty20_Collection createCollection()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty20 wakeUpObject($row)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty20_Collection wakeUpCollection($rows)
+	 */
+	class IblockProperty20Table extends \Bitrix\Main\ORM\Data\DataManager {}
+	/**
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @method EO_IblockProperty20_Result exec()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20_Collection fetchCollection()
+	 */
+	class EO_IblockProperty20_Query extends \Bitrix\Main\ORM\Query\Query {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20_Collection fetchCollection()
+	 */
+	class EO_IblockProperty20_Result extends \Bitrix\Main\ORM\Query\Result {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 createObject($setDefaultValues = true)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20_Collection createCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20 wakeUpObject($row)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty20_Collection wakeUpCollection($rows)
+	 */
+	class EO_IblockProperty20_Entity extends \Bitrix\Main\ORM\Entity {}
+}
+/* ORMENTITYANNOTATION:Bitrix\Iblock\Elements\IblockProperty21Table */
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty21
+	 * @see \Bitrix\Iblock\Elements\IblockProperty21Table
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int getId()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 setId(\int|\Bitrix\Main\DB\SqlExpression $id)
+	 * @method bool hasId()
+	 * @method bool isIdFilled()
+	 * @method bool isIdChanged()
+	 * @method \int getIblockElementId()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 setIblockElementId(\int|\Bitrix\Main\DB\SqlExpression $iblockElementId)
+	 * @method bool hasIblockElementId()
+	 * @method bool isIblockElementIdFilled()
+	 * @method bool isIblockElementIdChanged()
+	 * @method \int remindActualIblockElementId()
+	 * @method \int requireIblockElementId()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 resetIblockElementId()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 unsetIblockElementId()
+	 * @method \int fillIblockElementId()
+	 * @method \int getIblockPropertyId()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 setIblockPropertyId(\int|\Bitrix\Main\DB\SqlExpression $iblockPropertyId)
+	 * @method bool hasIblockPropertyId()
+	 * @method bool isIblockPropertyIdFilled()
+	 * @method bool isIblockPropertyIdChanged()
+	 * @method \int remindActualIblockPropertyId()
+	 * @method \int requireIblockPropertyId()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 resetIblockPropertyId()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 unsetIblockPropertyId()
+	 * @method \int fillIblockPropertyId()
+	 * @method \string getValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 setValue(\string|\Bitrix\Main\DB\SqlExpression $value)
+	 * @method bool hasValue()
+	 * @method bool isValueFilled()
+	 * @method bool isValueChanged()
+	 * @method \string remindActualValue()
+	 * @method \string requireValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 resetValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 unsetValue()
+	 * @method \string fillValue()
+	 * @method \string getDescription()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 setDescription(\string|\Bitrix\Main\DB\SqlExpression $description)
+	 * @method bool hasDescription()
+	 * @method bool isDescriptionFilled()
+	 * @method bool isDescriptionChanged()
+	 * @method \string remindActualDescription()
+	 * @method \string requireDescription()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 resetDescription()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 unsetDescription()
+	 * @method \string fillDescription()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants getSrcElement()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants remindActualSrcElement()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants requireSrcElement()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 setSrcElement(\Bitrix\Iblock\Elements\EO_ElementIndicatorVariants $object)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 resetSrcElement()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 unsetSrcElement()
+	 * @method bool hasSrcElement()
+	 * @method bool isSrcElementFilled()
+	 * @method bool isSrcElementChanged()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants fillSrcElement()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @property-read array $primary
+	 * @property-read int $state @see \Bitrix\Main\ORM\Objectify\State
+	 * @property-read \Bitrix\Main\Type\Dictionary $customData
+	 * @property \Bitrix\Main\Authentication\Context $authContext
+	 * @method mixed get($fieldName)
+	 * @method mixed remindActual($fieldName)
+	 * @method mixed require($fieldName)
+	 * @method bool has($fieldName)
+	 * @method bool isFilled($fieldName)
+	 * @method bool isChanged($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 set($fieldName, $value)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 reset($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 unset($fieldName)
+	 * @method void addTo($fieldName, $value)
+	 * @method void removeFrom($fieldName, $value)
+	 * @method void removeAll($fieldName)
+	 * @method \Bitrix\Main\ORM\Data\Result delete()
+	 * @method mixed fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method mixed[] collectValues($valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL)
+	 * @method \Bitrix\Main\ORM\Data\AddResult|\Bitrix\Main\ORM\Data\UpdateResult|\Bitrix\Main\ORM\Data\Result save()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty21 wakeUp($data)
+	 */
+	class EO_IblockProperty21 {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty21Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty21Table';
+		/**
+		 * @param bool|array $setDefaultValues
+		 */
+		public function __construct($setDefaultValues = true) {}
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty21_Collection
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int[] getIdList()
+	 * @method \int[] getIblockElementIdList()
+	 * @method \int[] fillIblockElementId()
+	 * @method \int[] getIblockPropertyIdList()
+	 * @method \int[] fillIblockPropertyId()
+	 * @method \string[] getValueList()
+	 * @method \string[] fillValue()
+	 * @method \string[] getDescriptionList()
+	 * @method \string[] fillDescription()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants[] getSrcElementList()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21_Collection getSrcElementCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants_Collection fillSrcElement()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @method void add(\Bitrix\Iblock\Elements\EO_IblockProperty21 $object)
+	 * @method bool has(\Bitrix\Iblock\Elements\EO_IblockProperty21 $object)
+	 * @method bool hasByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 getByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21[] getAll()
+	 * @method bool remove(\Bitrix\Iblock\Elements\EO_IblockProperty21 $object)
+	 * @method void removeByPrimary($primary)
+	 * @method array|\Bitrix\Main\ORM\Objectify\Collection|null fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty21_Collection wakeUp($data)
+	 * @method \Bitrix\Main\ORM\Data\Result save($ignoreEvents = false)
+	 * @method void offsetSet() ArrayAccess
+	 * @method void offsetExists() ArrayAccess
+	 * @method void offsetUnset() ArrayAccess
+	 * @method void offsetGet() ArrayAccess
+	 * @method void rewind() Iterator
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 current() Iterator
+	 * @method mixed key() Iterator
+	 * @method void next() Iterator
+	 * @method bool valid() Iterator
+	 * @method int count() Countable
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21_Collection merge(?\Bitrix\Iblock\Elements\EO_IblockProperty21_Collection $collection)
+	 * @method bool isEmpty()
+	 * @method array collectValues(int $valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, int $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL, bool $recursive = false)
+	 */
+	class EO_IblockProperty21_Collection implements \ArrayAccess, \Iterator, \Countable {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty21Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty21Table';
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * @method static EO_IblockProperty21_Query query()
+	 * @method static EO_IblockProperty21_Result getByPrimary($primary, array $parameters = [])
+	 * @method static EO_IblockProperty21_Result getById($id)
+	 * @method static EO_IblockProperty21_Result getList(array $parameters = [])
+	 * @method static EO_IblockProperty21_Entity getEntity()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty21 createObject($setDefaultValues = true)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty21_Collection createCollection()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty21 wakeUpObject($row)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty21_Collection wakeUpCollection($rows)
+	 */
+	class IblockProperty21Table extends \Bitrix\Main\ORM\Data\DataManager {}
+	/**
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @method EO_IblockProperty21_Result exec()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21_Collection fetchCollection()
+	 */
+	class EO_IblockProperty21_Query extends \Bitrix\Main\ORM\Query\Query {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21_Collection fetchCollection()
+	 */
+	class EO_IblockProperty21_Result extends \Bitrix\Main\ORM\Query\Result {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 createObject($setDefaultValues = true)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21_Collection createCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21 wakeUpObject($row)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty21_Collection wakeUpCollection($rows)
+	 */
+	class EO_IblockProperty21_Entity extends \Bitrix\Main\ORM\Entity {}
+}
+/* ORMENTITYANNOTATION:Bitrix\Iblock\Elements\IblockProperty22Table */
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty22
+	 * @see \Bitrix\Iblock\Elements\IblockProperty22Table
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int getIblockElementId()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22 setIblockElementId(\int|\Bitrix\Main\DB\SqlExpression $iblockElementId)
+	 * @method bool hasIblockElementId()
+	 * @method bool isIblockElementIdFilled()
+	 * @method bool isIblockElementIdChanged()
+	 * @method \float getValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22 setValue(\float|\Bitrix\Main\DB\SqlExpression $value)
+	 * @method bool hasValue()
+	 * @method bool isValueFilled()
+	 * @method bool isValueChanged()
+	 * @method \float remindActualValue()
+	 * @method \float requireValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22 resetValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22 unsetValue()
+	 * @method \float fillValue()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @property-read array $primary
+	 * @property-read int $state @see \Bitrix\Main\ORM\Objectify\State
+	 * @property-read \Bitrix\Main\Type\Dictionary $customData
+	 * @property \Bitrix\Main\Authentication\Context $authContext
+	 * @method mixed get($fieldName)
+	 * @method mixed remindActual($fieldName)
+	 * @method mixed require($fieldName)
+	 * @method bool has($fieldName)
+	 * @method bool isFilled($fieldName)
+	 * @method bool isChanged($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22 set($fieldName, $value)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22 reset($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22 unset($fieldName)
+	 * @method void addTo($fieldName, $value)
+	 * @method void removeFrom($fieldName, $value)
+	 * @method void removeAll($fieldName)
+	 * @method \Bitrix\Main\ORM\Data\Result delete()
+	 * @method mixed fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method mixed[] collectValues($valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL)
+	 * @method \Bitrix\Main\ORM\Data\AddResult|\Bitrix\Main\ORM\Data\UpdateResult|\Bitrix\Main\ORM\Data\Result save()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty22 wakeUp($data)
+	 */
+	class EO_IblockProperty22 {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty22Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty22Table';
+		/**
+		 * @param bool|array $setDefaultValues
+		 */
+		public function __construct($setDefaultValues = true) {}
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty22_Collection
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int[] getIblockElementIdList()
+	 * @method \float[] getValueList()
+	 * @method \float[] fillValue()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @method void add(\Bitrix\Iblock\Elements\EO_IblockProperty22 $object)
+	 * @method bool has(\Bitrix\Iblock\Elements\EO_IblockProperty22 $object)
+	 * @method bool hasByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22 getByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22[] getAll()
+	 * @method bool remove(\Bitrix\Iblock\Elements\EO_IblockProperty22 $object)
+	 * @method void removeByPrimary($primary)
+	 * @method array|\Bitrix\Main\ORM\Objectify\Collection|null fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty22_Collection wakeUp($data)
+	 * @method \Bitrix\Main\ORM\Data\Result save($ignoreEvents = false)
+	 * @method void offsetSet() ArrayAccess
+	 * @method void offsetExists() ArrayAccess
+	 * @method void offsetUnset() ArrayAccess
+	 * @method void offsetGet() ArrayAccess
+	 * @method void rewind() Iterator
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22 current() Iterator
+	 * @method mixed key() Iterator
+	 * @method void next() Iterator
+	 * @method bool valid() Iterator
+	 * @method int count() Countable
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22_Collection merge(?\Bitrix\Iblock\Elements\EO_IblockProperty22_Collection $collection)
+	 * @method bool isEmpty()
+	 * @method array collectValues(int $valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, int $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL, bool $recursive = false)
+	 */
+	class EO_IblockProperty22_Collection implements \ArrayAccess, \Iterator, \Countable {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty22Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty22Table';
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * @method static EO_IblockProperty22_Query query()
+	 * @method static EO_IblockProperty22_Result getByPrimary($primary, array $parameters = [])
+	 * @method static EO_IblockProperty22_Result getById($id)
+	 * @method static EO_IblockProperty22_Result getList(array $parameters = [])
+	 * @method static EO_IblockProperty22_Entity getEntity()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty22 createObject($setDefaultValues = true)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty22_Collection createCollection()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty22 wakeUpObject($row)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty22_Collection wakeUpCollection($rows)
+	 */
+	class IblockProperty22Table extends \Bitrix\Main\ORM\Data\DataManager {}
+	/**
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @method EO_IblockProperty22_Result exec()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22_Collection fetchCollection()
+	 */
+	class EO_IblockProperty22_Query extends \Bitrix\Main\ORM\Query\Query {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22_Collection fetchCollection()
+	 */
+	class EO_IblockProperty22_Result extends \Bitrix\Main\ORM\Query\Result {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22 createObject($setDefaultValues = true)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22_Collection createCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22 wakeUpObject($row)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty22_Collection wakeUpCollection($rows)
+	 */
+	class EO_IblockProperty22_Entity extends \Bitrix\Main\ORM\Entity {}
+}
+/* ORMENTITYANNOTATION:Bitrix\Iblock\Elements\IblockProperty23Table */
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty23
+	 * @see \Bitrix\Iblock\Elements\IblockProperty23Table
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int getIblockElementId()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23 setIblockElementId(\int|\Bitrix\Main\DB\SqlExpression $iblockElementId)
+	 * @method bool hasIblockElementId()
+	 * @method bool isIblockElementIdFilled()
+	 * @method bool isIblockElementIdChanged()
+	 * @method \string getValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23 setValue(\string|\Bitrix\Main\DB\SqlExpression $value)
+	 * @method bool hasValue()
+	 * @method bool isValueFilled()
+	 * @method bool isValueChanged()
+	 * @method \string remindActualValue()
+	 * @method \string requireValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23 resetValue()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23 unsetValue()
+	 * @method \string fillValue()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @property-read array $primary
+	 * @property-read int $state @see \Bitrix\Main\ORM\Objectify\State
+	 * @property-read \Bitrix\Main\Type\Dictionary $customData
+	 * @property \Bitrix\Main\Authentication\Context $authContext
+	 * @method mixed get($fieldName)
+	 * @method mixed remindActual($fieldName)
+	 * @method mixed require($fieldName)
+	 * @method bool has($fieldName)
+	 * @method bool isFilled($fieldName)
+	 * @method bool isChanged($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23 set($fieldName, $value)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23 reset($fieldName)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23 unset($fieldName)
+	 * @method void addTo($fieldName, $value)
+	 * @method void removeFrom($fieldName, $value)
+	 * @method void removeAll($fieldName)
+	 * @method \Bitrix\Main\ORM\Data\Result delete()
+	 * @method mixed fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method mixed[] collectValues($valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL)
+	 * @method \Bitrix\Main\ORM\Data\AddResult|\Bitrix\Main\ORM\Data\UpdateResult|\Bitrix\Main\ORM\Data\Result save()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty23 wakeUp($data)
+	 */
+	class EO_IblockProperty23 {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty23Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty23Table';
+		/**
+		 * @param bool|array $setDefaultValues
+		 */
+		public function __construct($setDefaultValues = true) {}
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * EO_IblockProperty23_Collection
+	 *
+	 * Custom methods:
+	 * ---------------
+	 *
+	 * @method \int[] getIblockElementIdList()
+	 * @method \string[] getValueList()
+	 * @method \string[] fillValue()
+	 *
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @property-read \Bitrix\Main\ORM\Entity $entity
+	 * @method void add(\Bitrix\Iblock\Elements\EO_IblockProperty23 $object)
+	 * @method bool has(\Bitrix\Iblock\Elements\EO_IblockProperty23 $object)
+	 * @method bool hasByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23 getByPrimary($primary)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23[] getAll()
+	 * @method bool remove(\Bitrix\Iblock\Elements\EO_IblockProperty23 $object)
+	 * @method void removeByPrimary($primary)
+	 * @method array|\Bitrix\Main\ORM\Objectify\Collection|null fill($fields = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL) flag or array of field names
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty23_Collection wakeUp($data)
+	 * @method \Bitrix\Main\ORM\Data\Result save($ignoreEvents = false)
+	 * @method void offsetSet() ArrayAccess
+	 * @method void offsetExists() ArrayAccess
+	 * @method void offsetUnset() ArrayAccess
+	 * @method void offsetGet() ArrayAccess
+	 * @method void rewind() Iterator
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23 current() Iterator
+	 * @method mixed key() Iterator
+	 * @method void next() Iterator
+	 * @method bool valid() Iterator
+	 * @method int count() Countable
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23_Collection merge(?\Bitrix\Iblock\Elements\EO_IblockProperty23_Collection $collection)
+	 * @method bool isEmpty()
+	 * @method array collectValues(int $valuesType = \Bitrix\Main\ORM\Objectify\Values::ALL, int $fieldsMask = \Bitrix\Main\ORM\Fields\FieldTypeMask::ALL, bool $recursive = false)
+	 */
+	class EO_IblockProperty23_Collection implements \ArrayAccess, \Iterator, \Countable {
+		/* @var \Bitrix\Iblock\Elements\IblockProperty23Table */
+		static public $dataClass = '\Bitrix\Iblock\Elements\IblockProperty23Table';
+	}
+}
+namespace Bitrix\Iblock\Elements {
+	/**
+	 * @method static EO_IblockProperty23_Query query()
+	 * @method static EO_IblockProperty23_Result getByPrimary($primary, array $parameters = [])
+	 * @method static EO_IblockProperty23_Result getById($id)
+	 * @method static EO_IblockProperty23_Result getList(array $parameters = [])
+	 * @method static EO_IblockProperty23_Entity getEntity()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty23 createObject($setDefaultValues = true)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty23_Collection createCollection()
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty23 wakeUpObject($row)
+	 * @method static \Bitrix\Iblock\Elements\EO_IblockProperty23_Collection wakeUpCollection($rows)
+	 */
+	class IblockProperty23Table extends \Bitrix\Main\ORM\Data\DataManager {}
+	/**
+	 * Common methods:
+	 * ---------------
+	 *
+	 * @method EO_IblockProperty23_Result exec()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23_Collection fetchCollection()
+	 */
+	class EO_IblockProperty23_Query extends \Bitrix\Main\ORM\Query\Query {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23 fetchObject()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23_Collection fetchCollection()
+	 */
+	class EO_IblockProperty23_Result extends \Bitrix\Main\ORM\Query\Result {}
+	/**
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23 createObject($setDefaultValues = true)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23_Collection createCollection()
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23 wakeUpObject($row)
+	 * @method \Bitrix\Iblock\Elements\EO_IblockProperty23_Collection wakeUpCollection($rows)
+	 */
+	class EO_IblockProperty23_Entity extends \Bitrix\Main\ORM\Entity {}
 }

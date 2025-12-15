@@ -14,6 +14,7 @@ class RbkParserDetailTask extends BaseTask
     {
         $app = Application::getInstance();
 
+        $type = $this->getParam('type');
         $url = $this->getParam('fronturl');
         $platform = $this->getParam('platform');
         $parserClass = $this->getParam('parser');
@@ -40,8 +41,12 @@ class RbkParserDetailTask extends BaseTask
 
             if (!$existNewsObject) {
 
-                $parser = new $parserClass($url);
-                $returnData = $parser->execute();
+                if($type == "uploaded_video") $returnData = ["content" => ""];
+                else {
+
+                    $parser = new $parserClass($url);
+                    $returnData = $parser->execute();
+                }
 
                 if($returnData && isset($returnData["content"])) {
 

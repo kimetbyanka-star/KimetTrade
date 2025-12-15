@@ -20,26 +20,33 @@ $callback = function (AMQPMessage $msg) {
     $data = json_decode($msg->getBody(), true);
     $command = $data["command"];
 
-    if($command) {
+    $paramLines = [];
+    $params = $data["params"];
+    foreach($params as $code => $value) $paramLines[] = $code." = ".$value;
 
-        $task = new $command($data);
-        if ($task) {
-            $task->execute();
-            $task->destroy();
+    try {
+
+        if($command) {
+
+            $task = new $command($data);
+            if ($task) {
+                $task->execute();
+                $task->destroy();
+            }
         }
+
+        fwrite(STDOUT, '['.date('d.m.Y H:i:s').'] '.$msg->getRoutingKey().': '.$command.(count($paramLines) ? "[".implode(", ", $paramLines)."]" : "")."\n");
+
+    } catch (\Throwable $exception) {
+
+        fwrite(STDOUT, '['.date('d.m.Y H:i:s').'] '.$msg->getRoutingKey().': '.$command.(count($paramLines) ? "[".implode(", ", $paramLines)."]" : "")."\n");
+        fwrite(STDOUT, $exception->getFile() . ':' . $exception->getLine(). ' - ' . $exception->getMessage()."\n\n".$exception->getTraceAsString()."\n\n");
     }
-    fwrite(STDOUT, '['.date('d.m.Y H:i:s').'] '.$msg->getRoutingKey().': '.$command."\n");
 
 };
 
 $channel->basic_consume(Application::getQueuesBrokerExchange('news', 'process'), '', false, true, false, false, $callback);
-
-try {
-    $channel->consume();
-} catch (\Throwable $exception) {
-
-    fwrite(STDOUT, "\n".'['.date('d.m.Y H:i:s').'] ' . $exception->getFile() . ':' . $exception->getLine(). ' - ' . $exception->getMessage()."\n\n".$exception->getTraceAsString()."\n\n");
-}
+$channel->consume();
 
 $channel->close();
 $connection->close();

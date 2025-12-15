@@ -67,10 +67,22 @@ $APPLICATION->SetTitle("Индекс информационного фона а�
 
     foreach ($tickers as $ticker) $ticketIds[] = $ticker->getId();
 
-    $estimations = \Kimet\Trade\Entities\Tickers\TickerEstimationsTable::getList([
+    $indicatorVariants = [];
+
+    $collectionVariants = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(
+        [
+            'filter' => ['=IBLOCK_SECTION_ID' => 3, 'TICKER.ELEMENT.ID' => $ticketIds],
+            'select' => ['ID', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS']
+        ]
+    );
+
+    foreach($collectionVariants->fetchCollection() as $variant) $indicatorVariants[$variant->getId()] = $variant;
+
+    $estimations = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsTable::getList([
         'select' => ['ID', 'UF_RATE', 'UF_DATETIME', 'UF_TICKER'],
         'filter' => [
-            'UF_TICKER' => $ticketIds
+            'UF_TICKER' => $ticketIds,
+            'UF_INDICATOR_VARIANT' => array_keys($indicatorVariants)
         ]
     ])->fetchCollection();
 
@@ -81,6 +93,8 @@ $APPLICATION->SetTitle("Индекс информационного фона а�
     }
 
     foreach ($tickers as $ticker) {
+
+        if(!array_key_exists($ticker->getId(), $estimationByTicker)) continue;
 
         $rate = $estimationByTicker[$ticker->getId()] ? $estimationByTicker[$ticker->getId()]->getUfRate() : 0;
         $rateRussia = round(($rate + 2 * $estimationByTicker[361]?->getUfRate()) / 3, 1);
@@ -100,4 +114,6 @@ $APPLICATION->SetTitle("Индекс информационного фона а�
     }
     ?>
     </tbody>
+</table>
+<p>Сейчас используется: время жизни новости - 90 дней, период полузатухания - 7 дней</p>
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

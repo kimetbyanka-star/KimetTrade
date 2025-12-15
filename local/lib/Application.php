@@ -101,6 +101,10 @@ class Application
             ['ContentPlatformsElementTable.php']
         );
 
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/entities/indicators',
+            ['ContentPlatformsElementTable.php']
+        );
 
         FileLoader::includeFromDirectory(
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/tasks',
@@ -131,6 +135,11 @@ class Application
 
         FileLoader::includeFromDirectory(
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/bots/telegram/manager'
+        );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/indicators',
+            ['CoreIndicator.php']
         );
     }
 

@@ -12,7 +12,7 @@ $type = 'ticker.rate';
 $data = [
     'command' => $class,
     'params' => [
-        "ticker" => 361
+        "ticker" => 236
     ]
 ];
 

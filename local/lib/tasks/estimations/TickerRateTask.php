@@ -85,31 +85,34 @@ class TickerRateTask extends BaseTask
                 }
             }
 
-            $averageRate = round($totalRate / $totalPower, 1);
+            if($totalPower > 0) {
 
-            $rateObject = \Kimet\Trade\Entities\Tickers\TickerEstimationsTable::getList([
-                'filter' => [
-                    'UF_TICKER' => $ticker->getId()
-                ]
-            ])->fetchObject();
+                $averageRate = round($totalRate / $totalPower, 1);
 
-            if(!$rateObject || $rateObject->getUfRate() != $averageRate) {
+                $rateObject = \Kimet\Trade\Entities\Tickers\IndicatorEstimationsTable::getList([
+                    'filter' => [
+                        'UF_TICKER' => $ticker->getId()
+                    ]
+                ])->fetchObject();
 
-                if(!$rateObject) {
+                if (!$rateObject || $rateObject->getUfRate() != $averageRate) {
 
-                    $rateObject = new \Kimet\Trade\Entities\Tickers\EO_TickerEstimations();
-                    $rateObject->setUfTicker($ticker->getId());
+                    if (!$rateObject) {
+
+                        $rateObject = new \Kimet\Trade\Entities\Tickers\EO_TickerEstimations();
+                        $rateObject->setUfTicker($ticker->getId());
+                    }
+
+                    $rateObject->setUfRate($averageRate);
+                    $rateObject->setUfDatetime(new \Bitrix\Main\Type\DateTime());
+                    $rateObject->save();
+
+                    $rateHistoryObject = new \Kimet\Trade\Entities\Tickers\EO_TickerEstimationsHistory();
+                    $rateHistoryObject->setUfTicker($ticker->getId());
+                    $rateHistoryObject->setUfRate($averageRate);
+                    $rateHistoryObject->setUfDatetime(new \Bitrix\Main\Type\DateTime());
+                    $rateHistoryObject->save();
                 }
-
-                $rateObject->setUfRate($averageRate);
-                $rateObject->setUfDatetime(new \Bitrix\Main\Type\DateTime());
-                $rateObject->save();
-
-                $rateHistoryObject = new \Kimet\Trade\Entities\Tickers\EO_TickerEstimationsHistory();
-                $rateHistoryObject->setUfTicker($ticker->getId());
-                $rateHistoryObject->setUfRate($averageRate);
-                $rateHistoryObject->setUfDatetime(new \Bitrix\Main\Type\DateTime());
-                $rateHistoryObject->save();
             }
         }
 

@@ -164,14 +164,26 @@ class EstimationRateTask extends BaseTask
 
     protected function createTickerRateTask(int $tickerId): void
     {
-        $type = 'ticker.rate';
-        $data = [
-            'command' => \Kimet\Trade\Tasks\Estimations\TickerRateTask::class,
-            'params' => [
-                "ticker" => $tickerId
-            ]
-        ];
+        $type = 'execute';
 
-        $this->queueTask(Application::getQueuesBrokerExchange('news'), $type, $data, false, false);
+        $variant = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(
+            [
+                'filter' => ['=IBLOCK_SECTION_ID' => 3, 'TICKER.ELEMENT.ID' => $tickerId],
+                'select' => ['ID', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS']
+            ]
+        )->fetchObject();
+
+        if($variant) {
+
+            $data = [
+                'command' => \Kimet\Trade\Tasks\Indicators\ExecuteTask::class,
+                'params' => [
+                    'indicator' => 'iif',
+                    'variant' => $variant->getId()
+                ]
+            ];
+
+            $this->queueTask(Application::getQueuesBrokerExchange('indicators'), $type, $data, false, false);
+        }
     }
 }

@@ -22,6 +22,11 @@ class RbkDetailParser extends BaseParser
         $xpath = new \DOMXPath($dom);
         $nodes = $xpath->query("//*[contains(concat(' ', normalize-space(@class), ' '), ' article__text ') and contains(concat(' ', normalize-space(@class), ' '), ' article__text_free ')]");
         $contentNode =  $nodes->item(0);
+        if (!$contentNode) {
+
+            $nodes = $xpath->query("//*[contains(concat(' ', normalize-space(@class), ' '), ' story-header__text ')]");
+            $contentNode =  $nodes->item(0);
+        }
 
         $pNodes = $contentNode->getElementsByTagName('p');
         $paragraphs = [];
@@ -31,7 +36,7 @@ class RbkDetailParser extends BaseParser
                 $paragraphs[] = $dom->saveHTML($p);
             }
         }
-        $content = implode("\n", $paragraphs);
+        $content = trim(implode("\n", $paragraphs));
 
         return ["content" => $content];
     }
