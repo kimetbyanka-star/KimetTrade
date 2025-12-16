@@ -18,8 +18,8 @@ class ErrorsAlertTask extends BaseTask
         $startDatetime->add('-1 hour');
 
         $log = \Kimet\Trade\Entities\Helpers\HighloadIBlock::getEntityClass("Log");
-        $existError = $log::getList([
-            'select' => ['ID'],
+        $errors = $log::getList([
+            'select' => ['ID', 'UF_MESSAGE'],
             'filter' => [
                 '=UF_LEVEL' => [
                     \Kimet\Trade\Monolog\Formatter\BitrixHlblFormatter::toBitrixLevel(Logger::ERROR),
@@ -27,13 +27,19 @@ class ErrorsAlertTask extends BaseTask
                 ],
                 '>UF_DATETIME' => $startDatetime
             ],
-            'limit' => 1
-        ])->fetchObject();
+            'limit' => 1000
+        ])->fetchCollection();
 
-        if($existError) {
+        $errorMessages = [];
+        foreach($errors as $error) {
+
+            $errorMessages[md5($error->getUfMessage())] = $error->getUfMessage();
+        }
+
+        if(count($errorMessages) > 0) {
 
             $this->sendMessageInBotManagers(
-                'Обнаружена ошибка в работе сайта. Пожалуйста, проверьте лог ошибок в административной панели.'
+                "Обнаружена ошибка в работе сайта. Пожалуйста, проверьте лог ошибок в административной панели:\n\n" .implode("\n", $errorMessages)
             );
         }
 

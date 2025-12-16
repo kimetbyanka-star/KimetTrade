@@ -74,7 +74,6 @@ class EstimationRateTask extends BaseTask
             foreach ($news->getTicker() as $ticker) {
 
                 $chat = $this->getAIChatForNews($news, $ticker);
-
                 $messages = [
                     [
                         'role' => 'user',
@@ -150,6 +149,7 @@ class EstimationRateTask extends BaseTask
                     $chat->getRouterObject()->save();
 
                     $app->getLogger()->error($response->error->message, [
+                        'chatId' => $chat->getId(),
                         'code' => $response->error->code ?? '',
                         'userId' => $response->error->user_id ?? '',
                         'newsId' => $news->getId(),
@@ -183,7 +183,7 @@ class EstimationRateTask extends BaseTask
                 ]
             ];
 
-            $this->queueTask(Application::getQueuesBrokerExchange('indicators'), $type, $data, false, false);
+            $this->queueTask(Application::getQueuesBrokerExchange('indicators'), $type, $data, true);
         }
     }
 }

@@ -71,7 +71,7 @@ abstract class BaseTask
     protected function closeRecord()
     {
         $taskId = $this->getParam("task_id");
-        if($taskId) {
+        if($taskId > 0) {
 
             $fields = [
                 'UF_B_ERROR' => false,
