@@ -12,7 +12,9 @@ $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/news/robot.tasks.init.php')->
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/news/robot.tasks.estimation.init.php')->at('* * * * *');
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/news/robot.tasks.estimation.rate.php')->at('*/10 * * * *');
 
-$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/indicators/robot.indicators.recalc.php')->at('0 1 * * *');
+$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/indicators/robot.indicators.recalc.php')->at('*/5 * * * *');
+
+$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/products/robot.products.prices.reload.php')->at('*/3 7-22 * * *');
 
 $scheduler->run();
 

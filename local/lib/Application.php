@@ -73,6 +73,10 @@ class Application
         include_once __DIR__ . '/FileLoader.php';
 
         FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/helpers'
+        );
+
+        FileLoader::includeFromDirectory(
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/data',
             ['Data.php', 'Collection.php']
         );

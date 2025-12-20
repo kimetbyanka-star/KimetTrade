@@ -8,8 +8,22 @@ $aMenuLinks = Array(
         ""
     ),
     Array(
+        "Инфляция",
+        "/prices/",
+        Array(),
+        Array(),
+        ""
+    ),
+    Array(
         "Блог",
         "/blog/",
+        Array(),
+        Array(),
+        ""
+    ),
+    Array(
+        "info@mercadoor.ru",
+        "mailto: info@mercadoor.ru",
         Array(),
         Array(),
         ""

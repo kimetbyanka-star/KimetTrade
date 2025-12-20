@@ -53,7 +53,7 @@ abstract class CoreIndicator
                 'filter' => [
                     'UF_INDICATOR' => $indicator->getId(),
                     'UF_INDICATOR_VARIANT' => $indicatorVariant->getId(),
-                    'UF_TICKER' => $ticker->getId()
+                    'UF_TICKER' => $ticker?->getId() ?? 0
                 ]
             ])->fetchObject();
 
@@ -62,7 +62,7 @@ abstract class CoreIndicator
                 if (!$rateObject) {
 
                     $rateObject = new \Kimet\Trade\Entities\Indicators\EO_IndicatorEstimations();
-                    $rateObject->setUfTicker($ticker->getId());
+                    $rateObject->setUfTicker($ticker?->getId() ?? 0);
                     $rateObject->setUfIndicator($indicator->getId());
                     $rateObject->setUfIndicatorVariant($indicatorVariant->getId());
                 }
@@ -72,7 +72,7 @@ abstract class CoreIndicator
                 $rateObject->save();
 
                 $rateHistoryObject = new \Kimet\Trade\Entities\Indicators\EO_IndicatorEstimationsHistory();
-                $rateHistoryObject->setUfTicker($ticker->getId());
+                $rateHistoryObject->setUfTicker($ticker?->getId() ?? 0);
                 $rateHistoryObject->setUfIndicator($indicator->getId());
                 $rateHistoryObject->setUfIndicatorVariant($indicatorVariant->getId());
                 $rateHistoryObject->setUfRate($value);
@@ -80,6 +80,9 @@ abstract class CoreIndicator
                 $rateHistoryObject->save();
             }
         }
+
+        $indicatorVariant->setUpdatedDatatime(new \Bitrix\Main\Type\DateTime());
+        $indicatorVariant->save();
 
         return true;
     }

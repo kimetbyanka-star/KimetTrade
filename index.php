@@ -11,6 +11,7 @@ $APPLICATION->SetTitle("Индекс информационного фона а�
         <th>Дата обновления</th>
         <th>Новостной фон</th>
         <th>Новостной фон + Россия</th>
+        <th></th>
     </tr>
     </thead>
     <tbody>
@@ -109,6 +110,11 @@ $APPLICATION->SetTitle("Индекс информационного фона а�
             <td><?=$estimationByTicker[$ticker->getId()]?->getUfDatetime()?></td>
             <td><div class="rate-cell" style="background-color: <?=$rateType["COLOR"]?>;"><?=$rateType["NAME"]?> [<?=$rate?>]</div></td>
             <td><div class="rate-cell" style="background-color: <?=$rateRussiaType["COLOR"]?>;"><?=$rateRussiaType["NAME"]?> [<?=$rateRussia?>]</div></td>
+            <td>
+                <?php if($_REQUEST["DEV"] == "Y") { ?>
+                    <a href="fonds/ticker/<?=$ticker->getCode()?>/">Подробнее</a>
+                <?php } ?>
+            </td>
         </tr>
         <?php
     }

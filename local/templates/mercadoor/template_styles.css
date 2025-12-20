@@ -23,3 +23,10 @@
 	border-radius: 2px;
 	display: inline-block;
 }
+
+.ticker-analysis .ticker-description {
+	background-color: #f8f9fa;
+	padding: 24px;
+	font-size: 80%;
+	line-height: 1.5;
+}
