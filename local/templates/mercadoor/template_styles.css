@@ -30,3 +30,39 @@
 	font-size: 80%;
 	line-height: 1.5;
 }
+
+.ticker-news-block .ticker-news-item {
+
+	border-bottom: 1px solid #dee2e6;
+	padding-bottom: 12px;
+	margin-bottom: 12px;
+}
+
+.ticker-news-block .ticker-news-item .ticker-news-date {
+	font-size: 85%;
+	color: #6c757d;
+}
+
+.ticker-news-block .ticker-news-item .ticker-news-preview {
+	font-size: 90%;
+	margin-top: 12px;
+}
+
+.ticker-news-block .ticker-news-item .ticker-news-preview.ticker-news-preview-normal > ul {
+	list-style-type: none;
+	margin: 0px;
+	padding: 0px;
+	display: flex;
+	gap: 20px;
+}
+.ticker-news-block .ticker-news-item .ticker-news-preview.ticker-news-preview-normal > ul > li {
+	flex-grow: 1;
+	flex-shrink: 1;
+	flex-basis: 0;
+}
+
+.ticker-news-block .ticker-news-item .ticker-news-preview.ticker-news-preview-normal > ul > li > ul {
+	list-style-type: disc;
+	margin-left: 0px;
+	padding-left: 14px;
+}

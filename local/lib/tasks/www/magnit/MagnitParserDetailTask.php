@@ -27,6 +27,7 @@ class MagnitParserDetailTask extends BaseTask
             'order' => [
                 'DATE_UPDATED.VALUE' => 'ASC'
             ],
+            'limit' => 1
         ])->fetchObject();
 
         if($productObject) {

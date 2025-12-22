@@ -40,7 +40,10 @@ $callback = function (AMQPMessage $msg) {
     } catch (\Throwable $exception) {
 
         fwrite(STDOUT, '['.date('d.m.Y H:i:s').'] '.$msg->getRoutingKey().': '.$command.(count($paramLines) ? "[".implode(", ", $paramLines)."]" : "")."\n");
-        fwrite(STDOUT, $exception->getFile() . ':' . $exception->getLine(). ' - ' . $exception->getMessage()."\n\n".$exception->getTraceAsString()."\n\n");
+        fwrite(STDOUT, "-------------------------------------------------------------------------\n\n");
+        fwrite(STDOUT, \Bitrix\Main\Entity\Query::getLastQuery()."\n");
+        fwrite(STDOUT, $exception->getFile() . ':' . $exception->getLine(). ' - ' . $exception->getMessage()."\n\n".$exception->getTraceAsString()."\n");
+        fwrite(STDOUT, "-------------------------------------------------------------------------\n\n");
     }
 
 };
