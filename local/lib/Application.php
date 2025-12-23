@@ -73,7 +73,8 @@ class Application
         include_once __DIR__ . '/FileLoader.php';
 
         FileLoader::includeFromDirectory(
-            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/helpers'
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/helpers/moex',
+            ['AbstractEntry.php', 'ValidationTrait.php', 'Market.php']
         );
 
         FileLoader::includeFromDirectory(

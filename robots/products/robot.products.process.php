@@ -6,6 +6,10 @@ use PhpAmqpLib\Connection\AMQPStreamConnection;
 use PhpAmqpLib\Message\AMQPMessage;
 use \Kimet\Trade\Application;
 
+$cn = \Bitrix\Main\Application::getConnection();
+$cn->query("SET session wait_timeout = 60 * 60 * 24;");
+$cn->query("SET session interactive_timeout = 60 * 60 * 24;");
+
 $connection = new AMQPStreamConnection(
     Application::getEnvConfigParam("queues-broker.host"),
     Application::getEnvConfigParam("queues-broker.port"),

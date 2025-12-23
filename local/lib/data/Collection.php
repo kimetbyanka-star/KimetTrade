@@ -21,7 +21,7 @@ class Collection implements \IteratorAggregate, \Countable
         $this->items[] = $item;
     }
 
-    public function get(int $index): ?object
+    public function get(string $index): ?object
     {
         return $this->items[$index] ?? null;
     }
@@ -49,5 +49,16 @@ class Collection implements \IteratorAggregate, \Countable
             $items[$key] = $dataClass::fromArray($objectData);
         }
         return new static($items);
+    }
+
+    public static function fromFile(string $pathToFile, $dataClass): self
+    {
+        if(file_exists($pathToFile)) {
+
+            $data = json_decode(file_get_contents($pathToFile), true);
+            return self::fromArray($data, $dataClass);
+        }
+
+        return new $dataClass;
     }
 }

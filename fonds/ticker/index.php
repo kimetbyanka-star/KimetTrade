@@ -72,7 +72,7 @@ if($code) {
                 foreach ($news as $newsItem) {
 
                     $standartPreviewText = false;
-                    $previewText = $newsItem->getPreviewText();
+                    $previewText = trim($newsItem->getPreviewText());
                     if(preg_match_all('/<ul>/iu', $previewText, $matches)) {
 
                         if(count($matches[0]) == 3) $standartPreviewText = true;
@@ -105,9 +105,11 @@ if($code) {
                 ?></div><?php
 
             ?>
+            <?php if($ticker->getPreviewText()) { ?>
             <div class="ticker-description">
                 <?=$ticker->getPreviewText()?>
             </div>
+            <?php } ?>
         </div>
         <script type="text/javascript">
 
@@ -128,43 +130,40 @@ if($code) {
                     text: 'Индекс информационного фона акций &laquo;<?=$ticker->getName()?>&raquo;'
                 },
                 xAxis: {
-                    type: 'datetime',
-                    <?php if(false) { ?>
-                    categories: [
-                        <?php
-
-                        $dateStart = new \Bitrix\Main\Type\DateTime();
-                        $dateStart->add("-3 months");
-                        $dateFinish = new \Bitrix\Main\Type\DateTime();
-
-                        $categories = [];
-                        while(($dateFinish->getTimestamp() - $dateStart->getTimestamp()) / 24 > 3600) {
-
-                            $categories[] = $dateStart->format("d") == '01' ? "'".$dateStart->format("d.m")."'" : "''";
-                            $dateStart->add("1 day");
-                        } ?>
-                        <?=implode(', ', $categories)?>
-                    ],
-                    crosshair: true,
-                    title: {
-                        text: 'Период'
-                    }
-                    <?php } ?>
+                    type: 'datetime'
                 },
-                yAxis: [{ // Primary yAxis
-                    labels: {
-                        format: '{value}'
+                yAxis: [
+                    {
+                        labels: {
+                            format: '{value}'
+                        },
+                        title: {
+                            text: 'Индекс информационного фона',
+                        },
+                        opposite: true/*,
+                        min: -10,
+                        max: 10*/
+                    }, {
+                        labels: {
+                            format: '{value}'
+                        },
+                        title: {
+                            text: 'Котировки',
+                        },
+                        opposite: false
                     },
-                    title: {
-                        text: 'Индекс информационного фона',
-                    },
-                    opposite: true
-
-                }],
+                ],
                 tooltip: {
                     shared: true,
                     formatter: function () {
-                        return Highcharts.dateFormat('%e.%m.%Y', new Date(this.x)) + ': <b>' + this.y + '</b>';
+                        var s = [];
+
+                        $.each(this.points, function(i, point) {
+                            s.push('<div>'+ point.series.name +' : '+
+                                point.y +'</div>');
+                        });
+
+                        return '<strong>' + Highcharts.dateFormat('%e.%m.%Y', new Date(this.x)) + '</strong><br />' + s.join('<br />');
                     }
                 },
                 series: [
@@ -221,6 +220,41 @@ if($code) {
                         }
 
                     },
+
+                    {
+                        name: 'Котировки',
+                        type: 'spline',
+                        yAxis: 1,
+                        data: [
+                            <?php
+
+                            $pathToFile = $_SERVER["DOCUMENT_ROOT"].'/data/moex/history/3months/'.$ticker->getCode().'.json';
+                            $history = \Kimet\Trade\Data\Market\PointsCollection::fromFile($pathToFile);
+
+                            $dateStart = new \Bitrix\Main\Type\DateTime();
+                            $dateStart->add("-3 months");
+                            $dateFinish = new \Bitrix\Main\Type\DateTime();
+
+                            $data = [];
+                            $close = 0;
+                            while(($dateFinish->getTimestamp() - $dateStart->getTimestamp()) / 24 >= 0) {
+
+                                $historyItem = $history->getByDate($dateStart);
+                                if($historyItem) $close = $historyItem->getClose();
+
+                                $data[] = "\n/* ".$dateStart->format("d.m.Y")." */".'['.($dateStart->getTimestamp() * 1000).','.$close.']';
+                                $dateStart->add("1 day");
+                            } ?>
+                            <?=implode(', ', $data)?>
+                        ],
+                        marker: {
+                            enabled: false
+                        },
+                        dashStyle: 'line',
+                        tooltip: {
+                            valueSuffix: ''
+                        }
+                    }
                 ],
                 responsive: {
                     rules: [{
@@ -282,4 +316,4 @@ if($error404) {
 }
 
 ?>
-<?php require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php"); ?>
+<?php require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php"); ?>

@@ -16,6 +16,8 @@ $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/indicators/robot.indicators.r
 
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/products/robot.products.prices.reload.php')->at('*/3 7-22 * * *');
 
+$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/moex/history.daily.3months.php')->at('0 7 * * *');
+
 $scheduler->run();
 
 //echo $scheduler->getVerboseOutput();

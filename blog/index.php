@@ -3,7 +3,7 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Блог");
 ?><?$APPLICATION->IncludeComponent(
 	"bitrix:blog",
-	"",
+	"main",
 	Array(
 		"AJAX_PAGINATION" => "N",
 		"ALLOW_POST_CODE" => "Y",

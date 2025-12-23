@@ -1,6 +1,6 @@
 <?php
 
-namespace Kimet\Trade\Helpers;
+namespace Kimet\Trade\Helpers\HTTP;
 
 class Cookie
 {
