@@ -14,7 +14,7 @@ $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/news/robot.tasks.estimation.r
 
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/indicators/robot.indicators.recalc.php')->at('*/5 * * * *');
 
-$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/products/robot.products.prices.reload.php')->at('*/3 7-22 * * *');
+$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/products/robot.products.prices.reload.php')->at('*/6 * * * *');
 
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/moex/history.daily.3months.php')->at('0 7 * * *');
 

@@ -47,8 +47,8 @@ Asset::getInstance()->addJs("https://unpkg.com/@popperjs/core@2.0.0-rc.1");
 <body>
     <div clas="panel"><?$APPLICATION->ShowPanel();?></div>
     <div class="container">
-        <header>
-            <nav class="navbar navbar-expand-lg navbar-fixed-top navbar-absolute navbar-light justify-content-end">
+        <header class="row">
+            <nav class="col navbar navbar-expand-lg navbar-fixed-top navbar-absolute navbar-light">
                 <a class="navbar-brand" href="<?=SITE_DIR?>"><img width="200" src="<?=SITE_TEMPLATE_PATH?>/images/logo.svg" /></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -72,6 +72,78 @@ Asset::getInstance()->addJs("https://unpkg.com/@popperjs/core@2.0.0-rc.1");
                     );?>
                 </div>
             </nav>
+            <?php if($USER->IsAuthorized()) {
+
+                $personalPhoto = false;
+                $personalPhotoId = $USER->GetParam("PERSONAL_PHOTO");
+                if($personalPhotoId) $personalPhoto = \CFile::GetPath($personalPhotoId);
+                else $personalPhoto = SITE_TEMPLATE_PATH."/images/no-avatar.png";
+                ?>
+                <div class="dropdown col-md-auto">
+                    <button class="btn btn-sm btn-secondary dropdown-toggle avatar" type="button" id="dropdownAuthButton" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="<?=$personalPhoto?>" width="20" height="20" />
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="dropdownAuthButton">
+                        <li><a class="dropdown-item" href="/profile/edit/">Профиль</a></li>
+                        <li><a class="dropdown-item" href="/?logout=yes&<?=bitrix_sessid_get()?>">Выход</a></li>
+                    </ul>
+                </div>
+            <?php } else { ?>
+            <div class="dropdown col-md-auto">
+                <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" id="dropdownAuthButton" data-bs-toggle="dropdown" aria-expanded="false">Вход</button>
+                <div class="dropdown-menu" aria-labelledby="dropdownAuthButton">
+                    <div class="description">Вы можете войти через один из сервисов:</div>
+                    <div id="auth-id-block" style="min-width: 200px; overflow: hidden;"></div>
+                    <div id="auth-vk-id-block" style="min-width: 200px;">
+                            <script nonce="csp_nonce" src="https://unpkg.com/@vkid/sdk@<3.0.0/dist-sdk/umd/index.js"></script>
+                            <script nonce="csp_nonce" type="text/javascript">
+                                if ('VKIDSDK' in window) {
+                                    const VKID = window.VKIDSDK;
+                                    const container = document.currentScript.parentElement;
+
+                                    $.get('https://mercadoor.ru/tools/oauth/verifier.php', function(data) {
+
+                                        VKID.Config.init({
+                                            app: 54408650,
+                                            codeVerifier: data.code,
+                                            redirectUrl: 'https://mercadoor.ru/tools/oauth/vkontakte.php',
+                                            responseMode: VKID.ConfigResponseMode.Callback,
+                                            source: VKID.ConfigSource.LOWCODE,
+                                            mode: VKID.ConfigAuthMode.InNewTab,
+                                            scope: ''
+                                        });
+
+                                        const oneTap = new VKID.OneTap();
+
+                                        oneTap.render({
+                                            container: container,
+                                            showAlternativeLogin: false,
+                                            styles: {
+                                                borderRadius: 4,
+                                                height: 36
+                                            }
+                                        })
+                                            .on(VKID.WidgetEvents.ERROR, vkidOnError)
+                                            .on(VKID.OneTapInternalEvents.LOGIN_SUCCESS, function (payload) {
+
+                                                $.ajax({
+                                                    type: "POST",
+                                                    url: 'https://mercadoor.ru/tools/oauth/vkontakte.php',
+                                                    data: payload,
+                                                    success: function (data) {
+                                                        if(data.error != true) location.reload();
+                                                    }
+                                                });
+                                            });
+
+                                        function vkidOnError(error) { }
+                                    });
+                                }
+                            </script>
+                        </div>
+                </div>
+            </div>
+            <?php } ?>
         </header>
         <div class="content">
             <!--<table class="table">

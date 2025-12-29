@@ -20,13 +20,6 @@ $aMenuLinks = Array(
         Array(),
         Array(),
         ""
-    ),
-    Array(
-        "info@mercadoor.ru",
-        "mailto: info@mercadoor.ru",
-        Array(),
-        Array(),
-        ""
     )
 );
 ?>

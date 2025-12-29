@@ -3,8 +3,9 @@
         <footer>
             <div class="row">
                 <div class="col">&copy; 2025 Mercadoor</div>
-        <?php if(false) { ?>
+
                 <div class="col-md-auto text-end">
+                    <a href="mailto: info@mercadoor.ru">info@mercadoor.ru</a>                    <?php if(false) { ?>
                     <!-- Yandex.Metrika informer -->
                     <a href="https://metrika.yandex.ru/stat/?id=105676545&amp;from=informer" target="_blank" rel="nofollow">
                         <img src="https://informer.yandex.ru/informer/105676545/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
@@ -14,8 +15,8 @@
                              class="ym-advanced-informer" data-cid="105676545" data-lang="ru"/>
                     </a>
                     <!-- /Yandex.Metrika informer -->
+                    <?php } ?>
                 </div>
-        <?php } ?>
             </div>
         </footer>
     </div>

@@ -86,7 +86,9 @@ class EstimationRateTask extends BaseTask
                     ]
                 ];
 
+                $chat->setProxy("127.0.0.1:9050");
                 $response = $chat->chat($messages, false);
+
                 if($response->choices) {
 
                     foreach($response->choices as $choice) {

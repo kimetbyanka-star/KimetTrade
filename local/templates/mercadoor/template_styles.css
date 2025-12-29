@@ -14,6 +14,33 @@
 	margin-top: 68px;
 }
 
+.navbar-absolute + div.dropdown {
+	margin-top: 14px;
+}
+
+.navbar-absolute + div.dropdown .dropdown-toggle {
+	padding: 8px 12px;
+}
+
+.navbar-absolute + div.dropdown .dropdown-toggle::after {
+	margin-left: 0.5em;
+	vertical-align: .2em;
+}
+
+.navbar-absolute + div.dropdown .dropdown-menu > div {
+	padding: 4px 12px;
+}
+
+.navbar-absolute + div.dropdown .dropdown-menu div.description {
+	padding: 4px 12px;
+	font-size: 85%;
+	line-height: 1.5em;
+}
+
+.navbar-absolute + div.dropdown .dropdown-toggle.avatar img {
+	border-radius: 100%;
+}
+
 .card-estimations-block .card {
 	margin-bottom: 12px;
 }
