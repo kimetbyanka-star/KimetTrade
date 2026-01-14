@@ -2,42 +2,48 @@
 	--bs-nav-link-color: #0d6efd;
 }
 
+.navbar-nav li {
+	/*border-bottom: 1px solid #eee;*/
+}
 
 @media (max-width: 979px) {
-	.navbar-fixed-top.navbar-absolute {
-		position: absolute;
-		margin: 0;
+	.navbar-brand {
+		margin-right: 4px!important;
 	}
 }
 
-.navbar-absolute + div {
+.navbar + div {
 	margin-top: 68px;
 }
 
-.navbar-absolute + div.dropdown {
+.navbar + div.dropdown {
 	margin-top: 14px;
 }
 
-.navbar-absolute + div.dropdown .dropdown-toggle {
-	padding: 8px 12px;
+.navbar + div.dropdown .dropdown-toggle {
+	padding: 8px 12px 8px 12px;
 }
 
-.navbar-absolute + div.dropdown .dropdown-toggle::after {
+.navbar + div.dropdown .dropdown-toggle.active {
+	padding: 3px 12px 3px 6px;
+}
+
+.navbar + div.dropdown .dropdown-toggle::after {
 	margin-left: 0.5em;
 	vertical-align: .2em;
 }
 
-.navbar-absolute + div.dropdown .dropdown-menu > div {
+.navbar + div.dropdown .dropdown-menu > div {
 	padding: 4px 12px;
 }
 
-.navbar-absolute + div.dropdown .dropdown-menu div.description {
+.navbar + div.dropdown .dropdown-menu div.description {
 	padding: 4px 12px;
 	font-size: 85%;
 	line-height: 1.5em;
 }
 
-.navbar-absolute + div.dropdown .dropdown-toggle.avatar img {
+.navbar + div.dropdown .dropdown-toggle.avatar img {
 	border-radius: 100%;
 }
 
@@ -98,4 +104,33 @@ footer {
 	padding-top: 20px;
 	padding-bottom: 20px;
 	border-top: 1px solid #eee;
+}
+
+.block-file-upload {
+	width: 120px;
+	height: 120px;
+	background: #eee;
+	position: relative;
+}
+
+.block-file-upload.active::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.6);
+	border-radius: 50%;
+}
+
+.block-file-upload .icon {
+	width: 32px;
+	cursor: pointer;
+}
+
+.block-file-upload.active .icon {
+	color: #fff;
+	z-index: 90;
+	opacity: 0.7;
 }

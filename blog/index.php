@@ -2,16 +2,18 @@
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Блог");
 ?><?$APPLICATION->IncludeComponent(
-	"bitrix:blog",
-	"main",
-	Array(
+	"bitrix:blog", 
+	".default", 
+	[
 		"AJAX_PAGINATION" => "N",
 		"ALLOW_POST_CODE" => "Y",
 		"ALLOW_POST_MOVE" => "N",
 		"BLOG_COUNT" => "20",
 		"BLOG_COUNT_MAIN" => "6",
-		"BLOG_PROPERTY" => array(),
-		"BLOG_PROPERTY_LIST" => array(),
+		"BLOG_PROPERTY" => [
+		],
+		"BLOG_PROPERTY_LIST" => [
+		],
 		"CACHE_TIME" => "3600",
 		"CACHE_TIME_LONG" => "604800",
 		"CACHE_TYPE" => "A",
@@ -23,12 +25,16 @@ $APPLICATION->SetTitle("Блог");
 		"COMMENT_EDITOR_CODE_DEFAULT" => "N",
 		"COMMENT_EDITOR_DEFAULT_HEIGHT" => "200",
 		"COMMENT_EDITOR_RESIZABLE" => "Y",
-		"COMMENT_PROPERTY" => array(),
+		"COMMENT_PROPERTY" => [
+		],
 		"DATE_TIME_FORMAT" => "d.m.Y H:i:s",
 		"EDITOR_CODE_DEFAULT" => "N",
 		"EDITOR_DEFAULT_HEIGHT" => "300",
 		"EDITOR_RESIZABLE" => "Y",
-		"GROUP_ID" => array("", ""),
+		"GROUP_ID" => [
+			0 => "",
+			1 => "",
+		],
 		"IMAGE_MAX_HEIGHT" => "",
 		"IMAGE_MAX_WIDTH" => "",
 		"MESSAGE_COUNT" => "25",
@@ -43,32 +49,13 @@ $APPLICATION->SetTitle("Блог");
 		"PERIOD" => "",
 		"PERIOD_DAYS" => "30",
 		"PERIOD_NEW_TAGS" => "",
-		"POST_PROPERTY" => array(),
-		"POST_PROPERTY_LIST" => array(),
+		"POST_PROPERTY" => [
+		],
+		"POST_PROPERTY_LIST" => [
+		],
 		"RATING_TYPE" => "like_graphic",
 		"SEF_FOLDER" => "/blog/",
 		"SEF_MODE" => "Y",
-		"SEF_URL_TEMPLATES" => Array(
-			"blog" => "#blog#/",
-			"blog_edit" => "#blog#/blog_edit.php",
-			"category_edit" => "#blog#/category_edit.php",
-			"draft" => "#blog#/draft.php",
-			"group" => "group/#group_id#/",
-			"group_edit" => "#blog#/group_edit.php",
-			"index_" => "",
-			"moderation" => "#blog#/moderation.php",
-			"post" => "#blog#/#post_id#/",
-			"post_edit" => "#blog#/post_edit.php?id=#post_id#",
-			"post_rss" => "#blog#/rss/#type#/#post_id#",
-			"rss" => "#blog#/rss/#type#",
-			"rss_all" => "rss/#type#/#group_id#",
-			"search" => "search.php",
-			"trackback" => POST_FORM_ACTION_URI.'&blog=#blog#&id=#post_id#&page=trackback',
-			"user" => "user/#user_id#/",
-			"user_friends" => "friends/#user_id#/",
-			"user_settings" => "#blog#/user_settings.php",
-			"user_settings_edit" => "#blog#/user_settings_edit.php?id=#user_id#"
-		),
 		"SEO_USE" => "Y",
 		"SEO_USER" => "N",
 		"SET_NAV_CHAIN" => "Y",
@@ -83,11 +70,47 @@ $APPLICATION->SetTitle("Блог");
 		"USER_CONSENT_ID" => "0",
 		"USER_CONSENT_IS_CHECKED" => "Y",
 		"USER_CONSENT_IS_LOADED" => "N",
-		"USER_PROPERTY" => array(),
+		"USER_PROPERTY" => [
+		],
 		"USER_PROPERTY_NAME" => "",
 		"USE_ASC_PAGING" => "Y",
 		"USE_GOOGLE_CODE" => "Y",
 		"USE_SHARE" => "N",
-		"WIDTH" => "100%"
-	)
+		"WIDTH" => "100%",
+		"COMPONENT_TEMPLATE" => ".default",
+		"SEF_URL_TEMPLATES" => [
+			"index_" => "",
+			"group" => "group/#group_id#/",
+			"blog" => "#blog#/",
+			"user" => "user/#user_id#/",
+			"user_friends" => "friends/#user_id#/",
+			"search" => "search.php",
+			"user_settings" => "#blog#/user_settings.php",
+			"user_settings_edit" => "#blog#/user_settings_edit.php?id=#user_id#",
+			"group_edit" => "#blog#/group_edit.php",
+			"blog_edit" => "#blog#/blog_edit.php",
+			"category_edit" => "#blog#/category_edit.php",
+			"post_edit" => "#blog#/post_edit.php?id=#post_id#",
+			"draft" => "#blog#/draft.php",
+			"moderation" => "#blog#/moderation.php",
+			"trackback" => POST_FORM_ACTION_URI."&blog=#blog#&id=#post_id#&page=trackback",
+			"post" => "#blog#/#post_id#/",
+			"post_rss" => "#blog#/rss/#type#/#post_id#",
+			"rss" => "#blog#/rss/#type#",
+			"rss_all" => "rss/#type#/#group_id#",
+		],
+		"VARIABLE_ALIASES" => [
+			"user_settings_edit" => [
+				"user_id" => "id",
+			],
+			"post_edit" => [
+				"post_id" => "id",
+			],
+			"trackback" => [
+				"blog" => "blog",
+				"post_id" => "id",
+			],
+		]
+	],
+	false
 );?><?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

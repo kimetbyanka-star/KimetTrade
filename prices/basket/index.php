@@ -26,7 +26,6 @@ if($code) {
         foreach ($values as $key => $param) $valuesByCode[$descriptions[$key]] = $param;
 
 ?>
-<h1><?=$variant->getName()?></h1>
 <?=$variant->getPreviewText()?>
 <?php
 $products = \Bitrix\Iblock\Elements\ElementProductsTable::getList([
@@ -40,7 +39,8 @@ $products = \Bitrix\Iblock\Elements\ElementProductsTable::getList([
     ],
 ])->fetchCollection();
 ?>
-<table class="table">
+<div class="table-responsive">
+<table class="table table-striped">
     <thead>
     <tr>
         <th>Товар</th>
@@ -73,6 +73,7 @@ $products = \Bitrix\Iblock\Elements\ElementProductsTable::getList([
     </tr>
     </tfoot>
 </table>
+</div>
 <?php
     }
 }

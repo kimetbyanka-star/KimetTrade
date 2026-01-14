@@ -2,8 +2,6 @@
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Продуктовые корзины");
 ?>
-<h1>Продуктовые корзины</h1>
-
 <?php
 
 $collectionVariants = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(

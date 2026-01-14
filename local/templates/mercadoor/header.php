@@ -11,6 +11,7 @@ Asset::getInstance()->addJs("https://unpkg.com/@popperjs/core@2.0.0-rc.1");
 <html lang="ru" dir="ltr">
 <head>
 	<title><?$APPLICATION->ShowTitle()?></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
     <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
     <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
@@ -47,13 +48,18 @@ Asset::getInstance()->addJs("https://unpkg.com/@popperjs/core@2.0.0-rc.1");
 <body>
     <div clas="panel"><?$APPLICATION->ShowPanel();?></div>
     <div class="container">
-        <header class="row">
-            <nav class="col navbar navbar-expand-lg navbar-fixed-top navbar-absolute navbar-light">
-                <a class="navbar-brand" href="<?=SITE_DIR?>"><img width="200" src="<?=SITE_TEMPLATE_PATH?>/images/logo.svg" /></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <header class="row" style="margin: auto;">
+            <nav class="col-9 col-md navbar navbar-expand-lg navbar-fixed-top navbar-light">
+                <a class="navbar-brand" href="<?=SITE_DIR?>"><img width="190" src="<?=SITE_TEMPLATE_PATH?>/images/logo.svg" /></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="collapse navbar-collapse justify-content-end" data-bs-theme="blue" id="navbarSupportedContent">
+                <div class="offcanvas offcanvas-end" data-bs-theme="blue" id="navbarSupportedContent">
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel">Разделы</h5>
+                        <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body justify-content-md-end">
                     <?$APPLICATION->IncludeComponent("bitrix:menu", "top", Array(
                             "ALLOW_MULTI_SELECT" => "N",
                             "CHILD_MENU_TYPE" => "left",
@@ -70,6 +76,7 @@ Asset::getInstance()->addJs("https://unpkg.com/@popperjs/core@2.0.0-rc.1");
                         ),
                         false
                     );?>
+                    </div>
                 </div>
             </nav>
             <?php if($USER->IsAuthorized()) {
@@ -79,9 +86,9 @@ Asset::getInstance()->addJs("https://unpkg.com/@popperjs/core@2.0.0-rc.1");
                 if($personalPhotoId) $personalPhoto = \CFile::GetPath($personalPhotoId);
                 else $personalPhoto = SITE_TEMPLATE_PATH."/images/no-avatar.png";
                 ?>
-                <div class="dropdown col-md-auto">
-                    <button class="btn btn-sm btn-secondary dropdown-toggle avatar" type="button" id="dropdownAuthButton" data-bs-toggle="dropdown" aria-expanded="false">
-                        <img src="<?=$personalPhoto?>" width="20" height="20" />
+                <div class="dropdown col-3 col-md-auto">
+                    <button class="btn btn-sm btn-secondary dropdown-toggle active avatar" type="button" id="dropdownAuthButton" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="<?=$personalPhoto?>" width="32" height="32" />
                     </button>
                     <ul class="dropdown-menu" aria-labelledby="dropdownAuthButton">
                         <li><a class="dropdown-item" href="/profile/edit/">Профиль</a></li>
@@ -89,7 +96,7 @@ Asset::getInstance()->addJs("https://unpkg.com/@popperjs/core@2.0.0-rc.1");
                     </ul>
                 </div>
             <?php } else { ?>
-            <div class="dropdown col-md-auto">
+            <div class="dropdown col-3 col-md-auto">
                 <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" id="dropdownAuthButton" data-bs-toggle="dropdown" aria-expanded="false">Вход</button>
                 <div class="dropdown-menu" aria-labelledby="dropdownAuthButton">
                     <div class="description">Вы можете войти через один из сервисов:</div>
@@ -146,33 +153,4 @@ Asset::getInstance()->addJs("https://unpkg.com/@popperjs/core@2.0.0-rc.1");
             <?php } ?>
         </header>
         <div class="content">
-            <!--<table class="table">
-                <thead>
-                <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">First</th>
-                    <th scope="col">Last</th>
-                    <th scope="col">Handle</th>
-                </tr>
-                </thead>
-                <tbody class="table-group-divider">
-                <tr>
-                    <th scope="row">1</th>
-                    <td>Mark</td>
-                    <td>Otto</td>
-                    <td>@mdo</td>
-                </tr>
-                <tr>
-                    <th scope="row">2</th>
-                    <td>Jacob</td>
-                    <td>Thornton</td>
-                    <td>@fat</td>
-                </tr>
-                <tr>
-                    <th scope="row">3</th>
-                    <td>John</td>
-                    <td>Doe</td>
-                    <td>@social</td>
-                </tr>
-                </tbody>
-            </table>-->
+            <?php $APPLICATION->ShowProperty("h1"); ?>

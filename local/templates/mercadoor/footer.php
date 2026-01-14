@@ -2,9 +2,9 @@
         </div>
         <footer>
             <div class="row">
-                <div class="col">&copy; 2025 Mercadoor</div>
+                <div class="col-6 col-md">&copy; 2025 Mercadoor</div>
 
-                <div class="col-md-auto text-end">
+                <div class="col-6 col-md-auto text-end">
                     <a href="mailto: info@mercadoor.ru">info@mercadoor.ru</a>                    <?php if(false) { ?>
                     <!-- Yandex.Metrika informer -->
                     <a href="https://metrika.yandex.ru/stat/?id=105676545&amp;from=informer" target="_blank" rel="nofollow">
@@ -22,3 +22,6 @@
     </div>
 </body>
 </html>
+<?php
+if($APPLICATION->GetTitle()) $APPLICATION->SetPageProperty("h1", "<h1>".$APPLICATION->GetTitle()."</h1>");
+?>

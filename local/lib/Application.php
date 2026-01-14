@@ -10,6 +10,7 @@ use SergiX44\Nutgram\Nutgram;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 use Symfony\Component\Cache\Psr16Cache;
 use SergiX44\Nutgram\Configuration;
+use Bitrix\Main\EventManager;
 
 class Application
 {
@@ -73,13 +74,27 @@ class Application
         include_once __DIR__ . '/FileLoader.php';
 
         FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/permissions',
+            ['Core.php']
+        );
+
+
+        FileLoader::includeFromDirectory(
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/helpers/moex',
             ['AbstractEntry.php', 'ValidationTrait.php', 'Market.php']
         );
 
         FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/helpers/http'
+        );
+
+        FileLoader::includeFromDirectory(
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/data',
             ['Data.php', 'Collection.php']
+        );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/helpers/system'
         );
 
         FileLoader::includeFromDirectory(
@@ -146,6 +161,16 @@ class Application
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/indicators',
             ['CoreIndicator.php']
         );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/components',
+            ['AbstractForm.php', 'AbstractFormController.php']
+        );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/events',
+            ['AbstractEvent.php']
+        );
     }
 
     private function initLogger(): void
@@ -161,5 +186,17 @@ class Application
     public function getLogger()
     {
         return $this->logger;
+    }
+
+    public function attachEventListener(string $module, string $eventName, string $class): void
+    {
+        $handler = EventManager::getInstance()->addEventHandler(
+            $module,
+            $eventName,
+            [
+                $class,
+                "execute"
+            ]
+        );
     }
 }

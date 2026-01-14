@@ -27,7 +27,6 @@ if($code) {
     if($ticker) {
 
         ?>
-        <h1>Анализ акций &laquo;<?=$ticker->getName()?>&raquo;</h1>
         <figure class="highcharts-figure">
             <div id="highcharts-container"></div>
         </figure>

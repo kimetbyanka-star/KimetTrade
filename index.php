@@ -2,8 +2,8 @@
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Индекс информационного фона акций");
 ?>
-<h1>Индекс информационного фона акций</h1>
-<table class="table">
+<div class="table-responsive">
+<table class="table table-striped">
     <thead>
     <tr>
         <th>#</th>
@@ -117,5 +117,6 @@ $APPLICATION->SetTitle("Индекс информационного фона а�
     ?>
     </tbody>
 </table>
+</div>
 <p>Сейчас используется: время жизни новости - 90 дней, период полузатухания - 7 дней</p>
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

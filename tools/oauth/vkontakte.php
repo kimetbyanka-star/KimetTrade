@@ -53,13 +53,13 @@ try {
             $user = new CUser;
 
             $password = \Bitrix\Main\Security\Random::getString(8, true);
-            $groupId = 2;
+            $groupId = [2, 9];
             $updateFields = array(
                 'LOGIN' => $login,
                 'ACTIVE' => 'Y',
                 'PASSWORD' => $password,
                 'CONFIRM_PASSWORD' => $password,
-                'GROUP_ID' => array($groupId)
+                'GROUP_ID' => $groupId
             );
 
             if (isset($userData['first_name'])) $updateFields['NAME'] = $userData['first_name'];
