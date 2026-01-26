@@ -10,6 +10,11 @@ class RbkParserDetailTask extends BaseTask
 {
     static protected $type = "news.detail";
 
+    public static function generateXmlId($platform, $ticker, $id) {
+
+        return mb_strtolower($platform->getCode()).'_'.mb_strtolower($ticker->getCode()).'_'.$id;
+    }
+
     public  function execute(): bool
     {
         $app = Application::getInstance();
@@ -31,7 +36,7 @@ class RbkParserDetailTask extends BaseTask
             'filter' => ['=ACTIVE' => 'Y', '=CODE' => $platform],
         ])->fetchObject();
 
-        $xmlId = $platformObject->getCode().'_'.$this->getParam('id');
+        $xmlId = self::generateXmlId($platformObject, $tickerObject, $this->getParam('id'));
         $existNewsObject = \Bitrix\Iblock\Elements\ElementNewsTable::getList([
             'select' => ['ID'],
             'filter' => ['=XML_ID' => $xmlId],

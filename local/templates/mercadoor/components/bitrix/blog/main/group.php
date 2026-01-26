@@ -58,26 +58,5 @@ $APPLICATION->IncludeComponent(
 			),
 		$component 
 	);
-$APPLICATION->IncludeComponent(
-		"bitrix:blog.rss.link",
-		"group",
-		Array(
-				"RSS1"				=> "Y",
-				"RSS2"				=> "Y",
-				"ATOM"				=> "Y",
-				"BLOG_VAR"			=> $arResult["ALIASES"]["blog"],
-				"POST_VAR"			=> $arResult["ALIASES"]["post_id"],
-				"GROUP_VAR"			=> $arResult["ALIASES"]["group_id"],
-				"PATH_TO_RSS"		=> $arResult["PATH_TO_RSS"],
-				"PATH_TO_RSS_ALL"	=> $arResult["PATH_TO_RSS_ALL"],
-				"BLOG_URL"			=> $arResult["VARIABLES"]["blog"],
-				"GROUP_ID"			=> $arResult["VARIABLES"]["group_id"],
-				"PARAM_GROUP_ID" 			=> $arParams["GROUP_ID"],
-				"MODE"				=> "G",
-			),
-		$component 
-	);
-
-
 ?>
 </div>

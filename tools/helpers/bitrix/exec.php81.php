@@ -1,5 +1,5 @@
 <?php
-
+exit;
 $_SERVER["DOCUMENT_ROOT"] = '/home/bitrix/ext_www/trade.bigorent.ru';
 $url = $_SERVER["DOCUMENT_ROOT"].'/bitrix/bitrix.php orm:annotate';
 $env = [

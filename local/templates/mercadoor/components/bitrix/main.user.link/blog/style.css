@@ -1,0 +1,22 @@
+.bx-user {
+	gap: 6px;
+}
+.bx-user .bx-user-info-thumbnail img
+{
+ 	border-radius: 50%;
+}
+
+.bx-user .bx-user-info-anchor {
+	white-space: nowrap; 
+	cursor: pointer;
+}
+
+.bx-user .bx-user-info-name {
+	font-size: 90%;
+	font-weight: 500;
+}
+
+.bx-user .bx-user-info-name a {
+	text-decoration: none;
+	color: #666;
+}

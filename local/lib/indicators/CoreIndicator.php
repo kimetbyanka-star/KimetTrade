@@ -23,7 +23,7 @@ abstract class CoreIndicator
             $indicator = \Bitrix\Iblock\Elements\ElementIndicatorsTable::getList(
                 [
                     'filter' => ['=CODE' => $code],
-                    'select' => ['ID', 'CLASS']
+                    'select' => ['ID', 'CODE', 'CLASS']
                 ]
             )->fetchObject();
 
@@ -161,6 +161,25 @@ abstract class CoreIndicator
         return false;
     }
 
+    public function initIndicatorVariantByParams(string $tickerCode, array $params): bool
+    {
+        $filename = $_SERVER["DOCUMENT_ROOT"].'/data/system/cache/indicators.variants.json';
+        if(file_exists($filename)) {
+
+            $data = json_decode(file_get_contents($filename), true);
+            $variants = $data[$tickerCode][$this->getIndicator()->getCode()];
+            foreach($variants as $id => $variant) {
+
+                if(empty(array_diff_assoc($params, $variant))) {
+
+                    $this->initIndicatorVariant($id);
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
 
     static protected function getIndicatorVariantParam(\Bitrix\Iblock\Elements\EO_ElementIndicatorVariants $indicatorVariant, string $codeParam): string
     {

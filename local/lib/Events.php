@@ -8,4 +8,14 @@ $app->attachEventListener(
     'OnBeforeUserUpdate',
     \Kimet\Trade\Events\Users\OnBeforeUserUpdateLoginReadonlyEvent::class);
 
+$app->attachEventListener(
+    "iblock",
+    'OnAfterIBlockElementUpdate',
+    \Kimet\Trade\Events\Iblock\Indicators\Variants\OnAfterUpdateCacheDataEvent::class);
+
+/*$app->attachEventListener(
+    "blog",
+    'OnBeforeBlogAdd',
+    \Kimet\Trade\Events\Blogs\OnBeforeBlogAddEnableComments::class);*/
+
 ?>

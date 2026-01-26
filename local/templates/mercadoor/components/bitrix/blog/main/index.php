@@ -1,7 +1,6 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();?>
 <div class="body-blog">
-<div class="blog-mainpage">
-<?$APPLICATION->IncludeComponent(
+    <?$APPLICATION->IncludeComponent(
 	"bitrix:blog.menu",
 	"",
 	Array(
@@ -31,13 +30,14 @@
 		{
 			?>
 		<div class="blog-mainpage-create-blog">
-		<a href="<?=$arResult["PATH_TO_NEW_BLOG"]?>" class="blog-author-icon"></a>&nbsp;<a href="<?=$arResult["PATH_TO_NEW_BLOG"]?>"><?=GetMessage("BLOG_CREATE_BLOG")?></a>
+		    <a href="<?=$arResult["PATH_TO_NEW_BLOG"]?>" class="btn btn-sm btn-outline-secondary"><?=GetMessage("BLOG_CREATE_BLOG")?></a>
 		</div>
 			<?
 		}
 	}
 
 ?>
+</div>
 <script>
 function BXBlogTabShow(id, type)
 {
@@ -78,123 +78,124 @@ function BXBlogTabShow(id, type)
 	
 }
 </script>
-<div class="blog-mainpage-side-left">
-<div class="blog-tab-container">
-	<div class="blog-tab-left"></div>
-	<div class="blog-tab-right"></div>
-	<div class="blog-tab">
-		<div class="blog-tab-title">
-			<span id="new-posts-title"><?=GetMessage("BC_NEW_POSTS_MES")?></span>
-			<span id="commented-posts-title" style="display:none;"><?=GetMessage("BC_COMMENTED_POSTS_MES")?></span>
-			<span id="popular-posts-title" style="display:none;"><?=GetMessage("BC_POPULAR_POSTS_MES")?></span>
-		</div>		
-		<div class="blog-tab-items">
-			<span id="new-posts" style="display:none;"><a href="javascript:BXBlogTabShow('new-posts', 'post');"><?=GetMessage("BC_NEW_POSTS")?></a></span>
-			<span id="commented-posts"><a href="javascript:BXBlogTabShow('commented-posts', 'post');"><?=GetMessage("BC_COMMENTED_POSTS")?></a></span>
-			<span id="popular-posts"><a href="javascript:BXBlogTabShow('popular-posts', 'post');"><?=GetMessage("BC_POPULAR_POSTS")?></a></span>
-		</div>
-	</div>	
-</div>
-	<div class="blog-clear-float"></div>
-	<div class="blog-tab-content">
-	<div id="new-posts-content" style="display:block;">
-		<?
-		$APPLICATION->IncludeComponent("bitrix:blog.new_posts", ".default", Array(
-			"MESSAGE_COUNT"		=> $arResult["MESSAGE_COUNT_MAIN"],
-			"MESSAGE_LENGTH"	=>	$arResult["MESSAGE_LENGTH"],
-			"PATH_TO_BLOG"		=>	$arResult["PATH_TO_BLOG"],
-			"PATH_TO_POST"		=>	$arResult["PATH_TO_POST"],
-			"PATH_TO_USER"		=>	$arResult["PATH_TO_USER"],
-			"PATH_TO_SMILE"		=>	$arResult["PATH_TO_SMILE"],
-			"CACHE_TYPE"		=>	$arResult["CACHE_TYPE"],
-			"CACHE_TIME"		=>	$arResult["CACHE_TIME"],
-			"BLOG_VAR"			=>	$arResult["ALIASES"]["blog"],
-			"POST_VAR"			=>	$arResult["ALIASES"]["post_id"],
-			"USER_VAR"			=>	$arResult["ALIASES"]["user_id"],
-			"PAGE_VAR"			=>	$arResult["ALIASES"]["page"],
-			"DATE_TIME_FORMAT"	=> $arResult["DATE_TIME_FORMAT"],
-			"GROUP_ID" 			=> $arParams["GROUP_ID"],
-			"SEO_USER"			=> $arParams["SEO_USER"],
-			"NAME_TEMPLATE" => $arParams["NAME_TEMPLATE"],
-			"SHOW_LOGIN" => $arParams["SHOW_LOGIN"],
-			"PATH_TO_CONPANY_DEPARTMENT" => $arParams["PATH_TO_CONPANY_DEPARTMENT"],
-			"PATH_TO_SONET_USER_PROFILE" => $arParams["PATH_TO_SONET_USER_PROFILE"],
-			"PATH_TO_MESSAGES_CHAT" => $arParams["PATH_TO_MESSAGES_CHAT"],
-			"PATH_TO_VIDEO_CALL" => $arParams["PATH_TO_VIDEO_CALL"],
-			"ALLOW_POST_CODE" => $arParams["ALLOW_POST_CODE"],
-			"SHOW_RATING" => $arParams["SHOW_RATING"],
-			"RATING_TYPE" => $arParams["RATING_TYPE"],
-			),
-			$component 
-		);
-		?>
-	</div>
-	<div id="commented-posts-content" style="display:none;">
-		<?
-		$APPLICATION->IncludeComponent("bitrix:blog.commented_posts", ".default", Array(
-			"MESSAGE_COUNT"		=> $arResult["MESSAGE_COUNT_MAIN"],
-			"MESSAGE_LENGTH"	=>	$arResult["MESSAGE_LENGTH"],
-			"PERIOD_DAYS"		=>	$arResult["PERIOD_DAYS"],
-			"PATH_TO_BLOG"		=>	$arResult["PATH_TO_BLOG"],
-			"PATH_TO_POST"		=>	$arResult["PATH_TO_POST"],
-			"PATH_TO_USER"		=>	$arResult["PATH_TO_USER"],
-			"PATH_TO_SMILE"		=>	$arResult["PATH_TO_SMILE"],
-			"CACHE_TYPE"		=>	$arResult["CACHE_TYPE"],
-			"CACHE_TIME"		=>	$arResult["CACHE_TIME"],
-			"BLOG_VAR"			=>	$arResult["ALIASES"]["blog"],
-			"POST_VAR"			=>	$arResult["ALIASES"]["post_id"],
-			"USER_VAR"			=>	$arResult["ALIASES"]["user_id"],
-			"PAGE_VAR"			=>	$arResult["ALIASES"]["page"],
-			"DATE_TIME_FORMAT"	=> $arResult["DATE_TIME_FORMAT"],
-			"GROUP_ID" 			=> $arParams["GROUP_ID"],
-			"SEO_USER"			=> $arParams["SEO_USER"],
-			"NAME_TEMPLATE" => $arParams["NAME_TEMPLATE"],
-			"SHOW_LOGIN" => $arParams["SHOW_LOGIN"],
-			"PATH_TO_CONPANY_DEPARTMENT" => $arParams["PATH_TO_CONPANY_DEPARTMENT"],
-			"PATH_TO_SONET_USER_PROFILE" => $arParams["PATH_TO_SONET_USER_PROFILE"],
-			"PATH_TO_MESSAGES_CHAT" => $arParams["PATH_TO_MESSAGES_CHAT"],
-			"PATH_TO_VIDEO_CALL" => $arParams["PATH_TO_VIDEO_CALL"],
-			"ALLOW_POST_CODE" => $arParams["ALLOW_POST_CODE"],
-			"SHOW_RATING" => $arParams["SHOW_RATING"],
-			"RATING_TYPE" => $arParams["RATING_TYPE"],
-			),
-			$component 
-		);
-		?>
-	</div>
-	<div id="popular-posts-content" style="display:none;">
-		<?
-		$APPLICATION->IncludeComponent("bitrix:blog.popular_posts", ".default", Array(
-			"MESSAGE_COUNT"		=> $arResult["MESSAGE_COUNT_MAIN"],
-			"MESSAGE_LENGTH"	=>	$arResult["MESSAGE_LENGTH"],
-			"PERIOD_DAYS"		=>	$arResult["PERIOD_DAYS"],
-			"PATH_TO_BLOG"		=>	$arResult["PATH_TO_BLOG"],
-			"PATH_TO_POST"		=>	$arResult["PATH_TO_POST"],
-			"PATH_TO_USER"		=>	$arResult["PATH_TO_USER"],
-			"PATH_TO_SMILE"		=>	$arResult["PATH_TO_SMILE"],
-			"CACHE_TYPE"		=>	$arResult["CACHE_TYPE"],
-			"CACHE_TIME"		=>	$arResult["CACHE_TIME"],
-			"BLOG_VAR"			=>	$arResult["ALIASES"]["blog"],
-			"POST_VAR"			=>	$arResult["ALIASES"]["post_id"],
-			"USER_VAR"			=>	$arResult["ALIASES"]["user_id"],
-			"PAGE_VAR"			=>	$arResult["ALIASES"]["page"],
-			"DATE_TIME_FORMAT"	=> $arResult["DATE_TIME_FORMAT"],
-			"GROUP_ID" 			=> $arParams["GROUP_ID"],
-			"SEO_USER"			=> $arParams["SEO_USER"],
-			"NAME_TEMPLATE" => $arParams["NAME_TEMPLATE"],
-			"SHOW_LOGIN" => $arParams["SHOW_LOGIN"],
-			"PATH_TO_CONPANY_DEPARTMENT" => $arParams["PATH_TO_CONPANY_DEPARTMENT"],
-			"PATH_TO_SONET_USER_PROFILE" => $arParams["PATH_TO_SONET_USER_PROFILE"],
-			"PATH_TO_MESSAGES_CHAT" => $arParams["PATH_TO_MESSAGES_CHAT"],
-			"PATH_TO_VIDEO_CALL" => $arParams["PATH_TO_VIDEO_CALL"],
-			"ALLOW_POST_CODE" => $arParams["ALLOW_POST_CODE"],
-			"SHOW_RATING" => $arParams["SHOW_RATING"],
-			"RATING_TYPE" => $arParams["RATING_TYPE"],
-			),
-			$component 
-		);
-		?>
-	</div>
+
+<div class="row">
+    <div class="col-12 col-sm-7 col-md-9 pb-5">
+
+        <!-- Nav tabs -->
+        <ul class="nav nav-tabs" id="blogsTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="new-tab" data-bs-toggle="tab" data-bs-target="#new" type="button" role="tab" aria-controls="new" aria-selected="true"><?=GetMessage("BC_NEW_POSTS_MES")?></button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="commented-tab" data-bs-toggle="tab" data-bs-target="#commented" type="button" role="tab" aria-controls="commented" aria-selected="false"><?=GetMessage("BC_COMMENTED_POSTS_MES")?></button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="popular-tab" data-bs-toggle="tab" data-bs-target="#popular" type="button" role="tab" aria-controls="popular" aria-selected="false"><?=GetMessage("BC_POPULAR_POSTS_MES")?></button>
+            </li>
+        </ul>
+
+        <!-- Tab panes -->
+        <div class="tab-content">
+            <div class="tab-pane active" id="new" role="tabpanel" aria-labelledby="new-tab">
+                <?
+                $APPLICATION->IncludeComponent("bitrix:blog.new_posts", ".default", Array(
+                    "MESSAGE_COUNT"		=> $arResult["MESSAGE_COUNT_MAIN"],
+                    "MESSAGE_LENGTH"	=>	$arResult["MESSAGE_LENGTH"],
+                    "PATH_TO_BLOG"		=>	$arResult["PATH_TO_BLOG"],
+                    "PATH_TO_POST"		=>	$arResult["PATH_TO_POST"],
+                    "PATH_TO_USER"		=>	$arResult["PATH_TO_USER"],
+                    "PATH_TO_SMILE"		=>	$arResult["PATH_TO_SMILE"],
+                    "CACHE_TYPE"		=>	$arResult["CACHE_TYPE"],
+                    "CACHE_TIME"		=>	$arResult["CACHE_TIME"],
+                    "BLOG_VAR"			=>	$arResult["ALIASES"]["blog"],
+                    "POST_VAR"			=>	$arResult["ALIASES"]["post_id"],
+                    "USER_VAR"			=>	$arResult["ALIASES"]["user_id"],
+                    "PAGE_VAR"			=>	$arResult["ALIASES"]["page"],
+                    "DATE_TIME_FORMAT"	=> $arResult["DATE_TIME_FORMAT"],
+                    "GROUP_ID" 			=> $arParams["GROUP_ID"],
+                    "SEO_USER"			=> $arParams["SEO_USER"],
+                    "NAME_TEMPLATE" => $arParams["NAME_TEMPLATE"],
+                    "SHOW_LOGIN" => $arParams["SHOW_LOGIN"],
+                    "PATH_TO_CONPANY_DEPARTMENT" => $arParams["PATH_TO_CONPANY_DEPARTMENT"],
+                    "PATH_TO_SONET_USER_PROFILE" => $arParams["PATH_TO_SONET_USER_PROFILE"],
+                    "PATH_TO_MESSAGES_CHAT" => $arParams["PATH_TO_MESSAGES_CHAT"],
+                    "PATH_TO_VIDEO_CALL" => $arParams["PATH_TO_VIDEO_CALL"],
+                    "ALLOW_POST_CODE" => $arParams["ALLOW_POST_CODE"],
+                    "SHOW_RATING" => $arParams["SHOW_RATING"],
+                    "RATING_TYPE" => $arParams["RATING_TYPE"],
+                ),
+                    $component
+                );
+                ?>
+            </div>
+            <div class="tab-pane" id="commented" role="tabpanel" aria-labelledby="commented-tab">
+                <?
+                $APPLICATION->IncludeComponent("bitrix:blog.commented_posts", ".default", Array(
+                    "MESSAGE_COUNT"		=> $arResult["MESSAGE_COUNT_MAIN"],
+                    "MESSAGE_LENGTH"	=>	$arResult["MESSAGE_LENGTH"],
+                    "PERIOD_DAYS"		=>	$arResult["PERIOD_DAYS"],
+                    "PATH_TO_BLOG"		=>	$arResult["PATH_TO_BLOG"],
+                    "PATH_TO_POST"		=>	$arResult["PATH_TO_POST"],
+                    "PATH_TO_USER"		=>	$arResult["PATH_TO_USER"],
+                    "PATH_TO_SMILE"		=>	$arResult["PATH_TO_SMILE"],
+                    "CACHE_TYPE"		=>	$arResult["CACHE_TYPE"],
+                    "CACHE_TIME"		=>	$arResult["CACHE_TIME"],
+                    "BLOG_VAR"			=>	$arResult["ALIASES"]["blog"],
+                    "POST_VAR"			=>	$arResult["ALIASES"]["post_id"],
+                    "USER_VAR"			=>	$arResult["ALIASES"]["user_id"],
+                    "PAGE_VAR"			=>	$arResult["ALIASES"]["page"],
+                    "DATE_TIME_FORMAT"	=> $arResult["DATE_TIME_FORMAT"],
+                    "GROUP_ID" 			=> $arParams["GROUP_ID"],
+                    "SEO_USER"			=> $arParams["SEO_USER"],
+                    "NAME_TEMPLATE" => $arParams["NAME_TEMPLATE"],
+                    "SHOW_LOGIN" => $arParams["SHOW_LOGIN"],
+                    "PATH_TO_CONPANY_DEPARTMENT" => $arParams["PATH_TO_CONPANY_DEPARTMENT"],
+                    "PATH_TO_SONET_USER_PROFILE" => $arParams["PATH_TO_SONET_USER_PROFILE"],
+                    "PATH_TO_MESSAGES_CHAT" => $arParams["PATH_TO_MESSAGES_CHAT"],
+                    "PATH_TO_VIDEO_CALL" => $arParams["PATH_TO_VIDEO_CALL"],
+                    "ALLOW_POST_CODE" => $arParams["ALLOW_POST_CODE"],
+                    "SHOW_RATING" => $arParams["SHOW_RATING"],
+                    "RATING_TYPE" => $arParams["RATING_TYPE"],
+                ),
+                    $component
+                );
+                ?>
+            </div>
+            <div class="tab-pane" id="popular" role="tabpanel" aria-labelledby="popular-tab">
+                <?
+                $APPLICATION->IncludeComponent("bitrix:blog.popular_posts", ".default", Array(
+                    "MESSAGE_COUNT"		=> $arResult["MESSAGE_COUNT_MAIN"],
+                    "MESSAGE_LENGTH"	=>	$arResult["MESSAGE_LENGTH"],
+                    "PERIOD_DAYS"		=>	$arResult["PERIOD_DAYS"],
+                    "PATH_TO_BLOG"		=>	$arResult["PATH_TO_BLOG"],
+                    "PATH_TO_POST"		=>	$arResult["PATH_TO_POST"],
+                    "PATH_TO_USER"		=>	$arResult["PATH_TO_USER"],
+                    "PATH_TO_SMILE"		=>	$arResult["PATH_TO_SMILE"],
+                    "CACHE_TYPE"		=>	$arResult["CACHE_TYPE"],
+                    "CACHE_TIME"		=>	$arResult["CACHE_TIME"],
+                    "BLOG_VAR"			=>	$arResult["ALIASES"]["blog"],
+                    "POST_VAR"			=>	$arResult["ALIASES"]["post_id"],
+                    "USER_VAR"			=>	$arResult["ALIASES"]["user_id"],
+                    "PAGE_VAR"			=>	$arResult["ALIASES"]["page"],
+                    "DATE_TIME_FORMAT"	=> $arResult["DATE_TIME_FORMAT"],
+                    "GROUP_ID" 			=> $arParams["GROUP_ID"],
+                    "SEO_USER"			=> $arParams["SEO_USER"],
+                    "NAME_TEMPLATE" => $arParams["NAME_TEMPLATE"],
+                    "SHOW_LOGIN" => $arParams["SHOW_LOGIN"],
+                    "PATH_TO_CONPANY_DEPARTMENT" => $arParams["PATH_TO_CONPANY_DEPARTMENT"],
+                    "PATH_TO_SONET_USER_PROFILE" => $arParams["PATH_TO_SONET_USER_PROFILE"],
+                    "PATH_TO_MESSAGES_CHAT" => $arParams["PATH_TO_MESSAGES_CHAT"],
+                    "PATH_TO_VIDEO_CALL" => $arParams["PATH_TO_VIDEO_CALL"],
+                    "ALLOW_POST_CODE" => $arParams["ALLOW_POST_CODE"],
+                    "SHOW_RATING" => $arParams["SHOW_RATING"],
+                    "RATING_TYPE" => $arParams["RATING_TYPE"],
+                ),
+                    $component
+                );
+                ?>
+            </div>
+        </div>
 	<?
 	if($arResult["PATH_TO_HISTORY"] == '')
 		$arResult["PATH_TO_HISTORY"] = htmlspecialcharsbx($APPLICATION->GetCurPage()."?".$arResult["ALIASES"]["page"]."=history");
@@ -202,7 +203,6 @@ function BXBlogTabShow(id, type)
 	<noindex>
 	<div style="text-align:right;"><a href="<?=$arResult["PATH_TO_HISTORY"]?>" rel="nofollow"><?=GetMessage("BC_ALL_POSTS")?></a></div>
 	</noindex>
-	</div>
 	
 <?if(empty($arParams["GROUP_ID"]) || (is_array($arParams["GROUP_ID"]) && count($arParams["GROUP_ID"]) > 1))
 {
@@ -237,19 +237,12 @@ function BXBlogTabShow(id, type)
 }
 ?>
 </div>
-<div class="blog-mainpage-side-right">
+    <div class="col-12 col-sm-5 col-md-3">
 <?
 if(IsModuleInstalled("search")):
 ?>
-<div class="blog-tab-container">
-	<div class="blog-tab-left"></div>
-	<div class="blog-tab-right"></div>
-	<div class="blog-tab">
-		<span class="blog-tab-title"><?=GetMessage("BC_SEARCH_TAG")?></span>
-	</div>	
-</div>
-	<div class="blog-tab-content">
-		<div class="blog-mainpage-search-cloud">
+    <h3 class="pt-0 mb-1"><?=GetMessage("BC_SEARCH_TAG")?></h3>
+	<div class="blog-content mb-3">
 		<?
 		$APPLICATION->IncludeComponent(
 			"bitrix:search.tags.cloud",
@@ -279,17 +272,10 @@ if(IsModuleInstalled("search")):
 			$component
 		);
 		?>
-		</div>
 	</div>
 <?endif?>
-<div class="blog-tab-container">
-	<div class="blog-tab-left"></div>
-	<div class="blog-tab-right"></div>
-	<div class="blog-tab">
-		<span class="blog-tab-title"><?=GetMessage("BC_NEW_COMMENTS")?></span>
-	</div>	
-</div>
-	<div class="blog-tab-content">
+    <h3 class="mb-1"><?=GetMessage("BC_NEW_COMMENTS")?></h3>
+	<div class="blog-content mb-3">
 		<?
 		$APPLICATION->IncludeComponent("bitrix:blog.new_comments", ".default", Array(
 	"COMMENT_COUNT"		=> $arResult["MESSAGE_COUNT_MAIN"],
@@ -322,76 +308,63 @@ if(IsModuleInstalled("search")):
 );
 		?>
 	</div>
-<div class="blog-tab-container">
-	<div class="blog-tab-left"></div>
-	<div class="blog-tab-right"></div>
-	<div class="blog-tab">
-		<span class="blog-tab-items">
-			<span id="new-blogs"><a href="javascript:BXBlogTabShow('new-blogs', 'blog');"><?=GetMessage("BC_NEW_BLOGS")?></a></span>
-			<span id="popular-blogs" style="display:none;"><a href="javascript:BXBlogTabShow('popular-blogs', 'blog');"><?=GetMessage("BC_POPULAR_BLOGS")?></a></span>
-		</span>
-		<span class="blog-tab-title">
-			<span id="new-blogs-title" style="display:none;"><?=GetMessage("BC_NEW_BLOGS_MES")?></span>
-			<span id="popular-blogs-title"><?=GetMessage("BC_POPULAR_BLOGS_MES")?></span>
-		</span>
-	</div>	
-</div>
-	<div class="blog-tab-content">
-	<div id="new-blogs-content" style="display:none;">
-	<?
-		$APPLICATION->IncludeComponent(
-				"bitrix:blog.new_blogs", 
-				"", 
-				Array(
-						"BLOG_COUNT"	=> $arResult["BLOG_COUNT_MAIN"],
-						"BLOG_VAR"		=> $arResult["ALIASES"]["blog"],
-						"USER_VAR"		=> $arResult["ALIASES"]["user_id"],
-						"PAGE_VAR"		=> $arResult["ALIASES"]["page"],
-						"PATH_TO_BLOG"	=> $arResult["PATH_TO_BLOG"],
-						"PATH_TO_USER"	=> $arResult["PATH_TO_USER"],
-						"CACHE_TYPE"	=> $arResult["CACHE_TYPE"],
-						"CACHE_TIME"	=> $arResult["CACHE_TIME"],
-						"GROUP_ID" 			=> $arParams["GROUP_ID"],
-						"SEO_USER"			=> $arParams["SEO_USER"],
-						"NAME_TEMPLATE" => $arParams["NAME_TEMPLATE"],
-						"SHOW_LOGIN" => $arParams["SHOW_LOGIN"],
-						"PATH_TO_CONPANY_DEPARTMENT" => $arParams["PATH_TO_CONPANY_DEPARTMENT"],
-						"PATH_TO_SONET_USER_PROFILE" => $arParams["PATH_TO_SONET_USER_PROFILE"],
-						"PATH_TO_MESSAGES_CHAT" => $arParams["PATH_TO_MESSAGES_CHAT"],
-						"PATH_TO_VIDEO_CALL" => $arParams["PATH_TO_VIDEO_CALL"],
-					),
-				$component 
-			);
-		?>
-	</div>
-	<div id="popular-blogs-content" style="display:block;">
-		<?
-		$APPLICATION->IncludeComponent(
-				"bitrix:blog.popular_blogs", 
-				"", 
-				Array(
-						"BLOG_COUNT"	=> $arResult["BLOG_COUNT_MAIN"],
-						"PERIOD_DAYS"	=>	$arResult["PERIOD_DAYS"],
-						"BLOG_VAR"		=> $arResult["ALIASES"]["blog"],
-						"USER_VAR"		=> $arResult["ALIASES"]["user_id"],
-						"PAGE_VAR"		=> $arResult["ALIASES"]["page"],
-						"PATH_TO_BLOG"	=> $arResult["PATH_TO_BLOG"],
-						"PATH_TO_USER"	=> $arResult["PATH_TO_USER"],
-						"CACHE_TYPE"	=> $arResult["CACHE_TYPE"],
-						"CACHE_TIME"	=> $arResult["CACHE_TIME"],
-						"GROUP_ID"		=> $arParams["GROUP_ID"],
-						"SEO_USER"		=> $arParams["SEO_USER"],
-						"NAME_TEMPLATE" => $arParams["NAME_TEMPLATE"],
-						"SHOW_LOGIN" => $arParams["SHOW_LOGIN"],
-						"PATH_TO_CONPANY_DEPARTMENT" => $arParams["PATH_TO_CONPANY_DEPARTMENT"],
-						"PATH_TO_SONET_USER_PROFILE" => $arParams["PATH_TO_SONET_USER_PROFILE"],
-						"PATH_TO_MESSAGES_CHAT" => $arParams["PATH_TO_MESSAGES_CHAT"],
-						"PATH_TO_VIDEO_CALL" => $arParams["PATH_TO_VIDEO_CALL"],
-					),
-				$component 
-			);
-		?>
-	</div>
+    <h3 class="mb-1"><?=GetMessage("BC_NEW_BLOGS")?></h3>
+    <div class="blog-content mb-3">
+        <?
+        $APPLICATION->IncludeComponent(
+            "bitrix:blog.new_blogs",
+            "",
+            Array(
+                "BLOG_COUNT"	=> $arResult["BLOG_COUNT_MAIN"],
+                "BLOG_VAR"		=> $arResult["ALIASES"]["blog"],
+                "USER_VAR"		=> $arResult["ALIASES"]["user_id"],
+                "PAGE_VAR"		=> $arResult["ALIASES"]["page"],
+                "PATH_TO_BLOG"	=> $arResult["PATH_TO_BLOG"],
+                "PATH_TO_USER"	=> $arResult["PATH_TO_USER"],
+                "CACHE_TYPE"	=> $arResult["CACHE_TYPE"],
+                "CACHE_TIME"	=> $arResult["CACHE_TIME"],
+                "GROUP_ID" 			=> $arParams["GROUP_ID"],
+                "SEO_USER"			=> $arParams["SEO_USER"],
+                "NAME_TEMPLATE" => $arParams["NAME_TEMPLATE"],
+                "SHOW_LOGIN" => $arParams["SHOW_LOGIN"],
+                "PATH_TO_CONPANY_DEPARTMENT" => $arParams["PATH_TO_CONPANY_DEPARTMENT"],
+                "PATH_TO_SONET_USER_PROFILE" => $arParams["PATH_TO_SONET_USER_PROFILE"],
+                "PATH_TO_MESSAGES_CHAT" => $arParams["PATH_TO_MESSAGES_CHAT"],
+                "PATH_TO_VIDEO_CALL" => $arParams["PATH_TO_VIDEO_CALL"],
+            ),
+            $component
+        );
+        ?>
+    </div>
+    <h3 class="mb-1"><?=GetMessage("BC_POPULAR_BLOGS")?></h3>
+    <div class="blog-content mb-3">
+        <?
+        $APPLICATION->IncludeComponent(
+            "bitrix:blog.popular_blogs",
+            "",
+            Array(
+                "BLOG_COUNT"	=> $arResult["BLOG_COUNT_MAIN"],
+                "PERIOD_DAYS"	=>	$arResult["PERIOD_DAYS"],
+                "BLOG_VAR"		=> $arResult["ALIASES"]["blog"],
+                "USER_VAR"		=> $arResult["ALIASES"]["user_id"],
+                "PAGE_VAR"		=> $arResult["ALIASES"]["page"],
+                "PATH_TO_BLOG"	=> $arResult["PATH_TO_BLOG"],
+                "PATH_TO_USER"	=> $arResult["PATH_TO_USER"],
+                "CACHE_TYPE"	=> $arResult["CACHE_TYPE"],
+                "CACHE_TIME"	=> $arResult["CACHE_TIME"],
+                "GROUP_ID"		=> $arParams["GROUP_ID"],
+                "SEO_USER"		=> $arParams["SEO_USER"],
+                "NAME_TEMPLATE" => $arParams["NAME_TEMPLATE"],
+                "SHOW_LOGIN" => $arParams["SHOW_LOGIN"],
+                "PATH_TO_CONPANY_DEPARTMENT" => $arParams["PATH_TO_CONPANY_DEPARTMENT"],
+                "PATH_TO_SONET_USER_PROFILE" => $arParams["PATH_TO_SONET_USER_PROFILE"],
+                "PATH_TO_MESSAGES_CHAT" => $arParams["PATH_TO_MESSAGES_CHAT"],
+                "PATH_TO_VIDEO_CALL" => $arParams["PATH_TO_VIDEO_CALL"],
+            ),
+            $component
+        );
+        ?>
+    </div>
 	<?
 	//if((!is_array($arParams["GROUP_ID"]) && IntVal($arParams["GROUP_ID"]) > 0) || (is_array($arParams["GROUP_ID"]) && count($arParams["GROUP_ID"]) == 1))
 	//{
@@ -405,34 +378,9 @@ if(IsModuleInstalled("search")):
 	?>
 
 	</div>
-	<div class="blog-rss-subscribe">
-	<?
-	$APPLICATION->IncludeComponent(
-			"bitrix:blog.rss.link",
-			"mainpage",
-			Array(
-					"RSS1"				=> "N",
-					"RSS2"				=> "Y",
-					"ATOM"				=> "N",
-					"BLOG_VAR"			=> $arResult["ALIASES"]["blog"],
-					"POST_VAR"			=> $arResult["ALIASES"]["post_id"],
-					"GROUP_VAR"			=> $arResult["ALIASES"]["group_id"],
-					"PATH_TO_RSS"		=> $arResult["PATH_TO_RSS"],
-					"PATH_TO_RSS_ALL"	=> $arResult["PATH_TO_RSS_ALL"],
-					"BLOG_URL"			=> $arResult["VARIABLES"]["blog"],
-					//"GROUP_ID" 			=> $arParams["GROUP_ID"],
-					"MODE"				=> "S",
-				),
-			$component 
-		);
-	?>
-	</div>
 </div>
-<div class="blog-clear-float"></div>
 
 <?
 if($arResult["SET_TITLE"]=="Y")
 	$APPLICATION->SetTitle(GetMessage("BLOG_TITLE"));
 ?>
-</div>
-</div>

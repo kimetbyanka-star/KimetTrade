@@ -1,0 +1,6 @@
+<?
+$sSectionName = "Криптовалюты";
+$arDirProperties = Array(
+
+);
+?>

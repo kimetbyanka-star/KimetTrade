@@ -10,8 +10,15 @@ $class = \Kimet\Trade\Tasks\Indicators\ExecuteTask::class;
 
 $collectionVariants = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(
     [
-        'filter' => [/*'=IBLOCK_SECTION_ID' => 3*/'ACTIVE' => 'Y'],
-        'select' => ['ID', 'NAME', 'UPDATE_PERIOD', 'UPDATED_DATATIME', 'INDICATOR.ELEMENT']
+        'filter' => [
+            /*'=IBLOCK_SECTION_ID' => 3*/'ACTIVE' => 'Y',
+            [
+                'LOGIC' => 'OR',
+                '>UPDATE_PERIOD.VALUE' => 0,
+                '>UPDATE_PERIOD_MINUTES.VALUE' => 0
+            ]
+        ],
+        'select' => ['ID', 'NAME', 'UPDATE_PERIOD', 'UPDATE_PERIOD_MINUTES', 'UPDATED_DATATIME', 'INDICATOR.ELEMENT']
     ]
 );
 
@@ -22,9 +29,11 @@ foreach($collectionVariants->fetchCollection() as $variant) {
     if(preg_match('/^\d{4}\-\d{2}\-\d{2}/', $variant->getUpdatedDatatime()->getValue())) $updatedDatatime = new \Bitrix\Main\Type\DateTime($variant->getUpdatedDatatime()->getValue(), 'Y-m-d H:i:s');
     else $updatedDatatime = new \Bitrix\Main\Type\DateTime($variant->getUpdatedDatatime()->getValue());
 
-    $currentDatatime->add('-'.$variant->getUpdatePeriod()->getValue().' hours');
+    if($variant->getUpdatePeriod()->getValue()) $currentDatatime->add('-'.$variant->getUpdatePeriod()->getValue().' hours');
+    else if($variant->getUpdatePeriodMinutes()->getValue()) $currentDatatime->add('-'.$variant->getUpdatePeriodMinutes()->getValue().' minutes');
 
     //echo $variant->getName().":".$currentDatatime->format('d.m.Y H:i:s')." >= ".$updatedDatatime->format('d.m.Y H:i:s')."<br />";
+    //continue;
 
     if($currentDatatime >= $updatedDatatime || !$variant->getUpdatedDatatime()->getValue()) {
 

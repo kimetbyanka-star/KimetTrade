@@ -6,7 +6,9 @@ class OnBeforeUserUpdateLoginReadonlyEvent
 {
     public static function execute(&$arFields): bool {
 
-        if(!empty($arFields["LOGIN"])) {
+        $currentUser = \Kimet\Trade\Helpers\System\User::get($arFields["ID"]);
+
+        if(!empty($arFields["LOGIN"]) && $currentUser->getLogin() != $arFields["LOGIN"]) {
 
             global $APPLICATION;
             $APPLICATION->throwException("Нельзя изменять логин пользователя");

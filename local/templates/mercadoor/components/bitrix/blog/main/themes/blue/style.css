@@ -1,6 +1,4 @@
 /*color*/
-.body-blog a:link, .body-blog a:visited, .body-blog a:active, .blog-navigation-box li a {color:#0e5196;}
-.body-blog a:hover {color:#d04747;}
 
 .blog-post-title {background-color: #e5e7f1;}
 .blog-post-title span, .blog-post-title a:link, .blog-post-title a:visited, .blog-post-title a:active {color: #365fa3;}

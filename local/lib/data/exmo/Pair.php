@@ -56,4 +56,10 @@ class Pair extends Data
             (float) $data['commission_maker_percent']
         );
     }
+
+    public function getCode(): string
+    {
+        return $this->pair;
+    }
+
 }

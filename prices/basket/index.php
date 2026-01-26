@@ -17,7 +17,9 @@ if($code) {
     if($variant) {
 
         $error404 = false;
-        $APPLICATION->SetTitle($variant->getName());
+        $APPLICATION->SetTitle("Инфляция: ".$variant->getName());
+        $APPLICATION->SetPageProperty("description", "Инфляция: ".$variant->getName());
+        $APPLICATION->SetPageProperty("keywords", $variant->getName().", продуктовые корзины, инфляция, рост цен");
 
         $valuesByCode = [];
         $values = $variant->getParams()->getValueList();

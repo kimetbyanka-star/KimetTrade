@@ -3,7 +3,7 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetTitle("Блог");
 ?><?$APPLICATION->IncludeComponent(
 	"bitrix:blog", 
-	".default", 
+	"main",
 	[
 		"AJAX_PAGINATION" => "N",
 		"ALLOW_POST_CODE" => "Y",
@@ -32,8 +32,7 @@ $APPLICATION->SetTitle("Блог");
 		"EDITOR_DEFAULT_HEIGHT" => "300",
 		"EDITOR_RESIZABLE" => "Y",
 		"GROUP_ID" => [
-			0 => "",
-			1 => "",
+			0 => ""
 		],
 		"IMAGE_MAX_HEIGHT" => "",
 		"IMAGE_MAX_WIDTH" => "",
@@ -47,13 +46,13 @@ $APPLICATION->SetTitle("Блог");
 		"NO_URL_IN_COMMENTS_AUTHORITY" => "",
 		"PATH_TO_SMILE" => "/bitrix/images/blog/smile/",
 		"PERIOD" => "",
-		"PERIOD_DAYS" => "30",
-		"PERIOD_NEW_TAGS" => "",
+		"PERIOD" => "90",
+		"PERIOD_NEW_TAGS" => "30",
 		"POST_PROPERTY" => [
 		],
 		"POST_PROPERTY_LIST" => [
 		],
-		"RATING_TYPE" => "like_graphic",
+		"RATING_TYPE" => "like",
 		"SEF_FOLDER" => "/blog/",
 		"SEF_MODE" => "Y",
 		"SEO_USE" => "Y",
@@ -61,7 +60,7 @@ $APPLICATION->SetTitle("Блог");
 		"SET_NAV_CHAIN" => "Y",
 		"SET_TITLE" => "Y",
 		"SHOW_LOGIN" => "Y",
-		"SHOW_NAVIGATION" => "Y",
+		"SHOW_NAVIGATION" => "N",
 		"SHOW_RATING" => "Y",
 		"SHOW_SPAM" => "N",
 		"SMILES_COUNT" => "4",

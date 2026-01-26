@@ -9,22 +9,11 @@ endif;
 <?
 foreach($arResult as $arBlog)
 {
-	if($arBlog["FIRST_BLOG"]!="Y")
-	{
-		?><div class="blog-line"></div><?
-	}
 	?>
 	
 	<div class="blog-mainpage-item">
 	<?if(intval($arBlog["SOCNET_GROUP_ID"]) <= 0):?>
 	<div class="blog-author">
-		<?if($arParams["SEO_USER"] == "Y"):?>
-			<noindex>
-				<a class="blog-author-icon" href="<?=$arBlog["urlToAuthor"]?>" rel="nofollow"></a>
-			</noindex>
-		<?else:?>
-			<a class="blog-author-icon" href="<?=$arBlog["urlToAuthor"]?>"></a>
-		<?endif;?>
 		<?
 		if (COption::GetOptionString("blog", "allow_alias", "Y") == "Y" && ($arBlog["urlToBlog"] <> '' || $arBlog["urlToAuthor"] <> '') && array_key_exists("BLOG_USER_ALIAS", $arBlog) && $arBlog["BLOG_USER_ALIAS"] <> '')
 			$arTmpUser = array(
@@ -45,7 +34,7 @@ foreach($arResult as $arBlog)
 		?>
 		<?
 		$GLOBALS["APPLICATION"]->IncludeComponent("bitrix:main.user.link",
-			'',
+			'blog',
 			array(
 				"ID" => $arBlog["OWNER_ID"],
 				"HTML_ID" => "blog_new_blogs_".$arBlog["OWNER_ID"],
@@ -54,9 +43,10 @@ foreach($arResult as $arBlog)
 				"SECOND_NAME" => $arTmpUser["SECOND_NAME"],
 				"LOGIN" => $arTmpUser["LOGIN"],
 				"NAME_LIST_FORMATTED" => $arTmpUser["NAME_LIST_FORMATTED"],
-				"USE_THUMBNAIL_LIST" => "N",
+				"USE_THUMBNAIL_LIST" => "Y",
+                "THUMBNAIL_LIST_SIZE" => 20,
 				"PROFILE_URL" => $arBlog["urlToAuthor"],
-				"PROFILE_URL_LIST" => $arBlog["urlToBlog"],							
+				"PROFILE_URL_LIST" => $arBlog["urlToBlog"],
 				"PATH_TO_SONET_MESSAGES_CHAT" => $arParams["~PATH_TO_MESSAGES_CHAT"],
 				"PATH_TO_VIDEO_CALL" => $arParams["~PATH_TO_VIDEO_CALL"],
 				"DATE_TIME_FORMAT" => $arParams["DATE_TIME_FORMAT"],
@@ -67,7 +57,7 @@ foreach($arResult as $arBlog)
 				"SHOW_LOGIN" => $arParams["SHOW_LOGIN"],
 				"PATH_TO_CONPANY_DEPARTMENT" => $arParams["~PATH_TO_CONPANY_DEPARTMENT"],
 				"PATH_TO_SONET_USER_PROFILE" => $arParams["~PATH_TO_SONET_USER_PROFILE"],
-				"INLINE" => "Y",
+				"INLINE" => "N",
 				"SEO_USER" => $arParams["SEO_USER"],
 			),
 			false,
@@ -75,7 +65,6 @@ foreach($arResult as $arBlog)
 		);
 		?>		
 	</div>
-	<div class="blog-clear-float"></div>
 	<?endif;?>
 	<div class="blog-mainpage-title"><a href="<?=$arBlog["urlToBlog"]?>"><?echo $arBlog["NAME"]; ?></a></div>
 	<?if($arParams["SHOW_DESCRIPTION"] == "Y" && $arBlog["DESCRIPTION"] <> '')
@@ -87,7 +76,6 @@ foreach($arResult as $arBlog)
 		<?
 	}
 	?>
-	<div class="blog-clear-float"></div>
 	</div>
 	<?
 }

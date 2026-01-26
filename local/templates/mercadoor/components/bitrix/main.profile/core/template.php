@@ -29,6 +29,10 @@ if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true)
     </div>
 </div>
 <div class="row mb-3">
+    <label for="blogName" class="col-3 col-md-2 col-form-label text-end"><?=GetMessage('blog_ALIAS')?></label>
+    <div class="col col-md-4"><input type="text" class="form-control" id="blogName" name="blog_ALIAS" maxlength="50" value="<?=$arResult["arBlogUser"]["ALIAS"]?>" /></div>
+</div>
+<div class="row mb-3">
     <label for="userName" class="col-3 col-md-2 col-form-label text-end"><?=GetMessage('NAME')?></label>
     <div class="col col-md-4"><input type="text" class="form-control" id="userName" name="NAME" maxlength="50" value="<?=$arResult["arUser"]["NAME"]?>" /></div>
 </div>

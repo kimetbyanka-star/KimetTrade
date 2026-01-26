@@ -16,12 +16,28 @@ class Application
 {
     private static ?Application $instance = null;
     private $logger;
+    private static $iblockByCodes = [
+        "Indicators" => 9,
+        "IndicatorVariants" => 10,
+        "AIChats" => 8,
+        "Tickers" => 5,
+        "TradingPlatforms" => 3,
+        "Products" => 11,
+        "News" => 6,
+        "Parsers" => 7,
+        "ContentPlatforms" => 4
+    ];
 
     private function __construct()
     {
         \Bitrix\Main\Loader::includeModule('iblock');
         $this->loadDependencies();
         $this->initLogger();
+    }
+
+    public static function getIblockId($code): int
+    {
+        return self::$iblockByCodes[$code];
     }
 
     public static function getInstance(): Application
@@ -65,10 +81,22 @@ class Application
         return self::getEnvConfigParam("queues-broker.prefix").$name.($queue ? '.'.$queue : '');
     }
 
+    public static function addTask($class, $type, $queue, $params = [])
+    {
+        $data = [
+            'command' => $class,
+            'params' => $params
+        ];
+
+        $task = new $class();
+        $task->queueTask(Application::getQueuesBrokerExchange($queue), $type, $data, true);
+        $task->destroy();
+    }
+
     private function loadDependencies(): void
     {
-        $autoload = __DIR__ . '/../vendor/autoload.php';
-        if (file_exists($autoload)) require_once $autoload;
+        //$autoload = __DIR__ . '/../vendor/autoload.php';
+        //if (file_exists($autoload)) require_once $autoload;
 
         include_once __DIR__ . '/../config.php';
         include_once __DIR__ . '/FileLoader.php';
@@ -86,6 +114,10 @@ class Application
 
         FileLoader::includeFromDirectory(
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/helpers/http'
+        );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/helpers/algoritm'
         );
 
         FileLoader::includeFromDirectory(

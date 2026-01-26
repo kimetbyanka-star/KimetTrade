@@ -8,14 +8,6 @@ $arUrlRewrite=array (
             'PATH' => '/prices/basket/index.php',
             'SORT' => 100,
         ),
-    2 =>
-        array (
-            'CONDITION' => '#^/blog/#',
-            'RULE' => '',
-            'ID' => 'bitrix:blog',
-            'PATH' => '/blog/index.php',
-            'SORT' => 100,
-        ),
     1 =>
         array (
             'CONDITION' => '#^/fonds/ticker/(.*)/#',
@@ -23,5 +15,21 @@ $arUrlRewrite=array (
             'ID' => NULL,
             'PATH' => '/fonds/ticker/index.php',
             'SORT' => 200,
+        ),
+    2 =>
+        array (
+            'CONDITION' => '#^/blog/#',
+            'RULE' => '',
+            'ID' => 'bitrix:blog',
+            'PATH' => '/blog/index.php',
+            'SORT' => 300,
+        ),
+    3 =>
+        array (
+            'CONDITION' => '#^/crypto/ticker/(.*)/#',
+            'RULE' => 'code=$1',
+            'ID' => NULL,
+            'PATH' => '/crypto/ticker/index.php',
+            'SORT' => 400,
         ),
 );

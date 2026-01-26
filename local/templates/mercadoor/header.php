@@ -50,7 +50,7 @@ Asset::getInstance()->addJs("https://unpkg.com/@popperjs/core@2.0.0-rc.1");
     <div class="container">
         <header class="row" style="margin: auto;">
             <nav class="col-9 col-md navbar navbar-expand-lg navbar-fixed-top navbar-light">
-                <a class="navbar-brand" href="<?=SITE_DIR?>"><img width="190" src="<?=SITE_TEMPLATE_PATH?>/images/logo.svg" /></a>
+                <a class="navbar-brand" href="<?=SITE_DIR?>"><img width="190" src="<?=SITE_TEMPLATE_PATH?>/images/logo.svg" alt="Меркадор. Анализ рынков." /></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
@@ -153,4 +153,10 @@ Asset::getInstance()->addJs("https://unpkg.com/@popperjs/core@2.0.0-rc.1");
             <?php } ?>
         </header>
         <div class="content">
+            <?$APPLICATION->IncludeComponent("bitrix:breadcrumb","",Array(
+                    "START_FROM" => "0",
+                    "PATH" => "",
+                    "SITE_ID" => "s1"
+                )
+            );?>
             <?php $APPLICATION->ShowProperty("h1"); ?>

@@ -1,6 +1,9 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Продуктовые корзины");
+$APPLICATION->SetTitle("Продуктовые корзины. Инфляция");
+$APPLICATION->SetPageProperty("description", "Замер инфляции по продуктовым корзинам. Рост цен от месяца к месяцу.");
+$APPLICATION->SetPageProperty("keywords", "продуктовые корзины, инфляция, рост цен");
+
 ?>
 <?php
 

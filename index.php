@@ -1,6 +1,9 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
+$APPLICATION->SetPageProperty("not_show_nav_chain", "Y");
 $APPLICATION->SetTitle("Индекс информационного фона акций");
+$APPLICATION->SetPageProperty("description", "Индекс информационного фона акций. Показатель, который оценивает тональность и насыщенность публикаций в СМИ и социальных сетях об определенной компании.");
+$APPLICATION->SetPageProperty("keywords", "ИИФ, акции, индекс, ММВБ");
 ?>
 <div class="table-responsive">
 <table class="table table-striped">
@@ -62,7 +65,7 @@ $APPLICATION->SetTitle("Индекс информационного фона а�
     $ticketIds = [];
     $tickers = \Bitrix\Iblock\Elements\ElementTickersTable::getList([
         'select' => ['ID', 'CODE', 'NAME', 'SHORTNAME'],
-        'filter' => ['=ACTIVE' => 'Y', 'VISIBLE.ITEM.XML_ID' => 'Y'],
+        'filter' => ['=ACTIVE' => 'Y', 'IBLOCK_SECTION_ID' => 4, 'VISIBLE.ITEM.XML_ID' => 'Y'],
         'order' => ['SORT' => 'ASC']
     ])->fetchCollection();
 

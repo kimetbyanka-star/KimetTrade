@@ -56,9 +56,16 @@ class Collection implements \IteratorAggregate, \Countable
         if(file_exists($pathToFile)) {
 
             $data = json_decode(file_get_contents($pathToFile), true);
+            //foreach ($data as $key => $item) $data[$key]["key"] = $key;
+
             return self::fromArray($data, $dataClass);
         }
 
         return new $dataClass;
+    }
+
+    public function reverse(): void
+    {
+        $this->items = array_reverse($this->items);
     }
 }

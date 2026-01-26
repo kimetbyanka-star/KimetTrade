@@ -131,7 +131,7 @@ if($arParams["SHOW_NAVIGATION"] != "N" && (intval($arResult["VARIABLES"]["group_
 
 if (!empty($arParams["THEME"])):
 {
-	$GLOBALS['APPLICATION']->SetAdditionalCSS('/bitrix/components/bitrix/blog/templates/.default/themes/'.$arParams["THEME"].'/style.css');
+	$GLOBALS['APPLICATION']->SetAdditionalCSS('/local/templates/mercadoor/components/bitrix/blog/main/themes/'.$arParams["THEME"].'/style.css');
 	if($arParams["THEME"] == "blue")
 	{
 		$arParams["COLOR_OLD"] = "7fa5ca";

@@ -6,6 +6,7 @@ use Kimet\Trade\Data\Data;
 
 class Point extends Data
 {
+    protected int $timestamp;
     protected float $open;
     protected float $high;
     protected float $low;
@@ -13,12 +14,14 @@ class Point extends Data
     protected float $volume;
 
     public function __construct(
+        int $timestamp,
         float $open,
         float $high,
         float $low,
         float $close,
         float $volume
     ) {
+        $this->timestamp = $timestamp;
         $this->open = $open;
         $this->high = $high;
         $this->low = $low;
@@ -28,13 +31,20 @@ class Point extends Data
 
     public static function fromArray(array $data): self
     {
+        $timestamp = MakeTimeStamp($data['key'], "YYYY-MM-DD HH:MI:SS");
         return new self(
+            $timestamp,
             (float) $data['open'],
             (float) $data['high'],
             (float) $data['low'],
             (float) $data['close'],
             (float) $data['volume']
         );
+    }
+
+    public function getTimestamp()
+    {
+        return $this->timestamp;
     }
 
     public function getOpen()

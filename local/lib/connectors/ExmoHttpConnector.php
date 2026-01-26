@@ -6,7 +6,7 @@ class ExmoHttpConnector extends \Kimet\Trade\Connectors\JsonHttpConnector
 {
     public function __construct()
     {
-        $this->baseUrl = 'https://api.exmo.com/v1.1/';
+        $this->baseUrl = 'https://api.exmo.me/v1.1/';
         $this->headers = ['Content-Type' => 'application/x-www-form-urlencoded'];
     }
 
@@ -31,5 +31,22 @@ class ExmoHttpConnector extends \Kimet\Trade\Connectors\JsonHttpConnector
         }
 
         return new \Kimet\Trade\Data\Exmo\PairsCollection();
+    }
+
+    public function getCandles(string $symbol, string $resolution, int $from, int $to, $dataClass = \Kimet\Trade\Data\Exmo\Candle::class): \Kimet\Trade\Data\Exmo\CandlesChart
+    {
+        $endpoint = 'candles_history';
+        $response = $this->get($endpoint, [
+            'symbol' => $symbol,
+            'resolution' => $resolution,
+            'from' => $from,
+            'to' => $to
+        ]);
+
+        if (isset($response['body']["candles"]) && is_array($response['body']["candles"])) {
+            return \Kimet\Trade\Data\Exmo\CandlesChart::fromArray($response['body']["candles"], $dataClass);
+        }
+
+        return new \Kimet\Trade\Data\Exmo\CandlesChart();
     }
 }

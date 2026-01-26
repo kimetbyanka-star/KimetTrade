@@ -1,6 +1,8 @@
 <?php require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php"); ?>
 <?php
 
+$APPLICATION->SetPageProperty("not_show_nav_chain", "Y");
+
 $asset = \Bitrix\Main\Page\Asset::getInstance();
 
 $asset->getInstance()->addJs(SITE_TEMPLATE_PATH . "/assets/libs/highcharts/code/highcharts.js", true);
@@ -22,7 +24,9 @@ if($code) {
         ]
     )->fetchObject();
 
-    $APPLICATION->SetTitle("Анализ акций &laquo;".$ticker->getName()."&raquo;");
+    $APPLICATION->SetTitle("Индекс информационного фона акций &laquo;".$ticker->getName()."&raquo;");
+    $APPLICATION->SetPageProperty("description", "Индекс информационного фона акций &laquo;".$ticker->getName()."&raquo;. Технический анализ акций. Оценивает тональность и насыщенность публикаций в СМИ и социальных сетях.");
+    $APPLICATION->SetPageProperty("keywords", $ticker->getName()." ИИФ, акции, индекс, ММВБ");
 
     if($ticker) {
 
@@ -119,6 +123,15 @@ if($code) {
 
             });
 
+            const date = new Date();
+            const offset = date.getTimezoneOffset();
+
+            Highcharts.setOptions({
+                time: {
+                    timezoneOffset: offset
+                }
+            });
+
             Highcharts.chart('highcharts-container', {
                 chart: {
                     zooming: {
@@ -126,7 +139,8 @@ if($code) {
                     }
                 },
                 title: {
-                    text: 'Индекс информационного фона акций &laquo;<?=$ticker->getName()?>&raquo;'
+                    text: '',
+                    align: 'left',
                 },
                 xAxis: {
                     type: 'datetime'
@@ -292,6 +306,10 @@ if($code) {
                 credits: {
                     enabled: false
                 }
+            }, function(chart) {
+                var arr = chart.options.exporting.buttons.contextButton.menuItems;
+                var index = arr.indexOf("viewData");
+                if (index !== -1) arr.splice(index, 1);
             });
 
         </script>

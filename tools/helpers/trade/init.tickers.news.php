@@ -1,7 +1,7 @@
 <?php
 
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
-
+exit;
 $tickers = \Bitrix\Iblock\Elements\ElementTickersTable::getList([
     'select' => ['ID', 'CODE', 'NAME', 'SHORTNAME'],
     'filter' => ['=ACTIVE' => 'Y', 'VISIBLE.ITEM.XML_ID' => 'Y'],

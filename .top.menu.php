@@ -1,8 +1,15 @@
 <?
 $aMenuLinks = Array(
     Array(
-        "Индекс",
+        "Акции",
         "/",
+        Array(),
+        Array(),
+        ""
+    ),
+    Array(
+        "Криптовалюты",
+        "/crypto/",
         Array(),
         Array(),
         ""
