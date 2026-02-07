@@ -31,27 +31,61 @@ if(count($variantIds) > 0) {
     foreach($rateObjects as $rateObject) $rates[$rateObject->getUfIndicatorVariant()] = $rateObject;
 }
 
+$inflationRates = [];
+$collectionInflationVariants = \Kimet\Trade\Entities\Indicators\ElementIndicatorVariantsTable::getList(
+        [
+                'filter' => ['=IBLOCK_SECTION_ID' => 54, 'ACTIVE' => 'Y'],
+                'select' => ['ID', 'CODE', 'NAME', 'PARAMS'],
+                'order' => ["SORT" => "ASC"]
+        ]
+)->fetchCollection();
+
+foreach ($collectionInflationVariants as $variant) {
+
+    $rateObject = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsTable::getList([
+            'filter' => [
+                    'UF_INDICATOR_VARIANT' => $variant->getId(),
+            ]
+    ])->fetchObject();
+
+    if($rateObject) $inflationRates[$variant->getParam("BASKET")] = $rateObject;
+}
+
 ?>
 <table class="table">
     <thead>
     <tr>
         <th>Корзина</th>
         <th>Стоимость, руб.</th>
+        <th>Инфляция (м/м)</th>
         <th>Дата обновления</th>
     </tr>
     </thead>
     <tbody>
     <?php foreach ($collectionVariants as $variant) {
         $rate = $rates[$variant->getId()];
+        if($rate) {
+
+            $inflationRate = $inflationRates[$variant->getId()] ?? null;
         ?>
-        <tr>
+        <>
             <td>
                 <a href="/prices/basket/<?=$variant->getCode()?>/"><?=$variant->getName()?></a>
                 <?=$variant->getPreviewText()?>
             </td>
-            <td><?=$rate->getUfRate()?></td>
+            <td>
+                <div class="badge badge-value bg-success">
+                    <?=$rate->getUfRate()?>
+                </div>
+            </td>>
+            <td>
+                <?php if($inflationRate) { ?>
+                    <div class="badge badge-value <?=($inflationRate->getUfRate() < 0 ? "bg-success" : "bg-danger")?>"><?=$inflationRate->getUfRate()?> %</div>
+                <?php } ?>
+            </td>
             <td><?=$rate->getUfDatetime()?></td>
         </tr>
+        <?php } ?>
     <?php } ?>
     </tbody>
 </table>

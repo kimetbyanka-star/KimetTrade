@@ -43,6 +43,10 @@
 	line-height: 1.5em;
 }
 
+.dropdown-menu.show {
+	z-index: 1100;
+}
+
 .navbar + div.dropdown .dropdown-toggle.avatar img {
 	border-radius: 100%;
 }
@@ -184,4 +188,13 @@ footer {
 	margin-bottom: 20px;
 	padding-top: 20px;
 	position: relative;
+}
+
+.badge.badge-value {
+	font-size: 110%;
+	margin-right: 20px;
+}
+
+.indicator-values .value .name {
+	margin-right: 12px;
 }

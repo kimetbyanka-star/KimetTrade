@@ -37,6 +37,7 @@ class Candle extends Point
 
     public static function fromArray(array $data): self
     {
+        if(strlen($data['t']) >= 11) $data['t'] = substr($data['t'], 0, 10);
         return new self(
             (int) $data['t'],
             (float) $data['o'],

@@ -149,6 +149,10 @@ class Application
         );
 
         FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/entities/telegram'
+        );
+
+        FileLoader::includeFromDirectory(
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/entities/tickers',
             ['ContentPlatformsElementTable.php']
         );

@@ -12,6 +12,12 @@ class Permissions
             'name' => 'Просмотр своего профиля',
             'description' => '',
             'type' => \Kimet\Trade\Permissions\Types\Auth::class
+        ],
+        [
+            'code' => 'subscribe',
+            'name' => 'Подписаться',
+            'description' => '',
+            'type' => \Kimet\Trade\Permissions\Types\Auth::class
         ]
     ];
 

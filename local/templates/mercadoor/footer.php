@@ -5,7 +5,8 @@
                 <div class="col-6 col-md">&copy; 2025 Mercadoor</div>
 
                 <div class="col-6 col-md-auto text-end">
-                    <a href="mailto: info@mercadoor.ru">info@mercadoor.ru</a>                    <?php if(false) { ?>
+                    <a href="mailto: info@mercadoor.ru">info@mercadoor.ru</a>
+                    <?php if(false) { ?><br />
                     <!-- Yandex.Metrika informer -->
                     <a href="https://metrika.yandex.ru/stat/?id=105676545&amp;from=informer" target="_blank" rel="nofollow">
                         <img src="https://informer.yandex.ru/informer/105676545/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
@@ -20,6 +21,12 @@
             </div>
         </footer>
     </div>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            const actions = new PageActions('.page-actions');
+            actions.init();
+        });
+    </script>
 </body>
 </html>
 <?php

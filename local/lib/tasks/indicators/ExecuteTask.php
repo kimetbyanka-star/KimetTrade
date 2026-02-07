@@ -18,6 +18,20 @@ class ExecuteTask extends BaseTask
         $indicator->initIndicatorVariant($indicatorVariant);
         $indicator->execute();
 
+        if($indicator->needNotify() === true) {
+
+            $type = 'execute';
+            $data = [
+                'command' => \Kimet\Trade\Tasks\Indicators\NotifyTask::class,
+                'params' => [
+                    'indicator' => $this->getParam('indicator'),
+                    'variant' => $this->getParam('variant')
+                ]
+            ];
+
+            $this->queueTask(Application::getQueuesBrokerExchange('indicators'), $type, $data, true);
+        }
+
         return true;
     }
 }

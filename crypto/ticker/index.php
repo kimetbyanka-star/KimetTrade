@@ -26,19 +26,24 @@ if($code) {
         ]
     )->fetchObject();
 
-    $name = ($ticker->getShortname() ? $ticker->getShortname()->getValue() : $ticker->getName());
-    $APPLICATION->SetTitle("Вероятности максимумов и минимумов криптовалюты &laquo;".$name."&raquo;");
-    $APPLICATION->SetPageProperty("description", "Глубокий технический анализ криптовалюты ".$name.". Метрики в связке с классическим ТА. Инструменты для принятия взвешенных решений.");
-    $APPLICATION->SetPageProperty("keywords", $name."технический анализ криптовалют, анализ графиков, индикаторы для трейдинга");
-    ?>
-    <p>Данные предоставлены криптобиржей <a href="<?=Application::getEnvConfigParam("exmo.partnerLink")?>" target="_blank">EXMO.me</a></p>
-    <?php
     if($ticker) {
+
+        $name = ($ticker->getShortname() ? $ticker->getShortname()->getValue() : $ticker->getName());
+        $APPLICATION->SetTitle("Вероятности максимумов и минимумов криптовалюты &laquo;".$name."&raquo;");
+        $APPLICATION->SetPageProperty("description", "Глубокий технический анализ криптовалюты ".$name.". Метрики в связке с классическим ТА. Инструменты для принятия взвешенных решений.");
+        $APPLICATION->SetPageProperty("keywords", $name."технический анализ криптовалют, анализ графиков, индикаторы для трейдинга");
+        ?>
+        <p>Данные предоставлены криптобиржей <a href="<?=Application::getEnvConfigParam("exmo.partnerLink")?>" target="_blank">EXMO.me</a></p>
+        <?php
 
         $periods = $ticker->getPeriods();
         $arPeriodSort = ["M1" => null, "M5" => null, "M15" => null, "M30" => null, "M45" => null, "M60" => null, "M120" => null, "M240" => null, "D" => null, "W" => null, "M" => null];
         foreach($periods as $period) $arPeriodSort[$period->getItem()->getXmlId()] = $period;
         ?>
+        <div class="d-flex flex-row-reverse mb-3 indicator-actions">
+            <div class="page-actions"></div>
+            <div class="d-flex indicator-values"></div>
+        </div>
         <form id="updateChart" action="/crypto/ticker/ajax/series.php" method="post">
             <input type="hidden" name="code" value="<?=$code?>">
             <div class="btn-group mb-4" role="group" aria-label="">
@@ -78,6 +83,16 @@ if($code) {
                     dataType: "json",
                     data : {code : $(this).find("input[name=code]").val(), period: $(this).find("input[name=period]:checked").val()},
                     success: function(data) {
+
+                        $('.indicator-values').html("");
+                        data.acrtualIndicators.forEach(function(indicator) {
+                            var indicatorHtml = '<div class="d-flex align-items-center value"><div class="name">' + indicator.name + ': </div><div class="badge badge-value ' + (indicator.value > 0 ? "bg-success" : (indicator.value < 0 ? "bg-danger" : "bg-secondary")) + '">' + indicator.value + '</div></div>';
+                            $('.indicator-values').append(indicatorHtml);
+                        });
+
+                        console.log(data.actionsRequest);
+
+                        $('.page-actions')[0].dataset.request = data.actionsRequest;
 
                         var chart = Highcharts.chart('highcharts-container', {
                             chart: {
@@ -134,17 +149,27 @@ if($code) {
                                 }
                             },
                             navigator: {
-                                enabled: true
+                                enabled: true,
+                                xAxis: {
+                                    title: {
+                                        text: ''
+                                    }
+                                },
+                                yAxis: {
+                                    title: {
+                                        text: ''
+                                    }
+                                }
                             },
                             scrollbar: {
-                                enabled: true
+                                enabled: true,
                             },
                             series: [
                                 {
                                     name: 'Котировки',
                                     type: 'spline',
                                     yAxis: 0,
-                                    data: data[0],
+                                    data: data.series[0],
                                     marker: {
                                         enabled: false
                                     },
@@ -158,7 +183,7 @@ if($code) {
                                     name: 'Вероятность минимума',
                                     type: 'column',
                                     yAxis: 1,
-                                    data: data[1],
+                                    data: data.series[1],
                                     marker: {
                                         enabled: true
                                     },

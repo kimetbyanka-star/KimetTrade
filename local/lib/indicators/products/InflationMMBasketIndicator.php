@@ -1,0 +1,95 @@
+<?php
+
+namespace Kimet\Trade\Indicators\Products;
+
+class  InflationMMBasketIndicator extends \Kimet\Trade\Indicators\CoreIndicator
+{
+    private $needSave = true;
+
+    function __construct()
+    {
+        parent::__construct([
+            'BASKET' => [
+                'NAME' => 'Идентификатор корзины',
+                'UNIT' => '',
+                'CODE' => 'BASKET',
+                'VALUE' => 0
+            ],
+        ]);
+    }
+
+    protected function calc(): ?float
+    {
+        $variantId = $this->getParamValue('BASKET');
+
+        $variant = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(
+            [
+                'filter' => ['ID' => $variantId],
+                'select' => ['ID', 'CODE', 'NAME']
+            ]
+        )->fetchObject();
+
+        if($variant) {
+
+            $currentMonth1DayDatetime = $this->getDatetime();
+
+            $previousMonth1DayDatetime = clone $currentMonth1DayDatetime;
+            $previousMonth1DayDatetime->add('-1 month');
+
+            $previous2Month1DayDatetime = clone $currentMonth1DayDatetime;
+            $previous2Month1DayDatetime->add('-2 month');
+
+            $currentEstimation = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsTable::getList([
+                'filter' => [
+                    'UF_INDICATOR_VARIANT' => $variantId,
+                    'UF_DATETIME' => $currentMonth1DayDatetime
+                ]
+            ])->fetchObject();
+
+            if (!$currentEstimation) {
+
+                $avgRate2Month = $this->getAvgRateByDates($previous2Month1DayDatetime, $previousMonth1DayDatetime);
+                $avgRate1Month = $this->getAvgRateByDates($previousMonth1DayDatetime, $currentMonth1DayDatetime);
+
+                $inflationRate = round((($avgRate1Month - $avgRate2Month) / $avgRate2Month) * 100, 2);
+                return $inflationRate;
+
+            } else $this->needSave = false;
+
+        } else  $this->needSave = false;
+
+        return null;
+    }
+
+    private function getAvgRateByDates(\Bitrix\Main\Type\DateTime $startDate, \Bitrix\Main\Type\DateTime $finishDate): float
+    {
+        $variantId = $this->getParamValue('BASKET');
+
+        $rates = [];
+        $historyEstimations = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsHistoryTable::getList([
+            'filter' => [
+                'UF_INDICATOR_VARIANT' => $variantId,
+                '>=UF_DATETIME' => $startDate,
+                '<UF_DATETIME' => $finishDate
+            ]
+        ])->fetchCollection();
+        foreach ($historyEstimations as $estimation) $rates[$estimation->getUfDatetime()->format('d.m.Y')] = $estimation->getUfRate();
+        $avgRate2Month = round(count($rates) > 0 ? array_sum($rates) / count($rates) : 0, 2);
+
+        return $avgRate2Month;
+    }
+
+    public function getDatetime(): \Bitrix\Main\Type\DateTime
+    {
+        $currentMonth1DayDatetime = new \Bitrix\Main\Type\DateTime();
+        $currentMonth1DayDatetime->setTime(0, 0, 0);
+        $currentMonth1DayDatetime->setDate($currentMonth1DayDatetime->format('Y'), $currentMonth1DayDatetime->format('m'), 1);
+
+        return $currentMonth1DayDatetime;
+    }
+
+    public function needSave(): bool
+    {
+        return $this->needSave;
+    }
+}

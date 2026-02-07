@@ -5,13 +5,18 @@ use Bitrix\Main\Page\Asset;
 Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/assets/libs/jquery/jquery-3.7.1.min.js");
 Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/assets/libs/boorstrap/css/bootstrap.min.css");
 Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/assets/libs/boorstrap/js/bootstrap.min.js");
+//Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/assets/libs/popper/popper.min.js");
 Asset::getInstance()->addJs("https://unpkg.com/@popperjs/core@2.0.0-rc.1");
+
+Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/js/pageactions.js");
+
 ?>
 <!DOCTYPE html>
 <html lang="ru" dir="ltr">
 <head>
 	<title><?$APPLICATION->ShowTitle()?></title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <link rel="canonical" href="https://<?=SITE_SERVER_NAME?><?=$APPLICATION->GetCurDir()?>" />
     <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
     <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
     <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
@@ -92,12 +97,13 @@ Asset::getInstance()->addJs("https://unpkg.com/@popperjs/core@2.0.0-rc.1");
                     </button>
                     <ul class="dropdown-menu" aria-labelledby="dropdownAuthButton">
                         <li><a class="dropdown-item" href="/profile/edit/">Профиль</a></li>
+                        <li><a class="dropdown-item" href="/profile/subscriptions/">Подписки</a></li>
                         <li><a class="dropdown-item" href="/?logout=yes&<?=bitrix_sessid_get()?>">Выход</a></li>
                     </ul>
                 </div>
             <?php } else { ?>
             <div class="dropdown col-3 col-md-auto">
-                <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" id="dropdownAuthButton" data-bs-toggle="dropdown" aria-expanded="false">Вход</button>
+                <button class="btn btn-sm btn-secondary dropdown-toggle dropdown-authorize" type="button" id="dropdownAuthButton" data-bs-toggle="dropdown" aria-expanded="false">Вход</button>
                 <div class="dropdown-menu" aria-labelledby="dropdownAuthButton">
                     <div class="description">Вы можете войти через один из сервисов:</div>
                     <div id="auth-id-block" style="min-width: 200px; overflow: hidden;"></div>

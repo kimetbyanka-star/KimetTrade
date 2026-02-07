@@ -24,13 +24,40 @@ if($code) {
         ]
     )->fetchObject();
 
-    $APPLICATION->SetTitle("Индекс информационного фона акций &laquo;".$ticker->getName()."&raquo;");
-    $APPLICATION->SetPageProperty("description", "Индекс информационного фона акций &laquo;".$ticker->getName()."&raquo;. Технический анализ акций. Оценивает тональность и насыщенность публикаций в СМИ и социальных сетях.");
-    $APPLICATION->SetPageProperty("keywords", $ticker->getName()." ИИФ, акции, индекс, ММВБ");
-
     if($ticker) {
 
+        $APPLICATION->SetTitle("Индекс информационного фона (ИИФ) акций &laquo;".$ticker->getName()."&raquo;");
+        $APPLICATION->SetPageProperty("description", "Индекс информационного фона акций &laquo;".$ticker->getName()."&raquo;. Технический анализ акций. Оценивает тональность и насыщенность публикаций в СМИ и социальных сетях.");
+        $APPLICATION->SetPageProperty("keywords", $ticker->getName()." ИИФ, акции, индекс, ММВБ");
+
+        $tickerVariant = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(
+                [
+                        'filter' => ['TICKER.ELEMENT.ID' => $ticker->getId()],
+                        'select' => ['ID', 'NAME', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS']
+                ]
+        )->fetchObject();
+
+        $estimation = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsTable::getList([
+                'select' => ['ID', 'UF_RATE', 'UF_DATETIME', 'UF_TICKER'],
+                'filter' => [
+                        'UF_INDICATOR_VARIANT' => $tickerVariant->getId()
+                ]
+        ])->fetchObject();
+
         ?>
+        <div class="d-flex flex-row-reverse mb-3">
+
+            <div class="page-actions" data-request="<?=base64_encode(json_encode([
+                    "subscription" => [
+                        [
+                            "type" => "indicator",
+                            "variants" => [$tickerVariant->getId()]
+                        ]
+                    ]
+            ]))?>">
+            </div>
+            <div class="badge badge-value <?=($estimation->getUfRate() >= 0 ? "bg-success" : "bg-danger")?>"><?=$estimation->getUfRate()?></div>
+        </div>
         <figure class="highcharts-figure">
             <div id="highcharts-container"></div>
         </figure>
@@ -186,13 +213,6 @@ if($code) {
                         yAxis: 0,
                         data: [
                             <?php
-
-                            $tickerVariant = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(
-                                [
-                                    'filter' => ['TICKER.ELEMENT.ID' => $ticker->getId()],
-                                    'select' => ['ID', 'NAME', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS']
-                                ]
-                            )->fetchObject();
 
                             $dateStart = new \Bitrix\Main\Type\DateTime();
                             $dateStart->add("-3 months");

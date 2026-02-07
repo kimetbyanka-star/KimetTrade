@@ -34,13 +34,15 @@ $history->recalcExtremums(15);
 
 $cnt = count($history) - 500;
 $data = [];
+$actualIndicators = [];
+$actions = [];
 foreach($history as $candle) {
 
     if($cnt != 0) {
         $cnt--;
         continue;
     }
-
+//var_dump(\Bitrix\Main\Type\DateTime::createFromTimestamp($candle->getTimestamp())); exit;
     if(!$lastDatetime) $lastDatetime = \Bitrix\Main\Type\DateTime::createFromTimestamp($candle->getTimestamp());
 
     $point = [
@@ -65,6 +67,17 @@ foreach($history as $candle) {
 
 $indicator = \Kimet\Trade\Indicators\CoreIndicator::getInstance("exmo_minimum_value");
 $indicator->initIndicatorVariantByParams($code, ['PERIOD' => $periodCode, 'CANDLES' => 15]);
+
+$actualIndicators[] = [
+    'code' => $indicator->getIndicator()->getCode(),
+    'name' => $indicator->getIndicatorVariant()->getName(),
+    'value' => $indicator->getActualRate()
+];
+
+$actions["subscription"][] = [
+    'type' => "indicator",
+    'variants' => [$indicator->getIndicatorVariant()->getId()]
+];
 
 $dateStart = clone $lastDatetime;
 $dateFinish = new \Bitrix\Main\Type\DateTime();
@@ -102,6 +115,17 @@ while(($dateFinish->getTimestamp() - $dateStart->getTimestamp()) >= 0) {
 $indicator = \Kimet\Trade\Indicators\CoreIndicator::getInstance("exmo_maximum_value");
 $indicator->initIndicatorVariantByParams($code, ['PERIOD' => $periodCode, 'CANDLES' => 15]);
 
+$actualIndicators[] = [
+    'code' => $indicator->getIndicator()->getCode(),
+    'name' => $indicator->getIndicatorVariant()->getName(),
+    'value' => $indicator->getActualRate()
+];
+
+$actions["subscription"][] = [
+    'type' => "indicator",
+    'variants' => [$indicator->getIndicatorVariant()->getId()]
+];
+
 $dateStart = clone $lastDatetime;
 $dateFinish = new \Bitrix\Main\Type\DateTime();
 
@@ -133,5 +157,11 @@ while(($dateFinish->getTimestamp() - $dateStart->getTimestamp()) >= 0) {
     $dateStart->add($step);
 }
 
+$return = [
+    'series' => $data,
+    'acrtualIndicators' => $actualIndicators,
+    'actionsRequest' => base64_encode(json_encode($actions))
+];
+
 ?>
-<?=json_encode($data)?>
+<?=json_encode($return)?>

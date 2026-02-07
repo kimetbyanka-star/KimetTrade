@@ -22,7 +22,7 @@ class User {
 
             $user = \Bitrix\Main\UserTable::getList([
                 'filter' => ['=ID' => $id],
-                'select' => ['*'],
+                'select' => ['*', 'UF_TELEGRAM_UUID'],
 
             ])->fetchObject();
         }

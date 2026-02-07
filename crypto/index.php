@@ -1,8 +1,8 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
-$APPLICATION->SetTitle("Технический анализ криптовалют");
-$APPLICATION->SetPageProperty("description", "Глубокий технический анализ крипторынка. Метрики в связке с классическим ТА. Инструменты для принятия взвешенных решений.");
-$APPLICATION->SetPageProperty("keywords", "технический анализ криптовалют, анализ графиков, индикаторы для трейдинга");
+$APPLICATION->SetTitle("Вероятность максимума или минимума в криптовалютах");
+$APPLICATION->SetPageProperty("description", "Вероятность максимума или минимума в криптовалютах. Глубокий технический анализ крипторынка. Метрики в связке с классическим ТА. Инструменты для принятия взвешенных решений.");
+$APPLICATION->SetPageProperty("keywords", "вероятность минимума, вероятность максимума, технический анализ криптовалют, анализ графиков, индикаторы для трейдинга");
 
 use \Kimet\Trade\Application;
 
@@ -27,11 +27,7 @@ $periods = [
         <table class="table table-striped">
             <thead>
             <tr>
-                <th rowspan="2">Криптовалюта</th>
-                <th colspan="<?=count($periods)?>" style="text-align: center;">Вероятность</th>
-                <th rowspan="2"></th>
-            </tr>
-            <tr>
+                <th>Криптовалюта</th>
                 <?php foreach($periods as $code => $period) { ?>
                     <th><?=$period?></th>
                 <?php } ?>
@@ -88,6 +84,7 @@ $periods = [
             <?php } ?>
             </tbody>
         </table>
+        <p>Индикатор показывает вероятность появления максимума или минимума в текущеее время.<br />1 - это самая высокая вероятность, но это не значит, что она стопроцентная. Принимать решения только Вам!</p>
     </div>
 </div>
 

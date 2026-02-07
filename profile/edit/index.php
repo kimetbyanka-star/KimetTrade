@@ -53,6 +53,7 @@ $permission = \Kimet\Trade\Permissions::get("viewOwnProfile");
         </div>
     </div>
 </div>
+<!--<h2>Привязка Telegram-бота</h2>-->
 <style>
     .modal#avatarImageCropModal {
         z-index: -1;

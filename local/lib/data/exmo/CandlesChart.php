@@ -13,6 +13,9 @@ class CandlesChart extends CandlesCollection
     public function recalcExtremums(int $candles = 7): bool
     {
 
+        $deltas = [];
+        $lastExtremumCandle = null;
+        $lastExtremumIndex = 0;
         $windowSize = $candles * 2 + 1;
         foreach ($this->items as $index => $item) {
 
@@ -27,18 +30,29 @@ class CandlesChart extends CandlesCollection
                 if ($i === $index) {
                     continue; // Skip the center candle
                 }
-                if ($this->items[$i]->getValue() >= $item->getValue()) {
+                if ($this->items[$i]->getValue() > $item->getValue()) {
                     $isMaximum = false;
                 }
-                if ($this->items[$i]->getValue() <= $item->getValue()) {
+                if ($this->items[$i]->getValue() < $item->getValue()) {
                     $isMinimum = false;
                 }
             }
 
+            if($index - $lastExtremumIndex < $candles && (count($deltas) == 0 ||
+                abs($lastExtremumCandle->getValue() - $item->getValue()) < (array_sum($deltas) / count($deltas)))) $isMaximum = $isMinimum = false;
+            if($lastExtremumCandle && $lastExtremumCandle->isMaximum() && $lastExtremumCandle->getValue() > $item->getValue()) $isMaximum = false;
+            if($lastExtremumCandle && $lastExtremumCandle->isMinimum() && $lastExtremumCandle->getValue() < $item->getValue()) $isMinimum = false;
+
             if ($isMaximum) {
+                if($lastExtremumCandle) $deltas[] = abs($item->getValue() - $lastExtremumCandle->getValue());
                 $extremum = 1;
+                $lastExtremumCandle = $item;
+                $lastExtremumIndex = $index;
             } elseif ($isMinimum) {
+                if($lastExtremumCandle) $deltas[] = abs($item->getValue() - $lastExtremumCandle->getValue());
                 $extremum = -1;
+                $lastExtremumCandle = $item;
+                $lastExtremumIndex = $index;
             }
 
             $item->setExtremum($extremum);

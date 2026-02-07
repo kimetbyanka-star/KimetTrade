@@ -40,10 +40,10 @@ class  MinimumValue extends \Kimet\Trade\Indicators\Exmo\Extremum
             $lastCandle = $candle;
         }
 
+        $return = 0;
         if(!$lastExtremum || $lastExtremum->isMinimum()) $return = 0;
-        else {
+        else if($lastCandle->getValue() < $lastExtremum->getValue()) {
 
-            $return = 0;
             $currentFrame = abs($lastCandle->getValue() - $lastExtremum->getValue());
             $mean = \Kimet\Trade\Helpers\Algoritm\StatisticsCalculator::mean($frames);
             if ($currentFrame > $mean) {

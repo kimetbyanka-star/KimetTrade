@@ -28,6 +28,8 @@ $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/exmo/history.daily.60frames.d
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/exmo/history.daily.60frames.w.php')->at('0 * * * *');
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/exmo/history.daily.60frames.m.php')->at('0 * * * *');
 
+$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/stats/cbr.avg.proc.stav.php')->at('0 0 * * *');
+
 $scheduler->run();
 
 //echo $scheduler->getVerboseOutput();
