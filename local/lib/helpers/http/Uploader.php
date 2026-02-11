@@ -32,4 +32,44 @@ class Uploader {
         file_put_contents($_SERVER["DOCUMENT_ROOT"] . $uploadFilePath . '/data.json', json_encode($fileData));
         return $uploadRealFilePath;
     }
+
+    public static function deleteDir($path) {
+
+        if (is_dir($path) === true) {
+
+            $files = array_diff(scandir($path), array('.', '..'));
+            foreach ($files as $file) self::deleteDir(realpath($path) . '/' . $file);
+            return rmdir($path);
+
+        } else if (is_file($path) === true) return unlink($path);
+
+        return false;
+    }
+
+    public static function deleteOldUploadFiles() {
+
+        $path = $_SERVER["DOCUMENT_ROOT"] . self::$uploadDir;
+        $files = scandir($path);
+
+        $startDatetime = new \Bitrix\Main\Type\DateTime();
+        $startDatetime->add("-7 days");
+
+        foreach ($files as $file) {
+
+            if ($file != '.' && $file != '..') {
+
+                $filepath = $path . $file;
+                $modifiedTime = filemtime($filepath);
+                $dateTime = \Bitrix\Main\Type\DateTime::createFromTimestamp($modifiedTime);
+
+                if($dateTime < $startDatetime) {
+
+                    if (is_dir($filepath)) {
+
+                        self::deleteDir($filepath);
+                    }
+                }
+            }
+        }
+    }
 }

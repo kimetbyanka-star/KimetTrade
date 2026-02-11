@@ -6,7 +6,7 @@ use Bitrix\Iblock\PropertyEnumerationTable;
 
 class IBlock
 {
-    public static function getEnumValues($iblockId, $codeProperty): array
+    public static function getEnumValues($iblockId, $codeProperty, $order = ['SORT' => 'ASC']): array
     {
         $enumValues = [];
 
@@ -18,7 +18,7 @@ class IBlock
                     'PROPERTY.IBLOCK_ID' => $iblockId,
                     'PROPERTY.CODE' => $codeProperty
                 ],
-                'order' => ['SORT' => 'ASC']
+                'order' => $order
             ];
 
             // Получаем список

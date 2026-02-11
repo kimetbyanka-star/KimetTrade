@@ -29,6 +29,9 @@ $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/exmo/history.daily.60frames.w
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/exmo/history.daily.60frames.m.php')->at('0 * * * *');
 
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/stats/cbr.avg.proc.stav.php')->at('0 0 * * *');
+$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/stats/realty.stats.php')->at('0 0 1 * *');
+
+$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/system/robot.system.remove.files.php')->at('0 0 * * *');
 
 $scheduler->run();
 

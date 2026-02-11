@@ -275,7 +275,7 @@ if($code) {
                                 $historyItem = $history->getByDate($dateStart);
                                 if($historyItem) $close = $historyItem->getClose();
 
-                                $data[] = "\n/* ".$dateStart->format("d.m.Y")." */".'['.($dateStart->getTimestamp() * 1000).','.$close.']';
+                                if($close > 0) $data[] = "\n/* ".$dateStart->format("d.m.Y")." */".'['.($dateStart->getTimestamp() * 1000).','.$close.']';
                                 $dateStart->add("1 day");
                             } ?>
                             <?=implode(', ', $data)?>

@@ -19,7 +19,7 @@ class ScriptHelper {
     }
 }
 
-/*$url = "https://www.fedstat.ru/indicator/31452?format=excel";
+$url = "https://www.fedstat.ru/indicator/31452?format=excel";
 
 $options = array(
     CURLOPT_RETURNTRANSFER => true,     // return web page
@@ -36,10 +36,10 @@ curl_setopt_array( $ch, $options );
 $content = curl_exec( $ch );
 curl_close( $ch );
 
-if($content) */{
+if($content) {
 
     $inputFileName = $_SERVER["DOCUMENT_ROOT"] . '/data/stats/realty.xls';
-    //file_put_contents($inputFileName, $content);
+    file_put_contents($inputFileName, $content);
 
     $regionSections = [];
     $regionSectionsResult = \Bitrix\Iblock\SectionTable::getList([
@@ -201,27 +201,31 @@ if($content) */{
                     $dateTo = clone $dateFrom;
                     $dateTo->add("3M")->add("-1D");
 
-                    if(!$price) {
+                    $priceValue = floatval(str_replace(",", ".", $cell["VALUE"]));
+                    if($priceValue > 0) {
 
-                        $price = \Kimet\Trade\Entities\Content\ElementStatRealtyPricesTable::createObject();
-                        $price->setActive('Y');
-                        $price->setIblockSectionId($regionSections[$region->getXmlId()]->getId());
-                        $price->setName("Цена, руб./кв.м. (регион - ".$region->getValue().", квартал - ".$quarter->getValue().", год - ".$year->getValue().", тип - ".$typeRealty->getValue().", рынок - ".$market->getValue().")");
-                        $price->setActiveFrom($dateFrom);
-                        $price->setActiveTo($dateTo->format("d.m.Y")." 23:59:59");
-                        $price->setCode($code);
-                        $price->setRegion($region->getId());
-                        $price->setQuarter($quarter->getId());
-                        $price->setYear($year->getId());
-                        $price->setType($typeRealty->getId());
-                        $price->setMarket($market->getId());
-                        $price->setPrice(str_replace(",", ".", $cell["VALUE"]));
-                        $price->save();
+                        if (!$price) {
 
-                    } else {
+                            $price = \Kimet\Trade\Entities\Content\ElementStatRealtyPricesTable::createObject();
+                            $price->setActive('Y');
+                            $price->setIblockSectionId($regionSections[$region->getXmlId()]->getId());
+                            $price->setName("Цена, руб./кв.м. (регион - " . $region->getValue() . ", квартал - " . $quarter->getValue() . ", год - " . $year->getValue() . ", тип - " . $typeRealty->getValue() . ", рынок - " . $market->getValue() . ")");
+                            $price->setActiveFrom($dateFrom);
+                            $price->setActiveTo($dateTo->format("d.m.Y") . " 23:59:59");
+                            $price->setCode($code);
+                            $price->setRegion($region->getId());
+                            $price->setQuarter($quarter->getId());
+                            $price->setYear($year->getId());
+                            $price->setType($typeRealty->getId());
+                            $price->setMarket($market->getId());
+                            $price->setPrice();
+                            $price->save($priceValue);
 
-                        $price->setPrice(str_replace(",", ".", $cell["VALUE"]));
-                        $price->save();
+                        } else {
+
+                            $price->setPrice($priceValue);
+                            $price->save();
+                        }
                     }
                 }
             }

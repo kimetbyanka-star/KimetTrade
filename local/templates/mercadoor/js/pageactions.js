@@ -16,7 +16,7 @@ class PageActions {
         if(this.selectorActions) {
 
             var target = this.selectorActions[0];
-            observer.observe(target, {attributes: true});
+            if(target) observer.observe(target, {attributes: true});
         }
     }
 

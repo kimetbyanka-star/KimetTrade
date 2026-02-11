@@ -15,6 +15,13 @@ $aMenuLinks = Array(
         ""
     ),
     Array(
+        "Недвижимость",
+        "/realty/",
+        Array(),
+        Array(),
+        ""
+    ),
+    Array(
         "Инфляция",
         "/prices/",
         Array(),

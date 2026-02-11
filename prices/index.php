@@ -68,7 +68,6 @@ foreach ($collectionInflationVariants as $variant) {
 
             $inflationRate = $inflationRates[$variant->getId()] ?? null;
         ?>
-        <>
             <td>
                 <a href="/prices/basket/<?=$variant->getCode()?>/"><?=$variant->getName()?></a>
                 <?=$variant->getPreviewText()?>
@@ -77,7 +76,7 @@ foreach ($collectionInflationVariants as $variant) {
                 <div class="badge badge-value bg-success">
                     <?=$rate->getUfRate()?>
                 </div>
-            </td>>
+            </td>
             <td>
                 <?php if($inflationRate) { ?>
                     <div class="badge badge-value <?=($inflationRate->getUfRate() < 0 ? "bg-success" : "bg-danger")?>"><?=$inflationRate->getUfRate()?> %</div>
