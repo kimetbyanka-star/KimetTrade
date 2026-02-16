@@ -42,7 +42,7 @@ foreach($history as $candle) {
         $cnt--;
         continue;
     }
-//var_dump(\Bitrix\Main\Type\DateTime::createFromTimestamp($candle->getTimestamp())); exit;
+
     if(!$lastDatetime) $lastDatetime = \Bitrix\Main\Type\DateTime::createFromTimestamp($candle->getTimestamp());
 
     $point = [
@@ -68,46 +68,51 @@ foreach($history as $candle) {
 $indicator = \Kimet\Trade\Indicators\CoreIndicator::getInstance("exmo_minimum_value");
 $indicator->initIndicatorVariantByParams($code, ['PERIOD' => $periodCode, 'CANDLES' => 15]);
 
-$actualIndicators[] = [
-    'code' => $indicator->getIndicator()->getCode(),
-    'name' => $indicator->getIndicatorVariant()->getName(),
-    'value' => $indicator->getActualRate()
-];
+if($indicator->initializedIndicatorVariant()) {
 
-$actions["subscription"][] = [
-    'type' => "indicator",
-    'variants' => [$indicator->getIndicatorVariant()->getId()]
-];
+    $name = $indicator->getIndicatorVariant()->getButtonTitle()->getValue() ? $indicator->getIndicatorVariant()->getButtonTitle()->getValue() : $indicator->getIndicatorVariant()->getName();
 
-$dateStart = clone $lastDatetime;
-$dateFinish = new \Bitrix\Main\Type\DateTime();
+    $actualIndicators[] = [
+        'code' => $indicator->getIndicator()->getCode(),
+        'name' => $name,
+        'value' => $indicator->getActualRate()
+    ];
 
-$estimations = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsHistoryTable::getList([
-    'select' => ['ID', 'UF_RATE', 'UF_DATETIME', 'UF_TICKER'],
-    'filter' => [
-        'UF_INDICATOR_VARIANT' => $indicator->getIndicatorVariant()->getId(),
-        '>UF_DATETIME' => $dateStart
-    ],
-    'order' => ['UF_DATETIME' => 'ASC']
-])->fetchCollection()->getAll();
+    $actions["subscription"][] = [
+        'type' => "indicator",
+        'variants' => [$indicator->getIndicatorVariant()->getId()]
+    ];
 
-$currentEstimation = $nextEstimation = current($estimations);
+    $dateStart = clone $lastDatetime;
+    $dateFinish = new \Bitrix\Main\Type\DateTime();
 
-while(($dateFinish->getTimestamp() - $dateStart->getTimestamp()) >= 0) {
+    $estimations = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsHistoryTable::getList([
+        'select' => ['ID', 'UF_RATE', 'UF_DATETIME', 'UF_TICKER'],
+        'filter' => [
+            'UF_INDICATOR_VARIANT' => $indicator->getIndicatorVariant()->getId(),
+            '>UF_DATETIME' => $dateStart
+        ],
+        'order' => ['UF_DATETIME' => 'ASC']
+    ])->fetchCollection()->getAll();
 
-    if(!$nextEstimation) break;
+    $currentEstimation = $nextEstimation = current($estimations);
 
-    while($nextEstimation->getUfDatetime()->getTimestamp() <= $dateStart->getTimestamp()) {
-        $currentEstimation = $nextEstimation;
-        $tmpEstimation = next($estimations);
-        if($tmpEstimation) $nextEstimation = $tmpEstimation;
-        else break;
+    while (($dateFinish->getTimestamp() - $dateStart->getTimestamp()) >= 0) {
+
+        if (!$nextEstimation) break;
+
+        while ($nextEstimation->getUfDatetime()->getTimestamp() <= $dateStart->getTimestamp()) {
+            $currentEstimation = $nextEstimation;
+            $tmpEstimation = next($estimations);
+            if ($tmpEstimation) $nextEstimation = $tmpEstimation;
+            else break;
+        }
+
+        if ($currentEstimation->getUfDatetime()->getTimestamp() <= $dateStart->getTimestamp()) $data[1][] = [($dateStart->getTimestamp() * 1000), $currentEstimation->getUfRate()];
+        else $data[1][] = [($dateStart->getTimestamp() * 1000), 0];
+
+        $dateStart->add($step);
     }
-
-    if($currentEstimation->getUfDatetime()->getTimestamp() <= $dateStart->getTimestamp()) $data[1][] = [ ($dateStart->getTimestamp() * 1000), $currentEstimation->getUfRate() ];
-    else $data[1][] = [ ($dateStart->getTimestamp() * 1000), 0 ];
-
-    $dateStart->add($step);
 }
 
 /* maximum */
@@ -115,53 +120,58 @@ while(($dateFinish->getTimestamp() - $dateStart->getTimestamp()) >= 0) {
 $indicator = \Kimet\Trade\Indicators\CoreIndicator::getInstance("exmo_maximum_value");
 $indicator->initIndicatorVariantByParams($code, ['PERIOD' => $periodCode, 'CANDLES' => 15]);
 
-$actualIndicators[] = [
-    'code' => $indicator->getIndicator()->getCode(),
-    'name' => $indicator->getIndicatorVariant()->getName(),
-    'value' => $indicator->getActualRate()
-];
+if($indicator->initializedIndicatorVariant()) {
 
-$actions["subscription"][] = [
-    'type' => "indicator",
-    'variants' => [$indicator->getIndicatorVariant()->getId()]
-];
+    $name = $indicator->getIndicatorVariant()->getButtonTitle()->getValue() ? $indicator->getIndicatorVariant()->getButtonTitle()->getValue() : $indicator->getIndicatorVariant()->getName();
 
-$dateStart = clone $lastDatetime;
-$dateFinish = new \Bitrix\Main\Type\DateTime();
+    $actualIndicators[] = [
+        'code' => $indicator->getIndicator()->getCode(),
+        'name' => $name,
+        'value' => $indicator->getActualRate()
+    ];
 
-$estimations = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsHistoryTable::getList([
-    'select' => ['ID', 'UF_RATE', 'UF_DATETIME', 'UF_TICKER'],
-    'filter' => [
-        'UF_INDICATOR_VARIANT' => $indicator->getIndicatorVariant()->getId(),
-        '>UF_DATETIME' => $dateStart
-    ],
-    'order' => ['UF_DATETIME' => 'ASC']
-])->fetchCollection()->getAll();
+    $actions["subscription"][] = [
+        'type' => "indicator",
+        'variants' => [$indicator->getIndicatorVariant()->getId()]
+    ];
 
-$currentEstimation = $nextEstimation = current($estimations);
+    $dateStart = clone $lastDatetime;
+    $dateFinish = new \Bitrix\Main\Type\DateTime();
 
-while(($dateFinish->getTimestamp() - $dateStart->getTimestamp()) >= 0) {
+    $estimations = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsHistoryTable::getList([
+        'select' => ['ID', 'UF_RATE', 'UF_DATETIME', 'UF_TICKER'],
+        'filter' => [
+            'UF_INDICATOR_VARIANT' => $indicator->getIndicatorVariant()->getId(),
+            '>UF_DATETIME' => $dateStart
+        ],
+        'order' => ['UF_DATETIME' => 'ASC']
+    ])->fetchCollection()->getAll();
 
-    if(!$nextEstimation) break;
+    $currentEstimation = $nextEstimation = current($estimations);
 
-    while($nextEstimation->getUfDatetime()->getTimestamp() <= $dateStart->getTimestamp()) {
-        $currentEstimation = $nextEstimation;
-        $tmpEstimation = next($estimations);
-        if($tmpEstimation) $nextEstimation = $tmpEstimation;
-        else break;
+    while (($dateFinish->getTimestamp() - $dateStart->getTimestamp()) >= 0) {
+
+        if (!$nextEstimation) break;
+
+        while ($nextEstimation->getUfDatetime()->getTimestamp() <= $dateStart->getTimestamp()) {
+            $currentEstimation = $nextEstimation;
+            $tmpEstimation = next($estimations);
+            if ($tmpEstimation) $nextEstimation = $tmpEstimation;
+            else break;
+        }
+
+        if ($currentEstimation->getUfDatetime()->getTimestamp() <= $dateStart->getTimestamp()) $data[2][] = [($dateStart->getTimestamp() * 1000), $currentEstimation->getUfRate()];
+        else $data[2][] = [($dateStart->getTimestamp() * 1000), 0];
+
+        $dateStart->add($step);
     }
 
-    if($currentEstimation->getUfDatetime()->getTimestamp() <= $dateStart->getTimestamp()) $data[2][] = [ ($dateStart->getTimestamp() * 1000), $currentEstimation->getUfRate() ];
-    else $data[2][] = [ ($dateStart->getTimestamp() * 1000), 0];
-
-    $dateStart->add($step);
+    $return = [
+        'series' => $data,
+        'acrtualIndicators' => $actualIndicators,
+        'actionsRequest' => base64_encode(json_encode($actions))
+    ];
 }
-
-$return = [
-    'series' => $data,
-    'acrtualIndicators' => $actualIndicators,
-    'actionsRequest' => base64_encode(json_encode($actions))
-];
 
 ?>
 <?=json_encode($return)?>

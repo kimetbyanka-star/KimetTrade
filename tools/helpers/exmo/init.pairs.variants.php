@@ -61,6 +61,7 @@ while($ticker = $tickers->fetchObject()) {
             $indicatorVariant->setUpdatePeriod($timeRefresh[0]);
             $indicatorVariant->setUpdatePeriodMinutes($timeRefresh[1]);
             $indicatorVariant->setUpdatedDatatime(new \Bitrix\Main\Type\DateTime());
+            $indicatorVariant->setUrl("https://mercadoor.ru/crypto/ticker/".$ticker->getName()."/");
             $result = $indicatorVariant->save();
             $errors = $result->getErrors();
         }

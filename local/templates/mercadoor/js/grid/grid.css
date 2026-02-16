@@ -1,0 +1,230 @@
+.grid-container {
+
+    overflow: auto;
+}
+
+.grid-wrapper {
+    /*overflow: hidden;*/
+    background: white;
+}
+
+/* Заголовок */
+.grid-header {
+    background: #f5f5f5;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.grid-header-row {
+    font-weight: 600;
+    color: #333;
+}
+
+/* Строки и ячейки */
+.grid-row {
+    display: flex;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.grid-row:hover {
+    background: #f8f9fa;
+}
+
+.grid-row-selected {
+    background: #e3f2fd;
+}
+
+.grid-cell {
+    flex: 1;
+    padding: 12px 16px;
+    word-break: break-word;
+}
+
+.grid-cell.full-width {
+    flex: 1 1 100%;
+}
+
+/* Сортировка */
+.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.sortable:hover {
+    background: #e9ecef;
+}
+
+.sort-icon {
+    margin-left: 6px;
+    color: #666;
+}
+
+/* Фильтры и поиск */
+.grid-search,
+.grid-filters {
+    padding: 16px;
+    background: white;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.grid-search-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.grid-filters {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.grid-filter {
+    flex: 1;
+    min-width: 200px;
+}
+
+.grid-filter label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    color: #666;
+}
+
+.grid-filter input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Пагинация */
+.grid-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: white;
+    border-top: 1px solid #e0e0e0;
+}
+
+.grid-pagination-info {
+    color: #666;
+    font-size: 14px;
+}
+
+.grid-pagination-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.grid-pagination-btn {
+    border: none;
+    background: white;
+    cursor: pointer;
+    color: #333;
+}
+
+.grid-pagination-btn:hover:not(:disabled) {
+    background: #f0f0f0;
+}
+
+.grid-pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.grid-pagination-current {
+    padding: 0 8px;
+    font-size: 14px;
+}
+
+/* Футер */
+.grid-footer {
+    background: #f9f9f9;
+    border-top: 0px solid #e0e0e0;
+    font-weight: 500;
+}
+
+/* Загрузка и пустое состояние */
+.grid-loading,
+.grid-empty {
+    padding: 40px;
+    text-align: center;
+    color: #666;
+    font-size: 16px;
+}
+
+/* Информация о выбранных строках */
+.grid-selection-info {
+    padding: 12px 16px;
+    background: #e3f2fd;
+    border-top: 1px solid #bbdefb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.grid-selection-clear {
+    padding: 4px 12px;
+    background: transparent;
+    border: 1px solid #2196f3;
+    color: #2196f3;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.grid-selection-clear:hover {
+    background: #2196f3;
+    color: white;
+}
+
+/* Мобильная версия */
+@media (max-width: 992px) {
+    .grid-mobile .grid-row {
+        padding: 12px;
+    }
+
+    .grid-mobile .grid-row.grid-extra-row {
+        border-bottom: none;
+        padding-bottom: 0px;
+    }
+
+    .grid-mobile .grid-row.grid-extra-row + .grid-row {
+        padding-top: 0px;
+    }
+
+    .grid-mobile .grid-cell {
+        flex-grow: 1;
+        padding: 8px 0px;
+    }
+
+    .grid-mobile .grid-cell:last-child {
+        border-bottom: none;
+    }
+
+    .grid-mobile .grid-cell-label {
+        width: 40%;
+        font-weight: 600;
+        color: #666;
+    }
+
+    .grid-mobile .grid-cell-value {
+        width: 60%;
+    }
+
+    .grid-mobile .grid-header {
+        display: none;
+    }
+
+    .grid-mobile .grid-pagination {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .grid-mobile .badge {
+        font-size: 90%;
+    }
+}

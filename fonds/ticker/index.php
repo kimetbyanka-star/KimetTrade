@@ -9,9 +9,11 @@ $asset->getInstance()->addJs(SITE_TEMPLATE_PATH . "/assets/libs/highcharts/code/
 $asset->getInstance()->addJs(SITE_TEMPLATE_PATH . "/assets/libs/highcharts/code/modules/series-label.js", true);
 $asset->getInstance()->addJs(SITE_TEMPLATE_PATH . "/assets/libs/highcharts/code/modules/exporting.js", true);
 $asset->getInstance()->addJs(SITE_TEMPLATE_PATH . "/assets/libs/highcharts/code/modules/export-data.js", true);
+$asset->getInstance()->addJs(SITE_TEMPLATE_PATH . "/assets/libs/highcharts/code/modules/stock.js", true);
 $asset->getInstance()->addJs(SITE_TEMPLATE_PATH . "/assets/libs/highcharts/code/modules/accessibility.js", true);
 
 $code = trim($_REQUEST['code']);
+$periodCode = !empty($_REQUEST['period'])?$_REQUEST['period']:'D';
 $error404 = true;
 
 if($code) {
@@ -19,48 +21,44 @@ if($code) {
     $ticker = \Bitrix\Iblock\Elements\ElementTickersTable::getList(
         [
             'filter' => ['CODE' => $code, 'ACTIVE' => 'Y', 'VISIBLE.ITEM.XML_ID' => 'Y'],
-            'select' => ['ID', 'CODE', 'NAME', 'SHORTNAME', 'PREVIEW_TEXT'],
+            'select' => ['ID', 'CODE', 'NAME', 'SHORTNAME', 'PREVIEW_TEXT', 'PERIODS.ITEM'],
             'order' => ["SORT" => "ASC"]
         ]
     )->fetchObject();
 
     if($ticker) {
 
-        $APPLICATION->SetTitle("Индекс информационного фона (ИИФ) акций &laquo;".$ticker->getName()."&raquo;");
-        $APPLICATION->SetPageProperty("description", "Индекс информационного фона акций &laquo;".$ticker->getName()."&raquo;. Технический анализ акций. Оценивает тональность и насыщенность публикаций в СМИ и социальных сетях.");
-        $APPLICATION->SetPageProperty("keywords", $ticker->getName()." ИИФ, акции, индекс, ММВБ");
-
-        $tickerVariant = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(
-                [
-                        'filter' => ['TICKER.ELEMENT.ID' => $ticker->getId()],
-                        'select' => ['ID', 'NAME', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS']
-                ]
-        )->fetchObject();
-
-        $estimation = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsTable::getList([
-                'select' => ['ID', 'UF_RATE', 'UF_DATETIME', 'UF_TICKER'],
-                'filter' => [
-                        'UF_INDICATOR_VARIANT' => $tickerVariant->getId()
-                ]
-        ])->fetchObject();
-
+        $name = $ticker->getName();
+        $APPLICATION->SetTitle("Индекс информационного фона (ИИФ) акций &laquo;".$name."&raquo;");
+        $APPLICATION->SetPageProperty("description", "Индекс информационного фона акций &laquo;".$name."&raquo;. Технический анализ акций. Оценивает тональность и насыщенность публикаций в СМИ и социальных сетях.");
+        $APPLICATION->SetPageProperty("keywords", $name." ИИФ, акции, индекс, ММВБ");
         ?>
-        <div class="d-flex flex-row-reverse mb-3">
+        <?php
 
-            <div class="page-actions" data-request="<?=base64_encode(json_encode([
-                    "subscription" => [
-                        [
-                            "type" => "indicator",
-                            "variants" => [$tickerVariant->getId()]
-                        ]
-                    ]
-            ]))?>">
-            </div>
-            <div class="badge badge-value <?=($estimation->getUfRate() >= 0 ? "bg-success" : "bg-danger")?>"><?=$estimation->getUfRate()?></div>
+        $periods = $ticker->getPeriods();
+        $arPeriodSort = ["M1" => null, "M5" => null, "M15" => null, "M30" => null, "M45" => null, "M60" => null, "M120" => null, "M240" => null, "D" => null, "W" => null, "M" => null];
+        foreach($periods as $period) $arPeriodSort[$period->getItem()->getXmlId()] = $period;
+        ?>
+        <div class="d-flex flex-row-reverse mb-3 indicator-actions">
+            <div class="page-actions"></div>
+            <div class="d-flex indicator-values"></div>
         </div>
+        <form id="updateChart" action="/fonds/ticker/ajax/series.php" method="post">
+            <input type="hidden" name="code" value="<?=$code?>">
+            <div class="btn-group mb-4" role="group" aria-label="">
+                <?php foreach($arPeriodSort as $period) {
+                    if($period) {  ?>
+                        <input type="radio" class="btn-check" name="period" id="period<?=$period->getItem()->getValue()?>" value="<?=$period->getItem()->getXmlId()?>"<?=(($period->getItem()->getXmlId() === $periodCode) ? " checked" : "")?> autocomplete="off">
+                        <label class="btn btn-outline-secondary" for="period<?=$period->getItem()->getValue()?>"><?=$period->getItem()->getValue()?></label>
+                        <?php
+                    }
+                } ?>
+            </div>
+        </form>
         <figure class="highcharts-figure">
-            <div id="highcharts-container"></div>
+            <div id="highcharts-container" style="height: 70vh"></div>
         </figure>
+        <?=$ticker->getPreviewText()?>
         <div class="ticker-analysis">
             <?php
             $dateStart = new \Bitrix\Main\Type\DateTime();
@@ -143,13 +141,6 @@ if($code) {
         </div>
         <script type="text/javascript">
 
-            $("select[name=PERIOD]").change(function() {
-
-                if($(this).val() == "RAW") $(".admin-filter-column.admin-filter-column-date").addClass("show");
-                else $(".admin-filter-column.admin-filter-column-date").removeClass("show");
-
-            });
-
             const date = new Date();
             const offset = date.getTimezoneOffset();
 
@@ -159,178 +150,192 @@ if($code) {
                 }
             });
 
-            Highcharts.chart('highcharts-container', {
-                chart: {
-                    zooming: {
-                        type: 'xy'
-                    }
-                },
-                title: {
-                    text: '',
-                    align: 'left',
-                },
-                xAxis: {
-                    type: 'datetime'
-                },
-                yAxis: [
-                    {
-                        labels: {
-                            format: '{value}'
-                        },
-                        title: {
-                            text: 'Индекс информационного фона',
-                        },
-                        opposite: true/*,
-                        min: -10,
-                        max: 10*/
-                    }, {
-                        labels: {
-                            format: '{value}'
-                        },
-                        title: {
-                            text: 'Котировки',
-                        },
-                        opposite: false
-                    },
-                ],
-                tooltip: {
-                    shared: true,
-                    formatter: function () {
-                        var s = [];
+            $('#updateChart input').change(function() {
 
-                        $.each(this.points, function(i, point) {
-                            s.push('<div>'+ point.series.name +' : '+
-                                point.y +'</div>');
+                $(this).parents("form").submit();
+            });
+
+            $('#updateChart').submit(function() {
+
+                $.ajax({
+                    url: $(this).attr("action"),
+                    type: "POST",
+                    dataType: "json",
+                    data : {code : $(this).find("input[name=code]").val(), period: $(this).find("input[name=period]:checked").val()},
+                    success: function(data) {
+
+                        $('.indicator-values').html("");
+                        data.acrtualIndicators.forEach(function(indicator) {
+                            var indicatorHtml = '<div class="d-flex align-items-center value"><div class="name">' + indicator.name + ': </div><div class="badge badge-value ' + (indicator.value > 0 ? "bg-success" : (indicator.value < 0 ? "bg-danger" : "bg-secondary")) + '">' + indicator.value + '</div></div>';
+                            $('.indicator-values').append(indicatorHtml);
                         });
 
-                        return '<strong>' + Highcharts.dateFormat('%e.%m.%Y', new Date(this.x)) + '</strong><br />' + s.join('<br />');
-                    }
-                },
-                series: [
-                    {
-                        name: 'Индекс информационного фона',
-                        type: 'spline',
-                        yAxis: 0,
-                        data: [
-                            <?php
+                        $('.page-actions')[0].dataset.request = data.actionsRequest;
 
-                            $dateStart = new \Bitrix\Main\Type\DateTime();
-                            $dateStart->add("-3 months");
-                            $dateFinish = new \Bitrix\Main\Type\DateTime();
-
-                            $estimations = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsHistoryTable::getList([
-                                'select' => ['ID', 'UF_RATE', 'UF_DATETIME', 'UF_TICKER'],
-                                'filter' => [
-                                    'UF_INDICATOR_VARIANT' => $tickerVariant->getId(),
-                                    '>UF_DATETIME' => $dateStart
-                                ],
-                                'order' => ['UF_DATETIME' => 'ASC']
-                            ])->fetchCollection()->getAll();
-
-                            $currentEstimation = $nextEstimation = current($estimations);
-
-                            $data = [];
-                            while(($dateFinish->getTimestamp() - $dateStart->getTimestamp()) / 24 >= 0) {
-
-                                while($nextEstimation->getUfDatetime()->getTimestamp() <= $dateStart->getTimestamp()) {
-                                    $currentEstimation = $nextEstimation;
-                                    $tmpEstimation = next($estimations);
-                                    if($tmpEstimation) $nextEstimation = $tmpEstimation;
-                                    else break;
+                        var chart = Highcharts.chart('highcharts-container', {
+                            chart: {
+                                zooming: {
+                                    type: 'xy'
                                 }
-
-                                $data[] = "\n/* ".$dateStart->format("d.m.Y")." */".'['.($dateStart->getTimestamp() * 1000).','.$currentEstimation->getUfRate().']';
-                                $dateStart->add("1 day");
-                            } ?>
-                            <?=implode(', ', $data)?>
-                        ],
-                        marker: {
-                            enabled: false
-                        },
-                        dashStyle: 'shortdot',
-                        tooltip: {
-                            valueSuffix: ''
-                        }
-
-                    },
-
-                    {
-                        name: 'Котировки',
-                        type: 'spline',
-                        yAxis: 1,
-                        data: [
-                            <?php
-
-                            $pathToFile = $_SERVER["DOCUMENT_ROOT"].'/data/moex/history/3months/'.$ticker->getCode().'.json';
-                            $history = \Kimet\Trade\Data\Market\PointsCollection::fromFile($pathToFile);
-
-                            $dateStart = new \Bitrix\Main\Type\DateTime();
-                            $dateStart->add("-3 months");
-                            $dateFinish = new \Bitrix\Main\Type\DateTime();
-
-                            $data = [];
-                            $close = 0;
-                            while(($dateFinish->getTimestamp() - $dateStart->getTimestamp()) / 24 >= 0) {
-
-                                $historyItem = $history->getByDate($dateStart);
-                                if($historyItem) $close = $historyItem->getClose();
-
-                                if($close > 0) $data[] = "\n/* ".$dateStart->format("d.m.Y")." */".'['.($dateStart->getTimestamp() * 1000).','.$close.']';
-                                $dateStart->add("1 day");
-                            } ?>
-                            <?=implode(', ', $data)?>
-                        ],
-                        marker: {
-                            enabled: false
-                        },
-                        dashStyle: 'line',
-                        tooltip: {
-                            valueSuffix: ''
-                        }
-                    }
-                ],
-                responsive: {
-                    rules: [{
-                        condition: {
-                            maxWidth: 500
-                        },
-                        chartOptions: {
-                            legend: {
-                                floating: false,
-                                layout: 'horizontal',
-                                align: 'center',
-                                verticalAlign: 'bottom',
-                                x: 0,
-                                y: 0
                             },
-                            yAxis: [{
-                                labels: {
-                                    align: 'right',
-                                    x: 0,
-                                    y: -6
+                            title: {
+                                text: '',
+                                align: 'left',
+                            },
+                            xAxis: {
+                                type: 'datetime'
+                            },
+                            yAxis: [
+                                {
+                                    labels: {
+                                        format: '{value}'
+                                    },
+                                    title: {
+                                        text: 'Индикаторы',
+                                    },
+                                    opposite: true/*,
+                                    min: -10,
+                                    max: 10*/
+                                }, {
+                                    labels: {
+                                        format: '{value}'
+                                    },
+                                    title: {
+                                        text: 'Котировки',
+                                    },
+                                    opposite: false
+                                }
+                            ],
+                            tooltip: {
+                                shared: true,
+                                formatter: function () {
+                                    var s = [];
+
+                                    $.each(this.points, function(i, point) {
+                                        s.push('<div>'+ point.series.name +' : '+
+                                            point.y +'</div>');
+                                    });
+
+                                    return '<strong>' + Highcharts.dateFormat('%e.%m.%Y %H:%M', new Date(this.x)) + '</strong><br />' + s.join('<br />');
+                                }
+                            },
+                            navigator: {
+                                series: {
+                                    type: 'areaspline',
+                                    color: 'red',
+                                    label: ''
                                 },
-                                showLastLabel: false
-                            }, {
-                                labels: {
-                                    align: 'left',
-                                    x: 0,
-                                    y: -6
+                                enabled: true
+                            },
+                            scrollbar: {
+                                enabled: true,
+                            },
+                            series: [
+                                {
+                                    name: 'Индекс информационного фона',
+                                    type: 'spline',
+                                    yAxis: 0,
+                                    data: data.series[1],
+                                    marker: {
+                                        enabled: false
+                                    },
+                                    dashStyle: 'shortdot',
+                                    tooltip: {
+                                        valueSuffix: ''
+                                    },
+                                    showInNavigator: false
                                 },
-                                showLastLabel: false
-                            }, {
-                                visible: false
-                            }]
-                        }
-                    }]
-                },
-                credits: {
-                    enabled: false
-                }
-            }, function(chart) {
-                var arr = chart.options.exporting.buttons.contextButton.menuItems;
-                var index = arr.indexOf("viewData");
-                if (index !== -1) arr.splice(index, 1);
+                                {
+                                    name: 'Котировки',
+                                    type: 'spline',
+                                    yAxis: 1,
+                                    data: data.series[0],
+                                    marker: {
+                                        enabled: false
+                                    },
+                                    dashStyle: 'line',
+                                    tooltip: {
+                                        valueSuffix: ''
+                                    },
+                                    showInNavigator: true
+                                },
+                                {
+                                    name: 'Вероятность минимума',
+                                    type: 'column',
+                                    yAxis: 0,
+                                    data: data.series[2],
+                                    marker: {
+                                        enabled: true
+                                    },
+                                    dashStyle: 'shortdot',
+                                    tooltip: {
+                                        valueSuffix: ''
+                                    }
+                                },
+                                {
+                                    name: 'Вероятность максимума',
+                                    type: 'column',
+                                    yAxis: 0,
+                                    data: data[3],
+                                    marker: {
+                                        enabled: false
+                                    },
+                                    dashStyle: 'shortdot',
+                                    tooltip: {
+                                        valueSuffix: ''
+                                    }
+                                }
+                            ],
+                            responsive: {
+                                rules: [{
+                                    condition: {
+                                        maxWidth: 500
+                                    },
+                                    chartOptions: {
+                                        legend: {
+                                            floating: false,
+                                            layout: 'horizontal',
+                                            align: 'center',
+                                            verticalAlign: 'bottom',
+                                            x: 0,
+                                            y: 0
+                                        },
+                                        yAxis: [{
+                                            labels: {
+                                                align: 'right',
+                                                x: 0,
+                                                y: -6
+                                            },
+                                            showLastLabel: false
+                                        }, {
+                                            labels: {
+                                                align: 'left',
+                                                x: 0,
+                                                y: -6
+                                            },
+                                            showLastLabel: false
+                                        }, {
+                                            visible: false
+                                        }]
+                                    }
+                                }]
+                            },
+                            credits: {
+                                enabled: false
+                            }
+                        }, function(chart) {
+                            var arr = chart.options.exporting.buttons.contextButton.menuItems;
+                            var index = arr.indexOf("viewData");
+                            if (index !== -1) arr.splice(index, 1);
+                        });
+                    },
+                    cache: false
+                });
+
+                return false;
             });
+
+            $('#updateChart').submit();
 
         </script>
         <?php

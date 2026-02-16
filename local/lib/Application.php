@@ -125,6 +125,10 @@ class Application
         );
 
         FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/helpers/tbank'
+        );
+
+        FileLoader::includeFromDirectory(
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/data',
             ['Data.php', 'Collection.php']
         );

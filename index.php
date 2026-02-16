@@ -5,121 +5,119 @@ $APPLICATION->SetTitle("Индекс информационного фона а�
 $APPLICATION->SetPageProperty("description", "Индекс информационного фона акций. Показатель, который оценивает тональность и насыщенность публикаций в СМИ и социальных сетях об определенной компании.");
 $APPLICATION->SetPageProperty("keywords", "ИИФ, акции, индекс, ММВБ");
 ?>
-<div class="table-responsive">
-<table class="table table-striped">
-    <thead>
-    <tr>
-        <th>#</th>
-        <th>Название</th>
-        <th>Дата обновления</th>
-        <th>Новостной фон</th>
-        <th>Новостной фон + Россия</th>
-        <th></th>
-    </tr>
-    </thead>
-    <tbody>
-    <?
-    function getRateType($rate)
-    {
+    <div class="grid-container grid-moex-container"></div>
+    <p>Сейчас используется: время жизни новости - 90 дней, период полузатухания - 7 дней</p>
+    <h2>Индикаторы</h2>
+    <p>
+        <div class="badge p-2 m-1 mt-0 bg-success">M30: 1.00</div> - вероятность максимума на 30 минутном графике.<br />
+        <div class="badge p-2 m-1 mt-0 bg-danger">M30: 1.00</div> - вероятность минимума на 30 минутном графике.
+    </p>
+    <h2>Интервалы</h2>
+    <p>
+        <div class="badge p-2 m-1 bg-secondary">M15</div> - 15-минутные интервалы<br />
+        <div class="badge p-2 m-1 bg-secondary">M30</div> - 30-минутные интервалы<br />
+        <div class="badge p-2 m-1 bg-secondary">H</div> - часовые интервалы<br />
+        <div class="badge p-2 m-1 bg-secondary">2H</div> - 2-ух часовые интервалы<br />
+        <div class="badge p-2 m-1 bg-secondary">4H</div> - 4-ух часовые интервалы<br />
+        <div class="badge p-2 m-1 bg-secondary">D</div> - дневные интервалы<br />
+    </p>
+    <script type="text/javascript">
 
-        $rateTypes = [
-            -10 => [
-                'NAME' => 'Крайне негативный',
-                'COLOR' => '#ff0000'
+        const grid = new Grid({
+            container: $(".grid-moex-container")[0],
+            columns: [
+                {
+                    field: 'code',
+                    title: 'Название',
+                    width: '90px',
+                    minWidth: 90,
+                    align: 'left',
+                    sortable: true,
+                    filterable: false,
+                    formatter: (value, row) => '<strong>' + value + '</strong><br />' + row.name + '<br />' + row.updatedDatetime,
+                    mobileFormatter: (value, row, index, column) => '<div style="width: 160px;"><a href="/fonds/ticker/' + row.code + '/" class="link""><strong>' + value + '</strong></a></div><div class="text-nowrap">' + row.updatedDatetime + ' | #' + row.code + '</div>'
+                },
+                {
+                    field: 'iif',
+                    title: 'Новостной фон',
+                    minWidth: 200,
+                    formatter: (value, row) => '<div class="' + value.class + '">' + value.title + '<span class="number border border-info rounded-pill p-1 fs-7 text-black p-2">' + value.value + '</span></div>',
+                    mobileFormatter: (value, row, index, column) => '<div class="' + value.class + ' m-2 mx-4">' + value.value + '</div>'
+                },
+                {
+                    field: 'iifPlusRussia',
+                    title: '+ Россия',
+                    minWidth: 200,
+                    formatter: (value, row) => '<div class="' + value.class + '">' + value.title + '<span class="number border border-info rounded-pill p-1 fs-7 text-black p-2">' + value.value + '</span></div>',
+                    mobileFormatter: (value, row, index, column) => '<div class="' + value.class + ' m-2">Россия: ' + value.value + '</div>'
+                },
+                {
+                    field: 'indicators',
+                    title: 'Индикаторы',
+                    minWidth: 200,
+                    mobileRow: true,
+                    //className: 'full-width',
+                    formatter: (value, row) => {
+
+                        var result = '';
+                        if(value && value.length) {
+
+                            value.forEach(function(item) {
+
+                                result += '<div class="badge p-2 m-1 mt-0 ' + item.class + '">' + item.period + ': ' + item.rate + '</div>';
+                            })
+                        }
+
+                        return result;
+                    },
+                    mobileFormatter: (value, row) => {
+
+                        var result = '';
+                        if(value && value.length) {
+
+                            value.forEach(function(item) {
+
+                                result += '<div class="badge p-2 m-1 mt-0 ' + item.class + '">' + item.period + ': ' + item.rate + '</div>';
+                            })
+                        }
+
+                        return result;
+                    },
+                },
+                {
+                    field: 'actions',
+                    title: 'Действия',
+                    width: '150px',
+                    align: 'center',
+                    formatter: (_, row) => '<a href="/fonds/ticker/' + row.code + '/" class="btn btn-sm btn-outline-secondary link">Подробнее</a>',
+                    hiddenMobile: true
+                    //mobileFormatter: (_, row) => '<a href="/fonds/ticker/' + row.code + '/" class="btn btn-sm btn-outline-secondary">...</a>'
+                }
             ],
-            -5 => [
-                'NAME' => 'Негативный',
-                'COLOR' => '#ff8000'
-            ],
-            -3 => [
-                'NAME' => 'Умеренно негативный',
-                'COLOR' => '#ffff00'
-            ],
-            0 => [
-                'NAME' => 'Нейтральный',
-                'COLOR' => '#eeeeee'
-            ],
-            2 => [
-                'NAME' => 'Умеренно позитивный',
-                'COLOR' => '#ddf2d3'
-            ],
-            5 => [
-                'NAME' => 'Позитивный',
-                'COLOR' => '#aadf92'
-            ],
-            7 => [
-                'NAME' => 'Крайне позитивный',
-                'COLOR' => '#55bf24'
-            ]
-        ];
+            mobileBreakpoint: 992,
+            pageSize: 50,
+            showSearch: false,
+            showFilters: false,
+            responsive: true,
+            onRowClick: (row, index, event) => {
+            },
+            cellRenderers: {}
+        });
 
-        $resultType = [];
-        foreach ($rateTypes as $keyType => $rateType) {
+        $(document).ready(function() {
+            $.ajax({
+                url: '/fonds/ajax/grids/iif.index.php',
+                success: function (data) {
+                    // Загрузка данных
+                    grid.loadData(data, false, function() {
 
-            if ($rate >= $keyType) $resultType = $rateType;
-            else break;
-        }
+                        $(".grid-row").click(function () {
+                            location.href = $(this).find(".link").attr("href");
+                        });
+                    });
+                }
+            });
+        });
 
-        return $resultType;
-    }
-    $ticketIds = [];
-    $tickers = \Bitrix\Iblock\Elements\ElementTickersTable::getList([
-        'select' => ['ID', 'CODE', 'NAME', 'SHORTNAME'],
-        'filter' => ['=ACTIVE' => 'Y', 'IBLOCK_SECTION_ID' => 4, 'VISIBLE.ITEM.XML_ID' => 'Y'],
-        'order' => ['SORT' => 'ASC']
-    ])->fetchCollection();
-
-    foreach ($tickers as $ticker) $ticketIds[] = $ticker->getId();
-
-    $indicatorVariants = [];
-
-    $collectionVariants = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(
-        [
-            'filter' => ['=IBLOCK_SECTION_ID' => 3, 'TICKER.ELEMENT.ID' => $ticketIds],
-            'select' => ['ID', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS']
-        ]
-    );
-
-    foreach($collectionVariants->fetchCollection() as $variant) $indicatorVariants[$variant->getId()] = $variant;
-
-    $estimations = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsTable::getList([
-        'select' => ['ID', 'UF_RATE', 'UF_DATETIME', 'UF_TICKER'],
-        'filter' => [
-            'UF_TICKER' => $ticketIds,
-            'UF_INDICATOR_VARIANT' => array_keys($indicatorVariants)
-        ]
-    ])->fetchCollection();
-
-    $estimationByTicker = [];
-    foreach ($estimations as $estimation) {
-
-        $estimationByTicker[$estimation->getUfTicker()] = $estimation;
-    }
-
-    foreach ($tickers as $ticker) {
-
-        if(!array_key_exists($ticker->getId(), $estimationByTicker)) continue;
-
-        $rate = $estimationByTicker[$ticker->getId()] ? $estimationByTicker[$ticker->getId()]->getUfRate() : 0;
-        $rateRussia = round(($rate + 2 * $estimationByTicker[361]?->getUfRate()) / 3, 1);
-
-        $rateType = getRateType($rate);
-        $rateRussiaType = getRateType($rateRussia);
-
-        ?>
-        <tr class="rate-row">
-            <th scope="row"><?=$ticker->getCode()?></th>
-            <td><?=$ticker->getShortname()->getValue()?></td>
-            <td><?=$estimationByTicker[$ticker->getId()]?->getUfDatetime()?></td>
-            <td><div class="rate-cell" style="background-color: <?=$rateType["COLOR"]?>;"><?=$rateType["NAME"]?> [<?=$rate?>]</div></td>
-            <td><div class="rate-cell" style="background-color: <?=$rateRussiaType["COLOR"]?>;"><?=$rateRussiaType["NAME"]?> [<?=$rateRussia?>]</div></td>
-            <td><a href="fonds/ticker/<?=$ticker->getCode()?>/" class="btn btn-sm btn-outline-secondary">Подробнее</a></td>
-        </tr>
-        <?php
-    }
-    ?>
-    </tbody>
-</table>
-</div>
-<p>Сейчас используется: время жизни новости - 90 дней, период полузатухания - 7 дней</p>
+    </script>
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

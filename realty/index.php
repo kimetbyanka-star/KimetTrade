@@ -83,6 +83,12 @@ $types = IBlock::getEnumValues(
                         <option value="renting">Снимаю</option>
                     </select>
                 </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" name="public" value="Y" id="public">
+                    <label class="form-check-label" for="public">
+                        Опубликовать в истории?
+                    </label>
+                </div>
                 <div class="form-group mb-3">
                     <button type="submit" class="btn btn-primary">Рассчитать</button>
                 </div>

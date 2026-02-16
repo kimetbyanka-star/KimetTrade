@@ -10,7 +10,7 @@ abstract class CoreIndicator
     protected ?array $params = [];
     protected bool $needNotify = false;
     protected \Bitrix\Iblock\Elements\EO_ElementIndicators $indicatorObject;
-    protected \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants $indicatorVariantObject;
+    protected ?\Bitrix\Iblock\Elements\EO_ElementIndicatorVariants $indicatorVariantObject;
 
     function __construct($params = [])
     {
@@ -170,9 +170,14 @@ abstract class CoreIndicator
         $this->indicatorObject = $indicator;
     }
 
-    public function getIndicatorVariant(): \Bitrix\Iblock\Elements\EO_ElementIndicatorVariants
+    public function getIndicatorVariant(): ?\Bitrix\Iblock\Elements\EO_ElementIndicatorVariants
     {
         return $this->indicatorVariantObject;
+    }
+
+    public function initializedIndicatorVariant(): bool
+    {
+        return isset($this->indicatorVariantObject);
     }
 
     public function setIndicatorVariant(\Bitrix\Iblock\Elements\EO_ElementIndicatorVariants $indicatorVariant): void
@@ -185,7 +190,7 @@ abstract class CoreIndicator
         $this->indicatorVariantObject = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(
             [
                 'filter' => ['=ID' => $indicatorVariantId],
-                'select' => ['ID', 'NAME', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS', 'UPDATE_PERIOD', 'UPDATED_DATATIME', 'URL']
+                'select' => ['ID', 'NAME', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS', 'UPDATE_PERIOD', 'UPDATED_DATATIME', 'URL', 'BUTTON_TITLE']
             ]
         )->fetchObject();
 

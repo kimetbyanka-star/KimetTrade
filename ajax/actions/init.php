@@ -80,7 +80,7 @@ foreach($data as $action => $actionData) {
                                     $variants = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(
                                             [
                                                     'filter' => ['=ID' => $variantIds],
-                                                    'select' => ['ID', 'NAME', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS', 'UPDATE_PERIOD', 'UPDATED_DATATIME']
+                                                    'select' => ['ID', 'NAME', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS', 'UPDATE_PERIOD', 'UPDATED_DATATIME', 'BUTTON_TITLE']
                                             ]
                                     )->fetchCollection();
 
@@ -103,10 +103,12 @@ foreach($data as $action => $actionData) {
                                     }
 
                                     foreach($variants as $variant) {
+
+                                        $name = $variant->getButtonTitle()->getValue() ? $variant->getButtonTitle()->getValue() : $variant->getName();
                                         ?>
                                         <div class="form-check form-switch">
                                             <input class="form-check-input" data-type="<?=$typeCode?>"<?=(in_array($variant->getId(), $checkedVariantIds) ? " checked" : "")?> data-id="<?=$variant->getId()?>" type="checkbox" id="flexSwitchCheckDefault">
-                                            <label class="form-check-label" for="flexSwitchCheckDefault"><?=$variant->getName()?></label>
+                                            <label class="form-check-label" for="flexSwitchCheckDefault"><?=$name?></label>
                                         </div>
                                         <?php
                                     }

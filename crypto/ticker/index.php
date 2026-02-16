@@ -59,6 +59,7 @@ if($code) {
         <figure class="highcharts-figure">
             <div id="highcharts-container" style="height: 70vh"></div>
         </figure>
+        <?=$ticker->getPreviewText()?>
         <script type="text/javascript">
 
             const date = new Date();
@@ -89,8 +90,6 @@ if($code) {
                             var indicatorHtml = '<div class="d-flex align-items-center value"><div class="name">' + indicator.name + ': </div><div class="badge badge-value ' + (indicator.value > 0 ? "bg-success" : (indicator.value < 0 ? "bg-danger" : "bg-secondary")) + '">' + indicator.value + '</div></div>';
                             $('.indicator-values').append(indicatorHtml);
                         });
-
-                        console.log(data.actionsRequest);
 
                         $('.page-actions')[0].dataset.request = data.actionsRequest;
 
@@ -149,17 +148,12 @@ if($code) {
                                 }
                             },
                             navigator: {
-                                enabled: true,
-                                xAxis: {
-                                    title: {
-                                        text: ''
-                                    }
+                                series: {
+                                    type: 'areaspline',
+                                    color: 'red',
+                                    label: ''
                                 },
-                                yAxis: {
-                                    title: {
-                                        text: ''
-                                    }
-                                }
+                                enabled: true
                             },
                             scrollbar: {
                                 enabled: true,
@@ -177,7 +171,10 @@ if($code) {
                                     tooltip: {
                                         valueSuffix: ''
                                     },
-                                    showInNavigator: true
+                                    showInNavigator: true,
+                                    title: {
+                                        text: 'Котировки',
+                                    },
                                 },
                                 {
                                     name: 'Вероятность минимума',

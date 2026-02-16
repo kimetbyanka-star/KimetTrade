@@ -10,7 +10,7 @@ $lastModifiedTime = array();
 foreach ($files as $file) {
     if ($file != '.' && $file != '..') {
         $filepath = $historyComparisonsDir . DIRECTORY_SEPARATOR . $file;
-        $lastModifiedTime[$file] = filemtime($filepath);
+        if(is_file($filepath)) $lastModifiedTime[$file] = filemtime($filepath);
     }
 }
 
@@ -18,7 +18,7 @@ $cnt = 0;
 arsort($lastModifiedTime);
 foreach ($lastModifiedTime as $file => $mtime) {
 
-    if($cnt >= 10) break;
+    if($cnt >= 5) break;
     $data = json_decode(file_get_contents($historyComparisonsDir . $file), true);
     $result = $data["result"];
 ?>

@@ -198,3 +198,21 @@ footer {
 .indicator-values .value .name {
 	margin-right: 12px;
 }
+
+.bg-small-negative {
+	background-color: #ffff00 !important;
+}
+
+.bg-small-positive {
+	background-color: #ddf2d3 !important;
+}
+
+.bg-positive {
+	background-color: #75b798 !important;
+}
+
+.badge .number {
+	position: absolute;
+	margin-top: -8px;
+	margin-left: 12px;
+}

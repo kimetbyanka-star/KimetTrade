@@ -23,8 +23,20 @@
     </div>
     <script type="text/javascript">
         $(document).ready(function () {
+
             const actions = new PageActions('.page-actions');
             actions.init();
+
+            up({
+                bottom: '20px',
+                right: '20px',
+                width: '45px',
+                height: '45px',
+                bg: 'green',
+                src: '/local/templates/mercadoor/assets/libs/up-btn/chevron-up-solid.svg',
+                whenShow: 400,
+                circle: true
+            })
         });
     </script>
 </body>

@@ -14,6 +14,7 @@ $loanTerm = floatval(str_replace(",", ".", trim($_POST["loanTerm"])));
 $annuityPayment = floatval(str_replace(",", ".", trim($_POST["annuityPayment"])));
 $startDate = trim($_POST["startDate"]);
 $rent = trim($_POST["rent"]);
+$public = ($_POST["public"] == "Y");
 
 $rentType = ["none", "rent", "renting"];
 
@@ -84,7 +85,7 @@ if(empty($errors)) {
         "result" => $resultDave
     ];
 
-    file_put_contents($historyComparisonsDir."realty-".date("Ymd-His").".json", json_encode($dataSave));
+    file_put_contents($historyComparisonsDir.($public ? "" : "unvisible/")."realty-".date("Ymd-His").".json", json_encode($dataSave));
 
     ?>
     <div class="alert alert-warning">

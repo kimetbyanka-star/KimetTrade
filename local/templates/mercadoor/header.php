@@ -10,6 +10,12 @@ Asset::getInstance()->addJs("https://unpkg.com/@popperjs/core@2.0.0-rc.1");
 
 Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/js/pageactions.js");
 
+Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/js/grid/grid.js");
+Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/js/grid/grid.css");
+
+Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/assets/libs/up-btn/up-btn.js");
+Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/assets/libs/up-btn/up-btn.css");
+
 ?>
 <!DOCTYPE html>
 <html lang="ru" dir="ltr">

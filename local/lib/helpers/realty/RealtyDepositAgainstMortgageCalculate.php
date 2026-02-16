@@ -35,7 +35,7 @@ class RealtyDepositAgainstMortgageCalculate
         $this->annuityPayment = $annuityPayment;
         $this->startDate = $startDate;
         $this->rent = $rent;
-        $this->finishDate = (clone $startDate)->add($loanTerm." years");
+        $this->finishDate = (clone $startDate)->add($loanTerm." years")->add("1 day");
         $this->init();
     }
 
@@ -108,8 +108,14 @@ class RealtyDepositAgainstMortgageCalculate
 
                 $lastPrice = $lastRealtyPrice->getPrice()->getValue();
                 foreach ($this->forecastRealtyPrices as $key => $forecastRealtyPrice) {
-                    $this->forecastRealtyPrices[$key]["price"] = round($lastPrice * (1 + $forecast[$key] / 100), 2);
-                    $lastPrice = $this->forecastRealtyPrices[$key]["price"];
+
+                    //var_dump($forecast[$key]);
+                    //if($forecast[$key] > 0) {
+                        $this->forecastRealtyPrices[$key]["price"] = round($lastPrice * (1 + $forecast[$key] / 100), 2);
+                        $lastPrice = $this->forecastRealtyPrices[$key]["price"];
+                    //} else $this->forecastRealtyPrices[$key]["price"] = $lastPrice;
+
+                    //var_dump($this->forecastRealtyPrices[$key]["price"]);
                 }
             }
         }
