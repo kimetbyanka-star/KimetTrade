@@ -5,13 +5,9 @@ if(!empty($arResult))
 	if(!empty($arResult["Avatar_FORMATED"]))
 	{
 		?>
-		<ul>
-		<li class="blog-tags">
-			<div class="blog-sidebar-avatar">
-			<?=$arResult["Avatar_FORMATED"]?>
-			</div>
-		</li>
-		</ul>
+        <div class="blog-sidebar-avatar mt-3">
+        <?=$arResult["Avatar_FORMATED"]?>
+        </div>
 		<?
 	}
 }

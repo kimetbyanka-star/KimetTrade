@@ -5,6 +5,7 @@ use Bitrix\Main\Page\Asset;
 Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/assets/libs/jquery/jquery-3.7.1.min.js");
 Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/assets/libs/boorstrap/css/bootstrap.min.css");
 Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/assets/libs/boorstrap/js/bootstrap.min.js");
+Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/assets/libs/icons/font/bootstrap-icons.css");
 //Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/assets/libs/popper/popper.min.js");
 Asset::getInstance()->addJs("https://unpkg.com/@popperjs/core@2.0.0-rc.1");
 

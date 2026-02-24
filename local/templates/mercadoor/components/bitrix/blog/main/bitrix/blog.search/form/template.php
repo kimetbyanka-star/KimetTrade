@@ -10,18 +10,19 @@ endif;
 		<h3 class="blog-sidebar-title"><?=GetMessage("BLOG_MAIN_SEARCH_SEARCH")?></h3>
 		<div class="blog-search-form">
 		<form method="get" action="<?=$arParams["SEARCH_PAGE"]?>">
-		<input type="hidden" name="<?=$arParams["PAGE_VAR"]?>" value="search">
-			<div class="blog-search-text"><input type="text" name="q" size="15" value="<?=$arResult["q"]?>"></div>
-			<div class="blog-search-select">
-				<select name="where">
-				<?foreach($arResult["WHERE"] as $k => $v)
-				{
-					?><option value="<?=$k?>"<?=$k==$arResult["where"]?" selected":""?>><?=$v?></option><?
-				}
-				?>
-				</select>
+		    <input type="hidden" name="<?=$arParams["PAGE_VAR"]?>" value="search">
+            <div class="input-group"><select name="where" class="form-select">
+                <?foreach($arResult["WHERE"] as $k => $v)
+                {
+                    ?><option value="<?=$k?>"<?=$k==$arResult["where"]?" selected":""?>><?=$v?></option><?
+                }
+                ?>
+                </select></div>
+
+            <div class="input-group">
+                <input type="text" class="form-control" name="q" size="15" value="<?=$arResult["q"]?>">
+                <input class="btn btn-secondary btn-sm" type="submit" value="<?=GetMessage("BLOG_SEARCH_BUTTON")?>">
 			</div>
-			<div class="blog-search-submit"><input type="submit" value="<?=GetMessage("BLOG_SEARCH_BUTTON")?>"></div>
 
 		<?if($arResult["how"]=="d"):?>
 			<input type="hidden" name="how" value="d">

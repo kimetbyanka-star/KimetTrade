@@ -59,201 +59,224 @@ if($code) {
         <figure class="highcharts-figure">
             <div id="highcharts-container" style="height: 70vh"></div>
         </figure>
-        <?=$ticker->getPreviewText()?>
+        <div class="ticker-description">
+            <?=$ticker->getPreviewText()?>
+            <div class="dynamic"></div>
+        </div>
         <script type="text/javascript">
 
-            const date = new Date();
-            const offset = date.getTimezoneOffset();
+            $(document).ready(function() {
+                const date = new Date();
+                const offset = date.getTimezoneOffset();
 
-            Highcharts.setOptions({
-                time: {
-                    timezoneOffset: offset
-                }
-            });
-
-            $('#updateChart input').change(function() {
-
-                $(this).parents("form").submit();
-            });
-
-            $('#updateChart').submit(function() {
-
-                $.ajax({
-                    url: $(this).attr("action"),
-                    type: "POST",
-                    dataType: "json",
-                    data : {code : $(this).find("input[name=code]").val(), period: $(this).find("input[name=period]:checked").val()},
-                    success: function(data) {
-
-                        $('.indicator-values').html("");
-                        data.acrtualIndicators.forEach(function(indicator) {
-                            var indicatorHtml = '<div class="d-flex align-items-center value"><div class="name">' + indicator.name + ': </div><div class="badge badge-value ' + (indicator.value > 0 ? "bg-success" : (indicator.value < 0 ? "bg-danger" : "bg-secondary")) + '">' + indicator.value + '</div></div>';
-                            $('.indicator-values').append(indicatorHtml);
-                        });
-
-                        $('.page-actions')[0].dataset.request = data.actionsRequest;
-
-                        var chart = Highcharts.chart('highcharts-container', {
-                            chart: {
-                                zooming: {
-                                    type: 'xy'
-                                }
-                            },
-                            title: {
-                                text: ''
-                            },
-                            xAxis: {
-                                type: 'datetime'
-                            },
-                            yAxis: [
-                                {
-                                    labels: {
-                                        format: '{value}'
-                                    },
-                                    title: {
-                                        text: 'Котировки',
-                                    },
-                                    opposite: false
-                                },
-                                {
-                                    labels: {
-                                        format: '{value}'
-                                    },
-                                    title: {
-                                        text: 'Вероятность экстремумов',
-                                    },
-                                    opposite: true,
-                                    min: 0,
-                                    max: 1
-                                }
-                            ],
-                            tooltip: {
-                                shared: true,
-                                formatter: function () {
-                                    var s = [];
-
-                                    $.each(this.points, function(i, point) {
-                                        s.push('<div>'+ point.series.name +' : '+
-                                            point.y +'</div>');
-                                    });
-
-                                    return '<strong>' + Highcharts.dateFormat('%e.%m.%Y %H:%M', new Date(this.x)) + '</strong><br />' + s.join('<br />');
-                                }
-                            },
-                            plotOptions: {
-                                series: {
-                                    marker: {
-                                        enabled: true
-                                    }
-                                }
-                            },
-                            navigator: {
-                                series: {
-                                    type: 'areaspline',
-                                    color: 'red',
-                                    label: ''
-                                },
-                                enabled: true
-                            },
-                            scrollbar: {
-                                enabled: true,
-                            },
-                            series: [
-                                {
-                                    name: 'Котировки',
-                                    type: 'spline',
-                                    yAxis: 0,
-                                    data: data.series[0],
-                                    marker: {
-                                        enabled: false
-                                    },
-                                    dashStyle: 'line',
-                                    tooltip: {
-                                        valueSuffix: ''
-                                    },
-                                    showInNavigator: true,
-                                    title: {
-                                        text: 'Котировки',
-                                    },
-                                },
-                                {
-                                    name: 'Вероятность минимума',
-                                    type: 'column',
-                                    yAxis: 1,
-                                    data: data.series[1],
-                                    marker: {
-                                        enabled: true
-                                    },
-                                    dashStyle: 'shortdot',
-                                    tooltip: {
-                                        valueSuffix: ''
-                                    }
-                                },
-                                {
-                                    name: 'Вероятность максимума',
-                                    type: 'column',
-                                    yAxis: 1,
-                                    data: data[2],
-                                    marker: {
-                                        enabled: false
-                                    },
-                                    dashStyle: 'shortdot',
-                                    tooltip: {
-                                        valueSuffix: ''
-                                    }
-
-                                },
-                            ],
-                            responsive: {
-                                rules: [{
-                                    condition: {
-                                        maxWidth: 500
-                                    },
-                                    chartOptions: {
-                                        legend: {
-                                            floating: false,
-                                            layout: 'horizontal',
-                                            align: 'center',
-                                            verticalAlign: 'bottom',
-                                            x: 0,
-                                            y: 0
-                                        },
-                                        yAxis: [{
-                                            labels: {
-                                                align: 'right',
-                                                x: 0,
-                                                y: -6
-                                            },
-                                            showLastLabel: false
-                                        }, {
-                                            labels: {
-                                                align: 'left',
-                                                x: 0,
-                                                y: -6
-                                            },
-                                            showLastLabel: false
-                                        }, {
-                                            visible: false
-                                        }]
-                                    }
-                                }]
-                            },
-                            credits: {
-                                enabled: false
-                            }
-                        }, function(chart) {
-                            var arr = chart.options.exporting.buttons.contextButton.menuItems;
-                            var index = arr.indexOf("viewData");
-                            if (index !== -1) arr.splice(index, 1);
-                        });
-                    },
-                    cache: false
+                Highcharts.setOptions({
+                    time: {
+                        timezoneOffset: offset
+                    }
                 });
 
-                return false;
-            });
+                $('#updateChart input').change(function () {
 
-            $('#updateChart').submit();
+                    $(this).parents("form").submit();
+                });
+
+                $('#updateChart').submit(function () {
+
+                    $.ajax({
+                        url: $(this).attr("action"),
+                        type: "POST",
+                        dataType: "json",
+                        data: {
+                            code: $(this).find("input[name=code]").val(),
+                            period: $(this).find("input[name=period]:checked").val()
+                        },
+                        success: function (data) {
+
+                            $('.indicator-values').html("");
+                            data.acrtualIndicators.forEach(function (indicator) {
+                                var indicatorHtml = '<div class="d-flex align-items-center value"><div class="name cursor-pointer" data-toggle="tooltip" data-code="' + indicator.code + '">' +
+                                    (indicator.description ? '<i class="bi bi-question-square"></i>&nbsp;' : '') +
+                                    indicator.name + ': </div><div class="badge badge-value ' + (indicator.value > 0 ? "bg-success" : (indicator.value < 0 ? "bg-danger" : "bg-secondary")) + '">' + indicator.value + '</div></div>';
+
+                                $('.indicator-values').append(indicatorHtml);
+                            });
+
+                            $(".ticker-description .dynamic").html("");
+                            data.acrtualIndicators.forEach(function (indicator) {
+                                if (indicator.description) {
+                                    $('.indicator-values [data-toggle="tooltip"][data-code="' + indicator.code + '"]').tooltip({
+                                        placement: 'bottom',
+                                        title: indicator.description,
+                                        html: true
+                                    });
+                                    $(".ticker-description .dynamic").append(indicator.description);
+                                }
+                            });
+
+                            $('.page-actions')[0].dataset.request = data.actionsRequest;
+
+                            var chart = Highcharts.chart('highcharts-container', {
+                                chart: {
+                                    zooming: {
+                                        type: 'xy'
+                                    }
+                                },
+                                title: {
+                                    text: ''
+                                },
+                                xAxis: {
+                                    type: 'datetime'
+                                },
+                                yAxis: [
+                                    {
+                                        labels: {
+                                            format: '{value}'
+                                        },
+                                        title: {
+                                            text: 'Котировки',
+                                        },
+                                        opposite: false
+                                    },
+                                    {
+                                        labels: {
+                                            format: '{value}'
+                                        },
+                                        title: {
+                                            text: 'Вероятность экстремумов',
+                                        },
+                                        opposite: true,
+                                        min: 0,
+                                        max: 1
+                                    }
+                                ],
+                                tooltip: {
+                                    shared: true,
+                                    formatter: function () {
+                                        var s = [];
+
+                                        $.each(this.points, function (i, point) {
+                                            s.push('<div>' + point.series.name + ' : ' +
+                                                point.y + '</div>');
+                                        });
+
+                                        return '<strong>' + Highcharts.dateFormat('%e.%m.%Y %H:%M', new Date(this.x)) + '</strong><br />' + s.join('<br />');
+                                    }
+                                },
+                                plotOptions: {
+                                    series: {
+                                        marker: {
+                                            enabled: true
+                                        }
+                                    }
+                                },
+                                navigator: {
+                                    series: {
+                                        type: 'areaspline',
+                                        color: 'red',
+                                        label: ''
+                                    },
+                                    enabled: true
+                                },
+                                scrollbar: {
+                                    enabled: true,
+                                },
+                                series: [
+                                    {
+                                        name: 'Котировки',
+                                        type: 'spline',
+                                        yAxis: 0,
+                                        data: data.series[0],
+                                        marker: {
+                                            enabled: false
+                                        },
+                                        dashStyle: 'line',
+                                        tooltip: {
+                                            valueSuffix: ''
+                                        },
+                                        showInNavigator: true,
+                                        title: {
+                                            text: 'Котировки',
+                                        },
+                                    },
+                                    {
+                                        name: 'Вероятность минимума',
+                                        type: 'column',
+                                        yAxis: 1,
+                                        data: data.series[1],
+                                        marker: {
+                                            enabled: true
+                                        },
+                                        dashStyle: 'shortdot',
+                                        tooltip: {
+                                            valueSuffix: ''
+                                        }
+                                    },
+                                    {
+                                        name: 'Вероятность максимума',
+                                        type: 'column',
+                                        yAxis: 1,
+                                        data: data[2],
+                                        marker: {
+                                            enabled: false
+                                        },
+                                        dashStyle: 'shortdot',
+                                        tooltip: {
+                                            valueSuffix: ''
+                                        }
+
+                                    },
+                                ],
+                                responsive: {
+                                    rules: [{
+                                        condition: {
+                                            maxWidth: 500
+                                        },
+                                        chartOptions: {
+                                            legend: {
+                                                floating: false,
+                                                layout: 'horizontal',
+                                                align: 'center',
+                                                verticalAlign: 'bottom',
+                                                x: 0,
+                                                y: 0
+                                            },
+                                            yAxis: [{
+                                                labels: {
+                                                    align: 'right',
+                                                    x: 0,
+                                                    y: -6
+                                                },
+                                                showLastLabel: false
+                                            }, {
+                                                labels: {
+                                                    align: 'left',
+                                                    x: 0,
+                                                    y: -6
+                                                },
+                                                showLastLabel: false
+                                            }, {
+                                                visible: false
+                                            }]
+                                        }
+                                    }]
+                                },
+                                credits: {
+                                    enabled: false
+                                }
+                            }, function (chart) {
+                                var arr = chart.options.exporting.buttons.contextButton.menuItems;
+                                var index = arr.indexOf("viewData");
+                                if (index !== -1) arr.splice(index, 1);
+                            });
+                        },
+                        cache: false
+                    });
+
+                    return false;
+                });
+
+                $('#updateChart').submit();
+            });
 
         </script>
         <?php

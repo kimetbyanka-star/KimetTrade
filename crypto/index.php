@@ -7,90 +7,10 @@ $APPLICATION->SetPageProperty("keywords", "вероятность минимум
 use \Kimet\Trade\Application;
 
 ?>
-<?php
-$periods = [
-    //'M1' => "1 minutes",
-    //'M5' => "5 minutes",
-    'M15' => "15M",
-    'M30' => "30M",
-    'M60' => "1H",
-    'M120' => "2H",
-    'M240' => "4H",
-    'D' => "D",
-    //'W' => "7 days",
-    //'M' => "1 months"
-];
-?>
 <p>Данные предоставлены криптобиржей <a href="<?=Application::getEnvConfigParam("exmo.partnerLink")?>" target="_blank">EXMO.me</a></p>
-<div class="table-responsive">
-    <div class="table-responsive">
-        <table class="table table-striped">
-            <thead>
-            <tr>
-                <th>Криптовалюта</th>
-                <?php foreach($periods as $code => $period) { ?>
-                    <th><?=$period?></th>
-                <?php } ?>
-            </tr>
-            </thead>
-            <tbody>
-            <?php
-
-
-            $ticketIds = [];
-            $tickers = \Bitrix\Iblock\Elements\ElementTickersTable::getList([
-                    'select' => ['ID', 'CODE', 'NAME', 'SHORTNAME'],
-                    'filter' => ['=ACTIVE' => 'Y', 'IBLOCK_SECTION_ID' => 9, 'VISIBLE.ITEM.XML_ID' => 'Y'],
-                    'order' => ['SORT' => 'ASC']
-            ])->fetchCollection();
-
-            foreach ($tickers as $ticker) $ticketIds[] = $ticker->getId();
-            ?>
-            <?php foreach ($tickers as $ticker) { ?>
-            <tr class="rate-row">
-                <td scope="row">
-                    <a href="/crypto/ticker/<?=$ticker->getCode()?>/" class="link"><?=$ticker->getShortname()->getValue()?></a>
-                </td>
-                <?php foreach($periods as $code => $period) { ?>
-                <td>
-                    <?php
-                    $indicator = \Kimet\Trade\Indicators\CoreIndicator::getInstance("exmo_maximum_value");
-                    $indicator->initIndicatorVariantByParams($ticker->getCode(), ['PERIOD' => $code, 'CANDLES' => 15]);
-
-                    if($indicator->initializedIndicatorVariant()) {
-
-                        $estimation = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsTable::getList([
-                                'select' => ['ID', 'UF_RATE', 'UF_DATETIME', 'UF_TICKER'],
-                                'filter' => [
-                                        'UF_TICKER' => $ticker->getId(),
-                                        'UF_INDICATOR_VARIANT' => $indicator->getIndicatorVariant()->getId()
-                                ]
-                        ])->fetchObject();
-
-                    ?>
-                    <?php if($estimation?->getUfRate() > 0) { ?><div class="badge bg-success p-2""><?=sprintf("%0.2f", $estimation->getUfRate())?></div><?php } ?>
-                    <?php
-                    $indicator = \Kimet\Trade\Indicators\CoreIndicator::getInstance("exmo_minimum_value");
-                    $indicator->initIndicatorVariantByParams($ticker->getCode(), ['PERIOD' => $code, 'CANDLES' => 15]);
-                    $estimation = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsTable::getList([
-                            'select' => ['ID', 'UF_RATE', 'UF_DATETIME', 'UF_TICKER'],
-                            'filter' => [
-                                    'UF_TICKER' => $ticker->getId(),
-                                    'UF_INDICATOR_VARIANT' => $indicator->getIndicatorVariant()->getId()
-                            ]
-                    ])->fetchObject();
-
-                    ?>
-                    <?php if($estimation?->getUfRate() > 0) { ?><div class="badge bg-danger p-2"><?=sprintf("%0.2f", $estimation->getUfRate())?></div><?php } ?>
-                    <?php } ?>
-                </td>
-                <?php } ?>
-            </tr>
-            <?php } ?>
-            </tbody>
-        </table>
-    </div>
-</div>
+<a href="#annotation" class="btn btn-sm btn-outline-secondary mb-3">Аннотация</a>
+<div class="grid-container grid-crypto-container"></div>
+<a name="annotation"></a>
 <p>Индикатор показывает вероятность появления максимума или минимума в текущеее время.<br />1 - это самая высокая вероятность, но это не значит, что она стопроцентная. Принимать решения только Вам!</p>
 <p>
     <div class="badge p-2 m-1 mt-0 bg-success">1.00</div> - вероятность максимума на графике.<br />
@@ -105,12 +25,156 @@ $periods = [
     <div class="badge p-2 m-1 bg-secondary">4H</div> - 4-ух часовые интервалы<br />
     <div class="badge p-2 m-1 bg-secondary">D</div> - дневные интервалы<br />
 </p>
+<h2>Тренд</h2>
+<p>
+    <div class="badge p-0"><i class="bi bi-arrow-up-right text-success"></i></div> - тренд повыщение<br />
+    <div class="badge p-0"><i class="bi bi-arrow-down-right text-danger"></i></div> - тренд на понижение<br />
+    <div class="badge p-0"><i class="bi bi-arrow-up-right text-success"></i><i class="bi bi-arrow-down-right text-danger"></i></div> - возможная смена тренда с повышения на понижение<br />
+    <div class="badge p-0"><i class="bi bi-arrow-down-right text-danger"><i class="bi bi-arrow-up-right text-success"></i></i></div> - возможная смена тренда с понижения на повыжение
+</p>
 <script type="text/javascript">
     $(document).ready(function() {
 
-        $(".rate-row").each(function() {
-            $(this).click(function() {
-                location.href = $(this).find(".link").attr("href");
+        function formatterPeriodCell(column, value) {
+
+            var result = '<div class="d-inline-block">';
+            if(value) {
+
+                if(value.exmo_direction == 1) result += '<span class="badge p-0"><i class="bi bi-arrow-up-right text-success"></i></span>';
+                else if(value.exmo_direction == -1) result += '<span class="badge p-0"><i class="bi bi-arrow-down-right text-danger"></i></span>';
+                else if(value.exmo_direction > 0) result += '<span class="badge p-0"><i class="bi bi-arrow-up-right text-success"></i><i class="bi bi-arrow-down-right text-danger"></i></span>';
+                else if(value.exmo_direction < 0) result += '<span class="badge p-0"><i class="bi bi-arrow-down-right text-danger"></i><i class="bi bi-arrow-up-right text-success"></i></span>';
+
+                if(value.exmo_maximum_value > 0) result += '<div class="badge p-2 m-1 mt-0 bg-success" style="margin-right: 8px!important;">' + value.exmo_maximum_value + '</div></div>';
+                else if(value.exmo_minimum_value > 0) result += '<div class="badge p-2 m-1 mt-0 bg-danger" style="margin-right: 8px!important;">' + value.exmo_minimum_value + '</div></div>';
+                else result += '<div class="badge p-2 m-1 mt-0 bg-secondary" style="margin-right: 8px!important;">0.00</div></div>';
+            }
+            result += '</div>';
+            return result;
+        }
+
+        function mobileFormatterPeriodCell(column, value) {
+            var result = '<div class="d-inline-block text-nowrap">';
+            if (value) {
+
+                if (value.exmo_direction == 1) result += '<span class="badge p-0"><i class="bi bi-arrow-up-right text-success"></i></span>';
+                else if (value.exmo_direction == -1) result += '<span class="badge p-0"><i class="bi bi-arrow-down-right text-danger"></i></span>';
+                else if (value.exmo_direction > 0) result += '<span class="badge p-0"><i class="bi bi-arrow-up-right text-success"></i><i class="bi bi-arrow-down-right text-danger"></i></span>';
+                else if (value.exmo_direction < 0) result += '<span class="badge p-0"><i class="bi bi-arrow-down-right text-danger"></i><i class="bi bi-arrow-up-right text-success"></i></span>';
+
+                if (value.exmo_maximum_value > 0) result += '<div class="badge p-2 m-1 mt-0 bg-success" style="margin-right: 8px!important;">' + column.title + ': ' + value.exmo_maximum_value + '</div></div>';
+                else if (value.exmo_minimum_value > 0) result += '<div class="badge p-2 m-1 mt-0 bg-danger" style="margin-right: 8px!important;">' + column.title + ': ' + value.exmo_minimum_value + '</div></div>';
+                else result += '<div class="badge p-2 m-1 mt-0 bg-secondary" style="margin-right: 8px!important;">' + column.title + ': 0.00</div></div>';
+            }
+            result += '</div>';
+            return result;
+        }
+
+        const grid = new Grid({
+            container: $(".grid-crypto-container")[0],
+            columns: [
+                {
+                    field: 'name',
+                    title: 'Название',
+                    width: '120px',
+                    minWidth: 120,
+                    align: 'left',
+                    sortable: true,
+                    filterable: false,
+                    formatter: (value, row) => '<a href="/crypto/ticker/' + row.code + '/" class="link"><strong>' + value + '</strong></a>',
+                    mobileFormatter: (value, row) => '<a href="/crypto/ticker/' + row.code + '/" class="link text-nowrap" style="margin-right: 20px;"><strong>' + value + '</strong></a>'
+                },
+                {
+                    field: 'M15',
+                    title: 'M15',
+                    minWidth: 70,
+                    formatter: (value, row, index, column) => {
+                        return formatterPeriodCell(column, value);
+                    },
+                    mobileFormatter: (value, row, index, column) => {
+                        return mobileFormatterPeriodCell(column, value);
+                    }
+                },
+                {
+                    field: 'M30',
+                    title: 'M30',
+                    minWidth: 70,
+                    formatter: (value, row, index, column) => {
+                        return formatterPeriodCell(column, value);
+                    },
+                    mobileFormatter: (value, row, index, column) => {
+                        return mobileFormatterPeriodCell(column, value);
+                    }
+                },
+                {
+                    field: 'M60',
+                    title: 'H',
+                    minWidth: 70,
+                    formatter: (value, row, index, column) => {
+                        return formatterPeriodCell(column, value);
+                    },
+                    mobileFormatter: (value, row, index, column) => {
+                        return mobileFormatterPeriodCell(column, value);
+                    }
+                },
+                {
+                    field: 'M120',
+                    title: '2H',
+                    minWidth: 70,
+                    formatter: (value, row, index, column) => {
+                        return formatterPeriodCell(column, value);
+                    },
+                    mobileFormatter: (value, row, index, column) => {
+                        return mobileFormatterPeriodCell(column, value);
+                    }
+                },
+                {
+                    field: 'M240',
+                    title: '4H',
+                    minWidth: 70,
+                    formatter: (value, row, index, column) => {
+                        return formatterPeriodCell(column, value);
+                    },
+                    mobileFormatter: (value, row, index, column) => {
+                        return mobileFormatterPeriodCell(column, value);
+                    }
+                },
+                {
+                    field: 'D',
+                    title: 'D',
+                    minWidth: 70,
+                    formatter: (value, row, index, column) => {
+                        return formatterPeriodCell(column, value);
+                    },
+                    mobileFormatter: (value, row, index, column) => {
+                        return mobileFormatterPeriodCell(column, value);
+                    }
+                }
+            ],
+            mobileBreakpoint: 992,
+            pageSize: 50,
+            showSearch: false,
+            showFilters: false,
+            responsive: false,
+            mobileWrap: true,
+            onRowClick: (row, index, event) => {
+            },
+            cellRenderers: {}
+        });
+
+        $(document).ready(function() {
+            $.ajax({
+                url: '/crypto/ajax/grids/probability.price.extremums.php',
+                success: function (data) {
+                    // Загрузка данных
+                    grid.loadData(data, false, function() {
+
+                        $(".grid-row").click(function () {
+
+                            if($(this).find(".link").length) location.href = $(this).find(".link").attr("href");
+                        });
+                    });
+                }
             });
         });
     });

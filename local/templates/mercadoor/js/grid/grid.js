@@ -17,6 +17,7 @@ class Grid {
         this.showSearch = options.showSearch || false;
         this.showFilters = options.showFilters || false;
         this.responsive = options.responsive !== false;
+        this.mobileWrap = options.mobileWrap !== false;
         this.mobileBreakpoint = options.mobileBreakpoint || 768;
         this.emptyMessage = options.emptyMessage || 'Нет данных для отображения';
         this.loadingMessage = options.loadingMessage || 'Загрузка...';
@@ -464,6 +465,8 @@ class Grid {
             const row = document.createElement('div');
             row.className = 'grid-row';
 
+            if(this.isMobile && this.mobileWrap)  row.className += ' flex-wrap';
+
             const extraRows = [];
 
             if (this.selectedRows.has(absoluteIndex)) {
@@ -513,17 +516,38 @@ class Grid {
 
                     } else {
 
-                        if (column.width !== 'auto') {
-                            cell.style.width = column.width;
-                        }
-                        if (column.minWidth) {
-                            cell.style.minWidth = `${column.minWidth}px`;
-                        }
+                        if(column.row) {
 
-                        cell.innerHTML = this.formatCellValue(column, rowData, absoluteIndex);
+                            const rowExtra = document.createElement('div');
+                            rowExtra.className = 'grid-row';
+
+                            const extraCell = document.createElement('div');
+                            extraCell.className = `grid-cell ${column.className}`;
+                            extraCell.style.textAlign = column.align;
+
+                            extraCell.innerHTML = this.formatCellValue(column, rowData, absoluteIndex);
+
+                            if(extraCell.innerHTML.length) {
+
+                                row.className += ' grid-extra-row';
+                                rowExtra.appendChild(extraCell);
+                                extraRows.push(rowExtra);
+                            }
+
+                        } else {
+
+                            if (column.width !== 'auto') {
+                                cell.style.width = column.width;
+                            }
+                            if (column.minWidth) {
+                                cell.style.minWidth = `${column.minWidth}px`;
+                            }
+
+                            cell.innerHTML = this.formatCellValue(column, rowData, absoluteIndex);
+                        }
                     }
 
-                    if(!this.isMobile || !column.mobileRow) row.appendChild(cell);
+                    if(!this.row || !column.mobileRow) row.appendChild(cell);
                 });
 
             if (this.rowClickHandler) {

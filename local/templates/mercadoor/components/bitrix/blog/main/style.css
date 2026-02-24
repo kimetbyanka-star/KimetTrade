@@ -8,13 +8,13 @@
 .blog-post-title a :hover{text-decoration: underline !important;}
 .blog-post-info {padding:0.2em 0.6em 0.2em}
 .blog-post-info-back {}
-.blog-post-content {padding: 0.4em 0.6em 0.4em; overflow: hidden; border-bottom: 1px dotted; line-height: 1.4em;}
+.blog-post-content {padding: 0.4em 0.6em 0.4em; overflow: hidden; line-height: 1.4em;}
 
 .blog-post-meta { font-size:0.85em; line-height:1.4em; margin:0; padding:0; padding-top:0.3em; padding-bottom:0.3em; padding-left: 0.6em;}
 .blog-post-date {margin:0.1em 0; padding:0 0 0 0.3em; line-height: 1.4em; display:inline;}
 .blog-post-current .blog-post {padding-right: 0;}
 
-.blog-post-edit-link, .blog-post-delete-link, .blog-post-comments-link, .blog-post-views-link, .blog-post-publish-link, .blog-post-hide-link, .blog-post-show-link {background-repeat: no-repeat; padding-left: 18px; height: 16px; display:inline-block; padding-right: 0.5em; font-size: 1.2em;}
+.blog-post-edit-link, .blog-post-delete-link, .blog-post-comments-link, .blog-post-views-link, .blog-post-publish-link, .blog-post-hide-link, .blog-post-show-link {background-repeat: no-repeat; padding-left: 18px; height: 16px; display:inline-block; padding-right: 0.5em;line-height: 15px;}
 .blog-post-comments-link {padding-left: 15px;}
 .blog-post-show-link {padding-left: 19px;}
 
@@ -110,7 +110,6 @@ div.blog-settings-menu-box span{ white-space:nowrap; display: inline-block;}
 .blog-sidebar { display:inline; float:right; overflow:hidden; width:20%;}
 .blog-sidebar ul,.blog-sidebar ul li ul {margin:0;padding:0; list-style:none !important;}
 .blog-sidebar ul li {margin:0;padding:0px; list-style:none !important; text-align:left;}
-.blog-sidebar h3 { font-size: 1em; font-weight: var(--ui-font-weight-bold); letter-spacing: 1px; border-bottom: 1px solid; padding:0; padding-bottom: 0.6em; margin: 0;}
 .blog-sidebar li ul li {margin:0;padding:0; border:0;}
 .blog-sidebar ul li ul li {text-align:left; margin:0; padding: 0;}
 .blog-sidebar ul li ul li a {text-decoration: none; outline: 0;}
@@ -677,4 +676,22 @@ z-index: 0;
 	margin-right: 12px;
 	font-size: 90%;
 	color: #969696;
+}
+
+.blog-card .card-actions {
+	font-size: 80%;
+}
+
+.blog-sidebar-avatar img {
+	border-radius: 50%;
+}
+
+.blog-calendar-table {
+	font-size: 85%;
+	border-collapse: separate;
+}
+
+.blog-calendar-table.digits td {
+	background: #eee;
+	border: 1px solid #f5f5f5;
 }

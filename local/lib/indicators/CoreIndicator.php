@@ -8,6 +8,7 @@ abstract class CoreIndicator
 {
     private static ?array $instances = [];
     protected ?array $params = [];
+    protected ?array $intermediateData = [];
     protected bool $needNotify = false;
     protected \Bitrix\Iblock\Elements\EO_ElementIndicators $indicatorObject;
     protected ?\Bitrix\Iblock\Elements\EO_ElementIndicatorVariants $indicatorVariantObject;
@@ -24,7 +25,7 @@ abstract class CoreIndicator
             $indicator = \Bitrix\Iblock\Elements\ElementIndicatorsTable::getList(
                 [
                     'filter' => ['=CODE' => $code],
-                    'select' => ['ID', 'NAME', 'CODE', 'CLASS']
+                    'select' => ['ID', 'NAME', 'CODE', 'CLASS', 'PREVIEW_TEXT']
                 ]
             )->fetchObject();
 
@@ -88,6 +89,7 @@ abstract class CoreIndicator
             }
 
             $indicatorVariant->setUpdatedDatatime($this->getDatetime());
+            $indicatorVariant->setIntermediateData(json_encode($this->intermediateData));
             $indicatorVariant->save();
         }
 
@@ -190,7 +192,7 @@ abstract class CoreIndicator
         $this->indicatorVariantObject = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(
             [
                 'filter' => ['=ID' => $indicatorVariantId],
-                'select' => ['ID', 'NAME', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS', 'UPDATE_PERIOD', 'UPDATED_DATATIME', 'URL', 'BUTTON_TITLE']
+                'select' => ['ID', 'NAME', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS', 'UPDATE_PERIOD', 'UPDATED_DATATIME', 'URL', 'BUTTON_TITLE', 'INTERMEDIATE_DATA']
             ]
         )->fetchObject();
 
@@ -202,10 +204,24 @@ abstract class CoreIndicator
                 if ($value !== '') $this->setParamValue($codeParam, $value);
             }
 
+            $this->intermediateData = json_decode($this->indicatorVariantObject->getIntermediateData()->getValue(), true);
+
             return true;
         }
 
         return false;
+    }
+
+    public function getIntermediateParam(string $code): ?string
+    {
+
+        return $this->intermediateData[$code];
+    }
+
+    public function setIntermediateParam(string $code, string $value): void
+    {
+
+        $this->intermediateData[$code] = $value;
     }
 
     public function getSubcriptionChats(): array

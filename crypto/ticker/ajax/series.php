@@ -75,6 +75,7 @@ if($indicator->initializedIndicatorVariant()) {
     $actualIndicators[] = [
         'code' => $indicator->getIndicator()->getCode(),
         'name' => $name,
+        'description' => $indicator->getIndicator()->getPreviewText(),
         'value' => $indicator->getActualRate()
     ];
 
@@ -127,6 +128,7 @@ if($indicator->initializedIndicatorVariant()) {
     $actualIndicators[] = [
         'code' => $indicator->getIndicator()->getCode(),
         'name' => $name,
+        'description' => $indicator->getIndicator()->getPreviewText(),
         'value' => $indicator->getActualRate()
     ];
 

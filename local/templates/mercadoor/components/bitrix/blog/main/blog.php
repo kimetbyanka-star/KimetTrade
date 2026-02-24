@@ -83,7 +83,7 @@ $APPLICATION->IncludeComponent(
         );
         ?>
     </div>
-	<div class="blog-sidebar col-12 col-sm-5 col-md-3">
+	<div class="blog-sidebar rounded col-12 col-sm-5 col-md-3 mt-3 mb-3">
 		<?
 		$APPLICATION->IncludeComponent(
 				"bitrix:blog.info",

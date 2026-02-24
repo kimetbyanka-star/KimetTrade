@@ -33,9 +33,9 @@ class Candle extends Point
         return new self(
             (int) (is_numeric($data["time"]) ? $data["time"] : strtotime($data["time"])),
             (float) is_array($data['open']) ? implode(".", $data['open']) : $data['open'],
-            (float) is_array($data['high']) ? implode(".", $data['high']) : $data['open'],
-            (float) is_array($data['low']) ? implode(".", $data['low']) : $data['open'],
-            (float) is_array($data['close']) ? implode(".", $data['close']) : $data['open'],
+            (float) is_array($data['high']) ? implode(".", $data['high']) : $data['high'],
+            (float) is_array($data['low']) ? implode(".", $data['low']) : $data['low'],
+            (float) is_array($data['close']) ? implode(".", $data['close']) : $data['close'],
             (float) $data['volume']
         );
     }

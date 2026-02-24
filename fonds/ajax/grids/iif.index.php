@@ -21,7 +21,7 @@ function getRateType($rate)
 
     $rateTypes = [
         -10 => [
-            'title' => 'Крайне негативный',
+            'title' => 'Крайне нег.',
             'class' => 'badge p-2 bg-danger'
         ],
         -5 => [
@@ -29,7 +29,7 @@ function getRateType($rate)
             'class' => 'badge p-2 bg-warning text-dark'
         ],
         -3 => [
-            'title' => 'Умеренно негативный',
+            'title' => 'Умеренно нег.',
             'class' => 'badge p-2 bg-small-negative text-dark',
         ],
         0 => [
@@ -37,7 +37,7 @@ function getRateType($rate)
             'class' => 'badge p-2 bg-secondary'
         ],
         2 => [
-            'title' => 'Умеренно позитивный',
+            'title' => 'Умеренно поз.',
             'class' => 'badge p-2 bg-small-positive text-dark'
         ],
         5 => [
@@ -45,7 +45,7 @@ function getRateType($rate)
             'class' => 'badge p-2 bg-positive'
         ],
         7 => [
-            'title' => 'Крайне позитивный',
+            'title' => 'Крайне поз.',
             'class' => 'badge p-2 bg-success'
         ]
     ];
@@ -109,6 +109,13 @@ foreach ($tickers as $ticker) {
     $indicators = [];
     foreach($periods as $code => $period) {
 
+        $isEstimation = false;
+        $indicatorDirection = false;
+        $indicatorDirection = \Kimet\Trade\Indicators\CoreIndicator::getInstance("moex_direction");
+        $indicatorDirection->initIndicatorVariantByParams($ticker->getCode(), ['PERIOD' => $code, 'CANDLES' => 15]);
+
+        $indicatorDirectionRate = round($indicatorDirection->getActualRate(), 3);
+
         $indicator = \Kimet\Trade\Indicators\CoreIndicator::getInstance("moex_maximum_value");
         $indicator->initIndicatorVariantByParams($ticker->getCode(), ['PERIOD' => $code, 'CANDLES' => 15]);
 
@@ -128,8 +135,11 @@ foreach ($tickers as $ticker) {
                     "name" => "Max",
                     "class" => "bg-success",
                     "period" => $periods[$code],
-                    "rate" => sprintf("%0.2f", $estimation?->getUfRate())
+                    "rate" => sprintf("%0.2f", $estimation?->getUfRate()),
+                    "direction" => $indicatorDirectionRate
                 ];
+
+                $isEstimation = true;
             }
         }
 
@@ -152,9 +162,23 @@ foreach ($tickers as $ticker) {
                     "name" => "Min",
                     "class" => "bg-danger",
                     "period" => $periods[$code],
-                    "rate" => $estimation?->getUfRate()
+                    "rate" => sprintf("%0.2f", $estimation?->getUfRate()),
+                    "direction" => $indicatorDirectionRate
                 ];
+
+                $isEstimation = true;
             }
+        }
+
+        if(!$isEstimation) {
+
+            $indicators[] = [
+                "name" => "",
+                "class" => "bg-secondary",
+                "period" => $periods[$code],
+                "rate" => "0.00",
+                "direction" => $indicatorDirectionRate
+            ];
         }
     }
 

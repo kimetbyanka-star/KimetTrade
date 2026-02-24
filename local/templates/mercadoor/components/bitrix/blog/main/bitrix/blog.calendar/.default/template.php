@@ -3,8 +3,6 @@
 {
 	?>
 	<noindex>
-	<ul>
-	<li class="blog-calendar">
 		<h3 class='blog-sidebar-title'><?=GetMessage("BLOG_BLOG_CLNDR_TITLE")?></h3>
 			<table border="0" cellspacing="0" cellpadding="0" align="center">
 			<tr>
@@ -28,7 +26,7 @@
 							?></td>
 						</tr>
 					</table>
-					<table border="0" cellspacing="0" cellpadding="2" class="blog-calendar-table">
+					<table border="0" cellspacing="0" cellpadding="2" class="blog-calendar-table digits">
 						<tr>
 							<th><?=GetMessage("BLOG_BLOG_CLNDR_D_1")?></th>
 							<th><?=GetMessage("BLOG_BLOG_CLNDR_D_2")?></th>
@@ -42,12 +40,6 @@
 						<?
 						foreach($arResult["CALENDAR"] as $k=>$v)
 						{
-							if($k!=0)
-							{
-								?>
-								<tr><td colspan="7"><div class="blog-calendar-line"></div></td></tr>
-								<?
-							}
 							?>
 							<tr>
 							<?
@@ -85,7 +77,5 @@
 				</td>
 			</tr>
 			</table>
-	</li>
-	</ul>
 	</noindex>
 <?}?>
