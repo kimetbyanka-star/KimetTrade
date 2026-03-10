@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Импорт данных НАШ.ДОМ.РФ</title>
+</head>
+<body>
+
+<script type="text/javascript">
+
+    let url = 'https://xn--80az8a.xn--d1aqf.xn--p1ai/portal-kn/api/kn/places';
+    fetch(url, { method: "GET", mode: 'cors', headers: { 'Content-Type': 'application/json'}})
+        .then(
+            function(response) {
+                if (response.status !== 200) {
+                    console.log('Looks like there was a problem. Status Code: ' +
+                        response.status);
+                    return;
+                }
+
+                // Examine the text in the response
+                response.json().then(function(data) {
+                    console.log(data);
+                });
+            }
+        )
+        .catch(function(err) {
+            console.log('Fetch Error :-S', err);
+        });
+
+</script>
+</body>
+</html>

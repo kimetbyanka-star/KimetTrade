@@ -85,6 +85,8 @@ foreach ($estimations as $estimation) {
     $estimationByTicker[$estimation->getUfTicker()][$estimation->getUfIndicatorVariant()] = $estimation;
 }
 
+//var_dump(array_keys($indicatorVariants)); exit;
+
 foreach ($tickers as $ticker) {
 
     if (!array_key_exists($ticker->getId(), $estimationByTicker)) continue;
@@ -97,12 +99,13 @@ foreach ($tickers as $ticker) {
     $estimations = $estimationByTicker[$ticker->getId()];
     foreach($periods as $code => $period) {
 
-        $variantIds = $indicatorTreeVariants[$ticker->getCode()][$period];
+        $variantIds = $indicatorTreeVariants[$ticker->getCode()][$code];
         $row[$code] = [
             "name" => $period,
             "exmo_maximum_value" => "0.00",
             "exmo_minimum_value" => "0.00",
-            "exmo_direction" => "0.00"
+            "exmo_direction" => "0.00",
+            "variantIds" => $variantIds
         ];
 
         foreach ($variantIds as $variantCode => $variantId) {

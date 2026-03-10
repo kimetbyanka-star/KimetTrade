@@ -2,7 +2,7 @@
 $aMenuLinks = Array(
     Array(
         "Акции",
-        "/",
+        "/fonds/",
         Array(),
         Array(),
         ""
@@ -16,7 +16,7 @@ $aMenuLinks = Array(
     ),
     Array(
         "Недвижимость",
-        "/realty/",
+        "/realty/sales/moskva-gorod/moskva/",
         Array(),
         Array(),
         ""

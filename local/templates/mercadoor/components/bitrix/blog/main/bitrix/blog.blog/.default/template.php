@@ -157,7 +157,7 @@ if(
                     <?endif;?>
                     </div>
                 </div>
-                <div class="card-title"><a href="<?=$CurPost["urlToPost"]?>" title="<?=$CurPost["TITLE"]?>"><?=$CurPost["TITLE"]?></a></div>
+                <div class="mt-2 mb-3 fs-5"><a href="<?=$CurPost["urlToPost"]?>" title="<?=$CurPost["TITLE"]?>"><?=$CurPost["TITLE"]?></a></div>
 				<div class="blog-post-content">
 					<?=$CurPost["TEXT_FORMATED"]?>
 					<?

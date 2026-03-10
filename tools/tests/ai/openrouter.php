@@ -5,7 +5,7 @@ use \Kimet\Trade\Application;
 use CloudDark\OpenRouter\OpenRouter;
 
 $token = Application::getEnvConfigParam("ai.openrouter.key");
-$model = Application::getEnvConfigParam("ai.openrouter.model");
+$model = "arcee-ai/trinity-large-preview:free"; //Application::getEnvConfigParam("ai.openrouter.model");
 
 $openRouter = new OpenRouter(
     $token,
@@ -16,7 +16,8 @@ $rsNews = \Bitrix\Iblock\Elements\ElementNewsTable::getList([
     'select' => ['ID', 'XML_ID', 'NAME', 'DETAIL_TEXT', 'NEED_ESTIMATION', 'URL', 'TICKER.ELEMENT'],
     'filter' => [
         'ACTIVE' => 'Y',
-        'NEED_ESTIMATION.ITEM.XML_ID' => 'Y'
+        'NEED_ESTIMATION.ITEM.XML_ID' => 'Y',
+        'ID' => 83730
     ]
 ]);
 

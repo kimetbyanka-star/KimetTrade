@@ -6,10 +6,12 @@ Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/assets/libs/jquery/jquery-3.7.1
 Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/assets/libs/boorstrap/css/bootstrap.min.css");
 Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/assets/libs/boorstrap/js/bootstrap.min.js");
 Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/assets/libs/icons/font/bootstrap-icons.css");
+Asset::getInstance()->addString('<link rel="stylesheet" type="text/css" href="/local/templates/mercadoor/assets/libs/fontawesome/css/brands.css">');
 //Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/assets/libs/popper/popper.min.js");
 Asset::getInstance()->addJs("https://unpkg.com/@popperjs/core@2.0.0-rc.1");
 
 Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/js/pageactions.js");
+Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/js/reactivevalue.js");
 
 Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/js/grid/grid.js");
 Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/js/grid/grid.css");
@@ -63,6 +65,7 @@ Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/assets/libs/up-btn/up-btn.css"
         <header class="row" style="margin: auto;">
             <nav class="col-9 col-md navbar navbar-expand-lg navbar-fixed-top navbar-light">
                 <a class="navbar-brand" href="<?=SITE_DIR?>"><img width="190" src="<?=SITE_TEMPLATE_PATH?>/images/logo.svg" alt="Меркадор. Анализ рынков." /></a>
+                <a href="https://t.me/Mercadoor" class="link-dark text-decoration-none fs-3" target="_blank"><i class="fa-brands fa-telegram" style="font-style: normal;"></i></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>

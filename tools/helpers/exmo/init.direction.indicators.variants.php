@@ -26,6 +26,7 @@ while($ticker = $tickers->fetchObject()) {
             $indicatorVariant->setCode($code);
             $indicatorVariant->setActive('Y');
             $indicatorVariant->setIblockSectionId(3144);
+            $indicatorVariant->setInSections(true);
             $indicatorVariant->setIndicator(83508);
             $indicatorVariant->setTicker($ticker->getId());
             $indicatorVariant->addToParams(new \Bitrix\Iblock\ORM\PropertyValue($period->getXmlId(), 'PERIOD'));

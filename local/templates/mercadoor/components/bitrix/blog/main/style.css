@@ -672,7 +672,7 @@ z-index: 0;
 
 #blog-show-seo-fields input, textarea {width: 100%}
 
-.blog-card .block-time {
+.blog-card .block-time, .blog-post-info .block-time {
 	margin-right: 12px;
 	font-size: 90%;
 	color: #969696;

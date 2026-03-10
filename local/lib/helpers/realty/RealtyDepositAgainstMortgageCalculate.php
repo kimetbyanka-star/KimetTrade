@@ -60,19 +60,19 @@ class RealtyDepositAgainstMortgageCalculate
             'order' => ['ACTIVE_FROM' => 'ASC']
         ])->fetchCollection();
 
-        if(count($this->historyRealtyPrices) >= 64 && ($this->finishDate > $currentDate)) {
+        $lastRealtyPrice = null;
+        $signalPrices = [];
+        foreach ($this->historyRealtyPrices as $realtyPrice) {
 
-            $lastRealtyPrice = null;
-            $signalPrices = [];
-            foreach ($this->historyRealtyPrices as $realtyPrice) {
+            $signalPrices[] = $realtyPrice->getPrice()->getValue();
+            $lastRealtyPrice = $realtyPrice;
+        }
 
-                $signalPrices[] = $realtyPrice->getPrice()->getValue();
-                $lastRealtyPrice = $realtyPrice;
-            }
+        $dateFrom = $lastRealtyPrice->getActiveFrom();
+        $dateFrom = new \Bitrix\Main\Type\Date($dateFrom);
+        $dateFrom->add('3 month');
 
-            $dateFrom = $lastRealtyPrice->getActiveFrom();
-            $dateFrom = new \Bitrix\Main\Type\Date($dateFrom);
-            $dateFrom->add('3 month');
+        if(count($this->historyRealtyPrices) >= 64 && ($this->finishDate > $dateFrom)) {
 
             while ($this->finishDate > $dateFrom) {
 

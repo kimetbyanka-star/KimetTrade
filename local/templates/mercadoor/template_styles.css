@@ -167,13 +167,13 @@ footer {
 	margin-top: 2px;
 }
 
-.card  .block-time {
+.card  .block-time, .blog-post-info  .block-time {
 	display: flex;
 	gap: 8px;
 	align-items: center;
 }
 
-.card  .block-time .time {
+.card .block-time .time, .blog-post-info .block-time .time {
 	margin-top: 2px;
 }
 

@@ -215,7 +215,7 @@ if($code) {
                                         name: 'Вероятность максимума',
                                         type: 'column',
                                         yAxis: 1,
-                                        data: data[2],
+                                        data: data.series[2],
                                         marker: {
                                             enabled: false
                                         },

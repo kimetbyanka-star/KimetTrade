@@ -82,7 +82,7 @@ foreach($arResult as $arPost)
                 ?>
                 </div>
             </div>
-		    <div class="card-title"><a href="<?=$arPost["urlToPost"]?>"><?echo $arPost["TITLE"]; ?></a></div>
+		    <div class="mt-2 mb-3 fs-5"><a href="<?=$arPost["urlToPost"]?>"><?echo $arPost["TITLE"]; ?></a></div>
             <div class="card-text"><?=$arPost["TEXT_FORMATED"]?></div>
             <div class="d-flex gap-3 card-meta">
                 <div class="item views">

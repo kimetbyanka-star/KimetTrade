@@ -42,5 +42,7 @@
 </body>
 </html>
 <?php
-if($APPLICATION->GetTitle()) $APPLICATION->SetPageProperty("h1", "<h1>".$APPLICATION->GetTitle()."</h1>");
+if($APPLICATION->GetProperty("not_show_h1") !== "Y") {
+    if ($APPLICATION->GetTitle()) $APPLICATION->SetPageProperty("h1", "<h1>" . $APPLICATION->GetTitle() . "</h1>");
+}
 ?>

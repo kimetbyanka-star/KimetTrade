@@ -30,7 +30,7 @@ $APPLICATION->IncludeComponent(
 
 $APPLICATION->IncludeComponent(
 		"bitrix:blog.post", 
-		"", 
+		"",
 		Array(
 				"BLOG_VAR"				=> $arResult["ALIASES"]["blog"],
 				"POST_VAR"				=> $arResult["ALIASES"]["post_id"],

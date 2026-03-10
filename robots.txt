@@ -26,4 +26,4 @@ Disallow: /robots/*
 Disallow: /tools/*
 
 Host: mercadoor.ru
-Sitemap: https://mercadoor.ru/sitemap.xml
+Sitemap: https://mercadoor.ru/sitemap.php

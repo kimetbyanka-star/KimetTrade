@@ -1,146 +1,232 @@
 <?
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 $APPLICATION->SetPageProperty("not_show_nav_chain", "Y");
-$APPLICATION->SetTitle("Индекс информационного фона акций");
+$APPLICATION->SetTitle("Mercadoor.Ru - анализ новостей, котировок. Индикаторы ММВБ и крипты.");
 $APPLICATION->SetPageProperty("description", "Индекс информационного фона акций. Показатель, который оценивает тональность и насыщенность публикаций в СМИ и социальных сетях об определенной компании.");
 $APPLICATION->SetPageProperty("keywords", "ИИФ, акции, индекс, ММВБ");
+$APPLICATION->SetPageProperty("not_show_h1", "Y");
 ?>
-    <a href="#annotation" class="btn btn-sm btn-outline-secondary mb-3">Аннотация</a>
-    <div class="grid-container grid-moex-container"></div>
-    <a name="annotation"></a>
-    <p>Сейчас используется: время жизни новости - 90 дней, период полузатухания - 7 дней</p>
-    <h2>Индикаторы</h2>
-    <p>
-        <div class="badge p-2 m-1 mt-0 bg-success">M30: 1.00</div> - вероятность максимума на 30 минутном графике.<br />
-        <div class="badge p-2 m-1 mt-0 bg-danger">M30: 1.00</div> - вероятность минимума на 30 минутном графике.
-    </p>
-    <h2>Интервалы</h2>
-    <p>
-        <div class="badge p-2 m-1 bg-secondary">M15</div> - 15-минутные интервалы<br />
-        <div class="badge p-2 m-1 bg-secondary">M30</div> - 30-минутные интервалы<br />
-        <div class="badge p-2 m-1 bg-secondary">H</div> - часовые интервалы<br />
-        <div class="badge p-2 m-1 bg-secondary">2H</div> - 2-ух часовые интервалы<br />
-        <div class="badge p-2 m-1 bg-secondary">4H</div> - 4-ух часовые интервалы<br />
-        <div class="badge p-2 m-1 bg-secondary">D</div> - дневные интервалы<br />
-    </p>
-    <h2>Тренд</h2>
-    <p>
-        <div class="badge p-0"><i class="bi bi-arrow-up-right text-success"></i></div> - тренд повыщение<br />
-        <div class="badge p-0"><i class="bi bi-arrow-down-right text-danger"></i></div> - тренд на понижение<br />
-        <div class="badge p-0"><i class="bi bi-arrow-up-right text-success"></i><i class="bi bi-arrow-down-right text-danger"></i></div> - возможная смена тренда с повышения на понижение<br />
-        <div class="badge p-0"><i class="bi bi-arrow-down-right text-danger"><i class="bi bi-arrow-up-right text-success"></i></i></div> - возможная смена тренда с понижения на повыжение
-    </p>
-    <script type="text/javascript">
+<div class="row">
+    <div class="col-12 col-lg-8">
+        <?php
+        $news = \Bitrix\Iblock\Elements\ElementNewsTable::getList(
+            [
+                'filter' => [
+                    '=ACTIVE' => 'Y',
+                    'NEED_ESTIMATION.ITEM.XML_ID' => 'Y',
+                ],
+                'select' => ['ID', 'NAME', 'ACTIVE_FROM', 'PREVIEW_TEXT', 'TICKER.ELEMENT', 'URL', 'CONTENT_PLATFORM.SECTION'],
+                'order' => ['ACTIVE_FROM' => 'DESC'],
+                'limit' => 15
+            ]
+        )->fetchCollection();
 
-        const grid = new Grid({
-            container: $(".grid-moex-container")[0],
-            columns: [
-                {
-                    field: 'code',
-                    title: 'Название',
-                    width: '120px',
-                    minWidth: 120,
-                    align: 'left',
-                    sortable: true,
-                    filterable: false,
-                    formatter: (value, row) => '<strong>' + value + '</strong><br />' + row.name + '<br />' + row.updatedDatetime,
-                    mobileFormatter: (value, row, index, column) => '<div style="width: 160px;"><a href="/fonds/ticker/' + value + '/" class="link""><strong>' + row.name + '</strong></a></div><div class="text-nowrap">' + row.updatedDatetime + ' | #' + row.code + '</div>'
-                },
-                {
-                    field: 'iif',
-                    title: 'Новостной фон',
-                    minWidth: 150,
-                    formatter: (value, row) => '<div class="' + value.class + '">' + value.title + '<span class="number border border-info rounded-pill p-1 fs-7 text-black p-2">' + value.value + '</span></div>',
-                    mobileFormatter: (value, row, index, column) => '<div class="' + value.class + ' m-2 mx-4">' + value.value + '</div>'
-                },
-                {
-                    field: 'iifPlusRussia',
-                    title: '+ Россия',
-                    minWidth: 150,
-                    formatter: (value, row) => '<div class="' + value.class + '">' + value.title + '<span class="number border border-info rounded-pill p-1 fs-7 text-black p-2">' + value.value + '</span></div>',
-                    mobileFormatter: (value, row, index, column) => '<div class="' + value.class + ' m-2">Россия: ' + value.value + '</div>'
-                },
-                {
-                    field: 'indicators',
-                    title: 'Индикаторы',
-                    minWidth: 350,
-                    //row: true,
-                    mobileRow: true,
-                    //className: 'full-width',
-                    formatter: (value, row) => {
+        $newsIds = [];
+        foreach ($news as $newsItem) $newsIds[] = $newsItem->getId();
 
-                        var result = '';
-                        if(value && value.length) {
+        $estimationNews = \Kimet\Trade\Entities\Content\AiEstimationNewsTable::getList([
+                'filter' => [
+                        'UF_NEWS' => $newsIds
+                ],
+                'select' => ['ID', 'UF_NEWS', 'UF_RATE', 'UF_RATE_POWER']
+        ])->fetchCollection();
 
-                            value.forEach(function(item) {
+        $estimationNewsRates = [];
+        $estimationNewsPowers = [];
+        foreach ($estimationNews as $estimation) {
+            $estimationNewsRates[$estimation->getUfNews()][] = $estimation->getUfRate();
+            $estimationNewsPowers[$estimation->getUfNews()][] = $estimation->getUfRatePower();
+        }
 
-                                var direction = '';
-                                if(item.direction == 1) direction = '<span class="badge p-0"><i class="bi bi-arrow-up-right text-success"></i></span>';
-                                else if(item.direction == -1) direction = '<span class="badge p-0"><i class="bi bi-arrow-down-right text-danger"></i></span>';
-                                else if(item.direction > 0) direction = '<span class="badge p-0"><i class="bi bi-arrow-up-right text-success"></i><i class="bi bi-arrow-down-right text-danger"></i></span>';
-                                else if(item.direction < 0) direction = '<span class="badge p-0"><i class="bi bi-arrow-down-right text-danger"></i><i class="bi bi-arrow-up-right text-success"></i></span>';
+        ?>
+        <h2>Последние новости</h2>
+        <div class="ticker-news-block"><?php
+            foreach ($news as $newsItem) {
 
-                                result += '<div class="d-inline-block">' + direction + '<div class="badge p-2 m-1 mt-0 ' + item.class + '" style="margin-right: 8px!important;">' + item.period + ': ' + item.rate + '</div></div>';
-                            })
-                        }
+                $standartPreviewText = false;
+                $previewText = trim($newsItem->getPreviewText());
+                if(preg_match_all('/<ul>/iu', $previewText, $matches)) {
 
-                        return result;
-                    },
-                    mobileFormatter: (value, row) => {
-
-                        var result = '';
-                        if(value && value.length) {
-
-                            value.forEach(function(item) {
-
-                                var direction = '';
-                                if(item.direction == 1) direction = '<span class="badge p-0"><i class="bi bi-arrow-up-right text-success"></i></span>';
-                                else if(item.direction == -1) direction = '<span class="badge p-0"><i class="bi bi-arrow-down-right text-danger"></i></span>';
-                                else if(item.direction > 0) direction = '<span class="badge p-0"><i class="bi bi-arrow-up-right text-success"></i><i class="bi bi-arrow-down-right text-danger"></i></span>';
-                                else if(item.direction < 0) direction = '<span class="badge p-0"><i class="bi bi-arrow-down-right text-danger"></i><i class="bi bi-arrow-up-right text-success"></i></span>';
-
-                                result += '<div class="d-inline-block">' + direction + '<div class="badge p-2 m-1 mt-0 ' + item.class + '" style="margin-right: 8px!important;">' + item.period + ': ' + item.rate + '</div></div>';
-                            })
-                        }
-
-                        return result;
-                    },
-                },
-                {
-                    field: 'actions',
-                    title: 'Действия',
-                    width: '150px',
-                    align: 'center',
-                    formatter: (_, row) => '<a href="/fonds/ticker/' + row.code + '/" class="btn btn-sm btn-outline-secondary link">Подробнее</a>',
-                    hiddenMobile: true
-                    //mobileFormatter: (_, row) => '<a href="/fonds/ticker/' + row.code + '/" class="btn btn-sm btn-outline-secondary">...</a>'
+                    if(count($matches[0]) == 3) $standartPreviewText = true;
                 }
-            ],
-            mobileBreakpoint: 992,
-            pageSize: 50,
-            showSearch: false,
-            showFilters: false,
-            responsive: true,
-            onRowClick: (row, index, event) => {
-            },
-            cellRenderers: {}
-        });
 
-        $(document).ready(function() {
-            $.ajax({
-                url: '/fonds/ajax/grids/iif.index.php',
-                success: function (data) {
-                    // Загрузка данных
-                    grid.loadData(data, false, function() {
+                $ticker = $newsItem->getTicker()?->getElementList()[0];
 
-                        $(".grid-row").click(function () {
+                ?>
+                <div class="ticker-news-item">
+                    <div class="row">
+                        <div class="col-2">
+                            <a class="btn btn-sm btn-outline-secondary" href="/fonds/ticker/<?=$ticker->getCode()?>/"><?=$ticker->getName()?></a>
+                        </div>
+                        <div class="col">
+                            <div class="ticker-news-date"><?=$newsItem->getActiveFrom()->format("d.m.Y H:i")?>, <strong><?=$newsItem->getContentPlatform()->getSection()->getName()?></strong></div>
+                            <div class="ticker-news-title"><a href="<?=$newsItem->getUrl()->getValue()?>" target="_blank"><?=$newsItem->getName()?></a></div>
+                        </div>
+                        <div class="col-md-auto text-end">
+                            <div class="row">
+                                <?php if($estimationNewsRates[$newsItem->getId()]) {
 
-                            if($(this).find(".link").length) location.href = $(this).find(".link").attr("href");
-                        });
-                    });
-                }
-            });
-        });
+                                    $rate = round(array_sum($estimationNewsRates[$newsItem->getId()]) / count($estimationNewsRates[$newsItem->getId()]), 2);
+                                    $power = round(array_sum($estimationNewsPowers[$newsItem->getId()]) / count($estimationNewsPowers[$newsItem->getId()]), 2);
 
-    </script>
+                                    ?>
+                                    <div class="col" style="white-space: nowrap; color: <?=($rate >= 0 ? "green" : "red")?>;">
+                                        <div class="badge p-2 <?=($rate > 0 ? "bg-success" : "bg-danger")?>"><i class="bi bi-bar-chart-line"></i>&nbsp;<?=sprintf("%+.1f", $rate)?></div>
+                                        <div class="badge p-2 bg-secondary"><i class="bi bi-fuel-pump"></i>&nbsp;<?=sprintf("%.1f", abs($power))?></div>
+                                    </div>
+                                <?php } ?>
+                                <div class="col"><a  data-bs-toggle="collapse" href="#collapseNews<?=$newsItem->getId()?>" role="button" aria-expanded="false" aria-controls="collapseNews<?=$newsItem->getId()?>" class="btn btn-sm btn-outline-secondary">Подробнее</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ticker-news-preview<?=($standartPreviewText ? ' ticker-news-preview-normal' : '')?> collapse" id="collapseNews<?=$newsItem->getId()?>"><?=$previewText?></div>
+                </div>
+                <?php
+            }
+            ?></div>
+        <p style="text-align: right;"><a class="btn btn-secondary" href="/fonds/">Все акции</a></p>
+    </div>
+    <div class="col-12 col-lg-4">
+        <?php
+        $estimations = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsTable::getList([
+                'select' => ['ID', 'UF_RATE', 'UF_DATETIME', 'UF_TICKER', 'UF_INDICATOR', 'UF_INDICATOR_VARIANT'],
+                'filter' => [
+                        'UF_INDICATOR' => [790, 2178, 2179, 82361, 82362, 82954, 83508]
+                ],
+            'order' => ['UF_DATETIME' => 'DESC'],
+            'limit' => 25
+        ])->fetchCollection();
+
+        $tickerIds = [];
+        $indicatorIds = [];
+        $indicatorVariantIds = [];
+        foreach($estimations as $estimation) {
+
+            $tickerIds[$estimation->getUfTicker()] = $estimation->getUfTicker();
+            $indicatorIds[$estimation->getUfIndicator()] = $estimation->getUfIndicator();
+            $indicatorVariantIds[$estimation->getUfIndicatorVariant()] = $estimation->getUfIndicatorVariant();
+        }
+
+        $ticketObjects = [];
+        $tickers = \Bitrix\Iblock\Elements\ElementTickersTable::getList([
+                'select' => ['ID', 'CODE', 'NAME', 'SHORTNAME', 'IBLOCK_SECTION_ID'],
+                'filter' => ['=ACTIVE' => 'Y', 'ID' => $tickerIds],
+                'order' => ['SORT' => 'ASC']
+        ])->fetchCollection();
+
+        foreach ($tickers as $ticker) $ticketObjects[$ticker->getIblockSectionId()][$ticker->getId()] = $ticker;
+
+        $indicatorObjects = [];
+        $indicators = \Bitrix\Iblock\Elements\ElementIndicatorsTable::getList([
+                'select' => ['ID', 'CODE', 'NAME', 'SHORTNAME'],
+                'filter' => ['=ACTIVE' => 'Y', 'ID' => $indicatorIds],
+                'order' => ['SORT' => 'ASC']
+        ])->fetchCollection();
+
+        foreach ($indicators as $indicator) $indicatorObjects[$indicator->getId()] = $indicator;
+
+        $indicatorVariantObjects = [];
+        $indicatorVariants = \Kimet\Trade\Entities\Indicators\ElementIndicatorVariantsTable::getList([
+                'select' => ['ID', 'CODE', 'NAME', 'PARAMS'],
+                'filter' => ['=ACTIVE' => 'Y', 'ID' => $indicatorVariantIds],
+                'order' => ['SORT' => 'ASC']
+        ])->fetchCollection();
+
+        foreach ($indicatorVariants as $indicatorVariant) $indicatorVariantObjects[$indicatorVariant->getId()] = $indicatorVariant;
+
+        ?>
+        <h3>ММВБ</h3>
+        <div class="ticker-estimations-block bg-light p-2">
+            <?php foreach($estimations as $estimation) {
+
+                $ticker = $ticketObjects[4][$estimation->getUfTicker()];
+                $indicator = $indicatorObjects[$estimation->getUfIndicator()];
+                $indicatorVariant = $indicatorVariantObjects[$estimation->getUfIndicatorVariant()];
+                if(!$ticker) continue;
+
+                ?>
+            <div class="ticker-news-item p-2">
+                <div class="row">
+                    <div class="col">
+                        <a class="btn btn-sm btn-outline-secondary" href="/fonds/ticker/<?=$ticker->getCode()?>/"><?=$ticker->getShortname()->getValue()?></a>
+                        <div class="mt-1 text-nowrap" style="line-height: 18px"><small><?=$estimation->getUfDatetime()->format("d.m.Y H:i")?></small></div>
+                    </div>
+                    <div class="col">
+                        <div class="badge p-2 bg-secondary text-start">
+                            <div class="pb-1"><?=$indicator->getShortname()->getValue()?></div>
+                            <div><?=$indicatorVariant->getParam("PERIOD")?></div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <?php
+                        $class = 'bg-secondary';
+                        if($indicator->getCode() == "iif") {
+
+                            if($estimation->getUfRate() > 0) $class = 'bg-success';
+                            else if($estimation->getUfRate() > 0) $class = 'bg-danger';
+
+                        } else if(preg_match("/minimum/iu", $indicator->getCode()) && $estimation->getUfRate() > 0) {
+
+                            $class = 'bg-danger';
+
+                        } else if(preg_match("/maximum/iu", $indicator->getCode()) && $estimation->getUfRate() > 0) {
+
+                            $class = 'bg-success';
+                        }
+                        ?>
+                        <div class="badge p-2 <?=$class?>"><i class="bi bi-bar-chart-line"></i>&nbsp;<?=sprintf("%+.2f", $estimation->getUfRate())?></div>
+                    </div>
+                </div>
+            </div>
+            <?php } ?>
+            <div class="m-2"><a class="btn btn-outline-secondary" href="/fonds/">Все акции</a></div>
+        </div>
+        <h3>Криптовалюта</h3>
+        <div class="ticker-estimations-block bg-light p-2">
+            <?php foreach($estimations as $estimation) {
+
+                $ticker = $ticketObjects[9][$estimation->getUfTicker()];
+                $indicator = $indicatorObjects[$estimation->getUfIndicator()];
+                $indicatorVariant = $indicatorVariantObjects[$estimation->getUfIndicatorVariant()];
+                if(!$ticker) continue;
+
+                ?>
+                <div class="ticker-news-item p-2">
+                    <div class="row">
+                        <div class="col">
+                            <a class="btn btn-sm btn-outline-secondary" href="/crypto/ticker/<?=$ticker->getCode()?>/"><?=$ticker->getShortname()->getValue()?></a>
+                            <div class="mt-1 text-nowrap" style="line-height: 18px"><small><?=$estimation->getUfDatetime()->format("d.m.Y H:i")?></small></div>
+                        </div>
+                        <div class="col">
+                            <div class="badge p-2 bg-secondary text-start">
+                                <div class="pb-1"><?=$indicator->getShortname()->getValue()?></div>
+                                <div><?=$indicatorVariant->getParam("PERIOD")?></div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <?php
+                            $class = 'bg-secondary';
+                            if($indicator->getCode() == "iif") {
+
+                                if($estimation->getUfRate() > 0) $class = 'bg-success';
+                                else if($estimation->getUfRate() > 0) $class = 'bg-danger';
+
+                            } else if(preg_match("/minimum/iu", $indicator->getCode()) && $estimation->getUfRate() > 0) {
+
+                                $class = 'bg-danger';
+
+                            } else if(preg_match("/maximum/iu", $indicator->getCode()) && $estimation->getUfRate() > 0) {
+
+                                $class = 'bg-success';
+                            }
+                            ?>
+                            <div class="badge p-2 <?=$class?>"><i class="bi bi-bar-chart-line"></i>&nbsp;<?=sprintf("%+.2f", $estimation->getUfRate())?></div>
+                        </div>
+                    </div>
+                </div>
+            <?php } ?>
+            <div class="m-2"><a class="btn btn-outline-secondary" href="/crypto/">Все криптовалюты</a></div>
+        </div>
+    </div>
+</div>
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

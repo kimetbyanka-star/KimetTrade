@@ -84,18 +84,19 @@ if($indicator->initializedIndicatorVariant()) {
 
     $dateStart = clone $lastDatetime;
     $dateFinish = new \Bitrix\Main\Type\DateTime();
+    $dateStart->add("-1 month");
 
     $estimations = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsHistoryTable::getList([
         'select' => ['ID', 'UF_RATE', 'UF_DATETIME', 'UF_TICKER'],
         'filter' => [
             'UF_INDICATOR_VARIANT' => $indicator->getIndicatorVariant()->getId(),
-            '>UF_DATETIME' => $dateStart
+            '>=UF_DATETIME' => $dateStart
         ],
         'order' => ['UF_DATETIME' => 'ASC']
     ])->fetchCollection()->getAll();
 
     $currentEstimation = $nextEstimation = current($estimations);
-
+    $lastDatetimeFlag = false;
     while (($dateFinish->getTimestamp() - $dateStart->getTimestamp()) >= 0) {
 
         if (!$nextEstimation) break;
@@ -107,7 +108,10 @@ if($indicator->initializedIndicatorVariant()) {
             else break;
         }
 
-        if ($currentEstimation->getUfDatetime()->getTimestamp() <= $dateStart->getTimestamp()) $data[1][] = [($dateStart->getTimestamp() * 1000), $currentEstimation->getUfRate()];
+        if (($currentEstimation->getUfDatetime()->getTimestamp() <= $dateStart->getTimestamp()) &&
+                ($currentEstimation->getUfDatetime()->getTimestamp() > $lastDatetime->getTimestamp() ||
+                $lastDatetime->getTimestamp() <= $dateStart->getTimestamp()))
+                $data[1][] = [($dateStart->getTimestamp() * 1000), $currentEstimation->getUfRate()];
         //else $data[1][] = [($dateStart->getTimestamp() * 1000), 0];
 
         $dateStart->add($step);
@@ -159,7 +163,10 @@ if($indicator->initializedIndicatorVariant()) {
             else break;
         }
 
-        if ($currentEstimation->getUfDatetime()->getTimestamp() <= $dateStart->getTimestamp()) $data[2][] = [($dateStart->getTimestamp() * 1000), $currentEstimation->getUfRate()];
+        if (($currentEstimation->getUfDatetime()->getTimestamp() <= $dateStart->getTimestamp()) &&
+            ($currentEstimation->getUfDatetime()->getTimestamp() > $lastDatetime->getTimestamp() ||
+                $lastDatetime->getTimestamp() <= $dateStart->getTimestamp()))
+            $data[2][] = [($dateStart->getTimestamp() * 1000), $currentEstimation->getUfRate()];
         //else $data[1][] = [($dateStart->getTimestamp() * 1000), 0];
 
         $dateStart->add($step);
@@ -212,7 +219,10 @@ if($indicator->initializedIndicatorVariant()) {
             else break;
         }
 
-        if ($currentEstimation->getUfDatetime()->getTimestamp() <= $dateStart->getTimestamp()) $data[3][] = [($dateStart->getTimestamp() * 1000), $currentEstimation->getUfRate()];
+        if (($currentEstimation->getUfDatetime()->getTimestamp() <= $dateStart->getTimestamp()) &&
+            ($currentEstimation->getUfDatetime()->getTimestamp() > $lastDatetime->getTimestamp() ||
+                $lastDatetime->getTimestamp() <= $dateStart->getTimestamp()))
+            $data[3][] = [($dateStart->getTimestamp() * 1000), $currentEstimation->getUfRate()];
         //else $data[2][] = [($dateStart->getTimestamp() * 1000), 0];
 
         $dateStart->add($step);

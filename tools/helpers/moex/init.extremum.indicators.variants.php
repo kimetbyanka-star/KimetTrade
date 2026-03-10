@@ -52,6 +52,7 @@ while($ticker = $tickers->fetchObject()) {
             $indicatorVariant->setCode($code);
             $indicatorVariant->setActive('Y');
             $indicatorVariant->setIblockSectionId($sectionsByCode[$codeSection]->getId());
+            $indicatorVariant->setInSections(true);
             $indicatorVariant->setIndicator(82362);
             $indicatorVariant->setTicker($ticker->getId());
             $indicatorVariant->addToParams(new \Bitrix\Iblock\ORM\PropertyValue($period->getXmlId(), 'PERIOD'));
@@ -90,6 +91,7 @@ while($ticker = $tickers->fetchObject()) {
             $indicatorVariant->setCode($code);
             $indicatorVariant->setActive('Y');
             $indicatorVariant->setIblockSectionId($sectionsByCode[$codeSection]->getId());
+            $indicatorVariant->setInSections(true);
             $indicatorVariant->setIndicator(82361);
             $indicatorVariant->setTicker($ticker->getId());
             $indicatorVariant->addToParams(new \Bitrix\Iblock\ORM\PropertyValue($period->getXmlId(), 'PERIOD'));

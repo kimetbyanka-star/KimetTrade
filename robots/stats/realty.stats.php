@@ -202,6 +202,7 @@ if($content) {
                     $dateTo->add("3M")->add("-1D");
 
                     $priceValue = floatval(str_replace(",", ".", $cell["VALUE"]));
+
                     if($priceValue > 0) {
 
                         if (!$price) {
@@ -209,6 +210,7 @@ if($content) {
                             $price = \Kimet\Trade\Entities\Content\ElementStatRealtyPricesTable::createObject();
                             $price->setActive('Y');
                             $price->setIblockSectionId($regionSections[$region->getXmlId()]->getId());
+                            $price->setInSections(true);
                             $price->setName("Цена, руб./кв.м. (регион - " . $region->getValue() . ", квартал - " . $quarter->getValue() . ", год - " . $year->getValue() . ", тип - " . $typeRealty->getValue() . ", рынок - " . $market->getValue() . ")");
                             $price->setActiveFrom($dateFrom);
                             $price->setActiveTo($dateTo->format("d.m.Y") . " 23:59:59");
@@ -218,7 +220,7 @@ if($content) {
                             $price->setYear($year->getId());
                             $price->setType($typeRealty->getId());
                             $price->setMarket($market->getId());
-                            $price->setPrice();
+                            $price->setPrice($priceValue);
                             $price->save($priceValue);
 
                         } else {

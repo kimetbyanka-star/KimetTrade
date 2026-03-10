@@ -32,4 +32,12 @@ $arUrlRewrite=array (
             'PATH' => '/crypto/ticker/index.php',
             'SORT' => 400,
         ),
+    4 =>
+        array (
+            'CONDITION' => '#^/realty/sales/(.*)/(.*)/#',
+            'RULE' => 'region=$1&city=$2',
+            'ID' => NULL,
+            'PATH' => '/realty/sales/index.php',
+            'SORT' => 500,
+        ),
 );

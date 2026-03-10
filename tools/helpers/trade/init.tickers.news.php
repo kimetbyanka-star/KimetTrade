@@ -33,6 +33,7 @@ foreach ($tickers as $ticker) {
         $newContentPlatform->setCode($code);
         $newContentPlatform->setActive('Y');
         $newContentPlatform->setIblockSectionId(1);
+        $newContentPlatform->setInSections(true);
         $newContentPlatform->setParser(10);
         $newContentPlatform->setTicker($ticker->getId());
         $newContentPlatform->setUrl('https://www.rbc.ru/tags/?tag='.urlencode($tags).'&project=rbcnews');

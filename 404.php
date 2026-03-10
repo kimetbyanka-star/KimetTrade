@@ -7,6 +7,8 @@ CHTTP::SetStatus("404 Not Found");
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 
 $APPLICATION->SetTitle("404 Not Found");
+$APPLICATION->SetPageProperty("not_show_h1", "Y");
+$APPLICATION->SetPageProperty("not_show_nav_chain", "Y");
 
 $APPLICATION->IncludeComponent("bitrix:main.map", "core", Array(
 	"LEVEL"	=>	"3",

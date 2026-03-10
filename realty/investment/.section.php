@@ -1,0 +1,6 @@
+<?
+$sSectionName = "Инвестиционнная";
+$arDirProperties = Array(
+
+);
+?>
