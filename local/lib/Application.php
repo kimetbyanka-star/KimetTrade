@@ -215,6 +215,11 @@ class Application
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/events',
             ['AbstractEvent.php']
         );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/repository',
+            []
+        );
     }
 
     private function initLogger(): void
@@ -242,5 +247,38 @@ class Application
                 "execute"
             ]
         );
+    }
+
+    /**
+     * Функция для склонения слов после числительных
+     *
+     * @param int $number Число
+     * @param array $forms Массив форм слова [1, 2, 5]
+     * @param bool $includeNumber Включать число в результат
+     * @return string
+     */
+    public static function plural($number, $forms, $includeNumber = true) {
+        $number = abs($number);
+        $result = '';
+
+        if ($includeNumber) {
+            $result .= $number . ' ';
+        }
+
+        // Правила склонения для русского языка
+        $mod100 = $number % 100;
+        $mod10 = $number % 10;
+
+        if ($mod100 >= 11 && $mod100 <= 19) {
+            $result .= $forms[2]; // множественное число (5 книг)
+        } elseif ($mod10 == 1) {
+            $result .= $forms[0]; // единственное число (1 книга)
+        } elseif ($mod10 >= 2 && $mod10 <= 4) {
+            $result .= $forms[1]; // 2,3,4 книги
+        } else {
+            $result .= $forms[2]; // множественное число
+        }
+
+        return $result;
     }
 }

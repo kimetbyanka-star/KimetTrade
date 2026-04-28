@@ -22,13 +22,6 @@ $aMenuLinks = Array(
         ""
     ),
     Array(
-        "Инфляция",
-        "/prices/",
-        Array(),
-        Array(),
-        ""
-    ),
-    Array(
         "Блог",
         "/blog/",
         Array(),

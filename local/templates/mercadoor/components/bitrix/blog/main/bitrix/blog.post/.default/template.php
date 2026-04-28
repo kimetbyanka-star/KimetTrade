@@ -278,10 +278,22 @@ else
 					</div>
 					<?
 				}?>
-				<div class="blog-post-meta-util">
-					<span class="blog-post-views-link"><a href=""><span class="blog-post-link-caption"><?=GetMessage("BLOG_BLOG_BLOG_VIEWS")?></span><span class="blog-post-link-counter"><?=intval($arResult["Post"]["VIEWS"])?></span></a></span>
+				<div class="d-flex gap-3 card-meta">
+                    <div class="item views">
+                        <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">
+                                <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+                                <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+                            </svg></div>
+                        <div class="number"><?=intval($arResult["Post"]["VIEWS"])?></div>
+                    </div>
 					<?if($arResult["Post"]["ENABLE_COMMENTS"] == "Y"):?>
-						<span class="blog-post-comments-link"><a href=""><span class="blog-post-link-caption"><?=GetMessage("BLOG_BLOG_BLOG_COMMENTS")?></span><span class="blog-post-link-counter"><?=intval($arResult["Post"]["NUM_COMMENTS"])?></span></a></span>
+                        <div class="item comments">
+                            <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-card-list" viewBox="0 0 16 16">
+                                    <path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z"/>
+                                    <path d="M5 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 5 8zm0-2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm0 5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm-1-5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zM4 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0zm0 2.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0z"/>
+                                </svg></div>
+                            <div class="number"><?=intval($arResult["Post"]["NUM_COMMENTS"])?></div>
+                        </div>
 					<?endif;?>
 					<?if($arResult["urlToHide"] <> ''):?>
 						<span class="blog-post-hide-link"><a href="javascript:if(confirm('<?=GetMessage("BLOG_MES_HIDE_POST_CONFIRM")?>')) window.location='<?=$arResult["urlToHide"]."&".bitrix_sessid_get()?>'"><span class="blog-post-link-caption"><?=GetMessage("BLOG_MES_HIDE")?></span></a></span>
@@ -294,7 +306,7 @@ else
 					<?endif;?>
 
 					<?if ($arParams["SHOW_RATING"] == "Y"):?>
-					<span class="rating_vote_text">
+                    <div class="item votes">
 					<?
 					$APPLICATION->IncludeComponent(
 						"bitrix:rating.vote", $arParams["RATING_TYPE"],
@@ -313,7 +325,7 @@ else
 						$component,
 						array("HIDE_ICONS" => "Y")
 					);?>
-					</span>
+                    </div>
 					<?endif;?>
 				</div>
 				
@@ -322,14 +334,13 @@ else
 					?>
 					<div class="blog-post-tag">
 						<noindex>
-						<?=GetMessage("BLOG_BLOG_BLOG_CATEGORY")?>
 						<?
 						$i=0;
 						foreach($arResult["Category"] as $v)
 						{
 							if($i!=0)
 								echo ",";
-							?> <a href="<?=$v["urlToCategory"]?>" rel="nofollow"><?=$v["NAME"]?></a><?
+							?> <a href="<?=$v["urlToCategory"]?>" rel="nofollow">#<?=$v["NAME"]?></a><?
 							$i++;
 						}
 						?>

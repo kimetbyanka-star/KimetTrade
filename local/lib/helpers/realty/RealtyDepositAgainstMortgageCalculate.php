@@ -22,9 +22,10 @@ class RealtyDepositAgainstMortgageCalculate
     private $loanTerm;
     private $annuityPayment;
     private $startDate;
+    private $realtyReadyDate;
     private $rent;
 
-    public function __construct($region, $market, $type, $price, $initialPayment, $loanTerm, $annuityPayment, $startDate, $rent)
+    public function __construct($region, $market, $type, $price, $initialPayment, $loanTerm, $annuityPayment, $startDate, $rent, $realtyReadyDate = false)
     {
         $this->region = $region;
         $this->market = $market;
@@ -34,6 +35,7 @@ class RealtyDepositAgainstMortgageCalculate
         $this->loanTerm = $loanTerm;
         $this->annuityPayment = $annuityPayment;
         $this->startDate = $startDate;
+        $this->realtyReadyDate = $realtyReadyDate;
         $this->rent = $rent;
         $this->finishDate = (clone $startDate)->add($loanTerm." years")->add("1 day");
         $this->init();
@@ -72,7 +74,7 @@ class RealtyDepositAgainstMortgageCalculate
         $dateFrom = new \Bitrix\Main\Type\Date($dateFrom);
         $dateFrom->add('3 month');
 
-        if(count($this->historyRealtyPrices) >= 64 && ($this->finishDate > $dateFrom)) {
+        if(count($this->historyRealtyPrices) >= 32 && ($this->finishDate > $dateFrom)) {
 
             while ($this->finishDate > $dateFrom) {
 
@@ -209,7 +211,12 @@ class RealtyDepositAgainstMortgageCalculate
         for ($i = 0; $i < $months; $i++) {
 
             $rentingPrice = 0;
-            if($this->rent == "renting") $rentingPrice = $this->price * (1 + ($this->getRealtyPriceByDate($date) - $startRentPrice) / $startRentPrice) * 0.06 / 12;;
+            if($this->rent == "renting") {
+
+                if($this->realtyReadyDate == false || $this->realtyReadyDate > $date) {
+                    $rentingPrice = $this->price * (1 + ($this->getRealtyPriceByDate($date) - $startRentPrice) / $startRentPrice) * 0.06 / 12;
+                }
+            };
 
             $procStav = self::getProcStavByDate($date);
             $totalSum += ($totalSum * $procStav / 100) / 12 + $this->annuityPayment - $rentingPrice;
@@ -259,7 +266,7 @@ class RealtyDepositAgainstMortgageCalculate
             }
         }
 
-        return 0;
+        return $this->price;
     }
 
     public function calculate()
@@ -284,9 +291,12 @@ class RealtyDepositAgainstMortgageCalculate
 
                 for ($i = 0; $i < $months; $i++) {
 
-                    $rentPrice = $this->price * (1 + ($this->getRealtyPriceByDate($date) - $startRentPrice) / $startRentPrice) * 0.06 / 12;
-                    $procStav = self::getProcStavByDate($date);
-                    $totalRentSum += ($totalRentSum * $procStav / 100) / 12 + $rentPrice;
+                    if($this->realtyReadyDate == false || $this->realtyReadyDate <= $date) {
+
+                        $rentPrice = $this->price * (1 + ($this->getRealtyPriceByDate($date) - $startRentPrice) / $startRentPrice) * 0.06 / 12;
+                        $procStav = self::getProcStavByDate($date);
+                        $totalRentSum += ($totalRentSum * $procStav / 100) / 12 + $rentPrice;
+                    }
                     $date->add("1 month");
                 }
 

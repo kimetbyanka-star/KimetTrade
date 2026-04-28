@@ -49,6 +49,8 @@ class RbkParserDetailTask extends BaseTask
                 if($type == "uploaded_video") $returnData = ["content" => ""];
                 else {
 
+                    //fwrite(STDOUT, "\n".$url."\n\n");
+
                     $parser = new $parserClass($url);
                     $returnData = $parser->execute();
                 }

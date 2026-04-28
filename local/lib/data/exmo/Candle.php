@@ -18,6 +18,8 @@ class Candle extends Point
     protected float $volume;
 
     protected int $extremum = 0;
+    protected bool $important = false;
+    protected bool $processed = false;
 
     public function __construct(
         int $timestamp,
@@ -38,7 +40,7 @@ class Candle extends Point
     public static function fromArray(array $data): self
     {
         if(strlen($data['t']) >= 11) $data['t'] = substr($data['t'], 0, 10);
-        return new self(
+        $candle = new self(
             (int) $data['t'],
             (float) $data['o'],
             (float) $data['h'],
@@ -46,6 +48,11 @@ class Candle extends Point
             (float) $data['c'],
             (float) $data['v']
         );
+
+        if(array_key_exists('e', $data)) $candle->setExtremum((int) $data['e']);
+        if(array_key_exists('p', $data)) $candle->setProcessed((bool) $data['e']);
+
+        return $candle;
     }
 
     #[SerializedName('t')]
@@ -84,7 +91,7 @@ class Candle extends Point
         return $this->volume;
     }
 
-    #[Ignore]
+    #[SerializedName('e')]
     public function getExtremum(): int
     {
         return $this->extremum;
@@ -93,6 +100,28 @@ class Candle extends Point
     public function setExtremum(int $extremum): void
     {
         $this->extremum = $extremum;
+    }
+
+    #[SerializedName('p')]
+    public function getProcessed(): bool
+    {
+        return $this->processed;
+    }
+
+    public function setProcessed(bool $processed): void
+    {
+        $this->processed = $processed;
+    }
+
+    #[Ignore]
+    public function getImportant(): bool
+    {
+        return $this->important;
+    }
+
+    public function setImportant(bool $important): void
+    {
+        $this->important = $important;
     }
 
     #[Ignore]

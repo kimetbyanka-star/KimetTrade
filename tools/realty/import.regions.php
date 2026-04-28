@@ -4,11 +4,14 @@ $APPLICATION->SetPageProperty("not_show_nav_chain", "Y");
 $APPLICATION->SetTitle("ИМПОРТ: НАШ.ДОМ.РФ");
 
 $step = intval($_REQUEST["step"]);
-if($step <= 0) $step = 1;
+//if($step <= 0) $step = 1;
 
+if($step) {
 ?>
 <div class="workspace-import-realty mb-4">
 </div>
+<hr />
+<a href="#" class="btn btn-danger btn-continue">Продолжить</a>
 <script type="text/javascript">
     class WorkspaceImportRealty {
 
@@ -19,6 +22,7 @@ if($step <= 0) $step = 1;
             this.taskRunned = new ReactiveValue(false);
             this.tasks = [];
             this.numberStep = <?=($step - 1)?>;
+            this.numberItem = 1;
 
             this.reactive();
         }
@@ -63,6 +67,7 @@ if($step <= 0) $step = 1;
 
                     _this.tasks = data.tasks;
                     _this.tasksInited.value = true;
+                    _this.numberItem = 1;
                 }
             });
         }
@@ -80,7 +85,57 @@ if($step <= 0) $step = 1;
                 }
             });
 
-            if(allDone) _this.step();
+            <?php if(!array_key_exists("step", $_REQUEST)) { ?>if(allDone) _this.step();<?php } ?>
+        }
+
+        requestProcessData(item, data) {
+
+            const _this = this;
+
+            $.post(
+                "/tools/realty/ajax/run.tasks.php",
+                {
+                    step: item.step,
+                    code: item.code,
+                    data: JSON.stringify(data)
+                }, null, "json").done(function(result) {
+
+                    var taskDiv = _this.block.find("#task-" + item.code);
+                    item.done = true;
+
+                    if(result.success) {
+
+                        taskDiv.find('.badge').removeClass("bg-secondary").addClass("bg-success");
+                        taskDiv.find('.spinner').remove();
+
+                    } else {
+
+                        taskDiv.find('.badge').removeClass("bg-secondary").addClass("bg-danger");
+                        taskDiv.find('.spinner').remove();
+                        taskDiv.find('.result').removeClass("visually-hidden").html(result.errors.join("<br />"));
+                    }
+
+                    _this.numberItem++;
+
+                    _this.sleep(500).then(function() {
+
+                        _this.taskRunned.value = false;
+                    });
+
+                }).fail(function(jqXHR, textStatus, errorThrown) {
+
+                    var taskDiv = _this.block.find("#task-" + item.code);
+
+                    taskDiv.find('.badge').removeClass("bg-secondary").addClass("bg-danger");
+                    taskDiv.find('.spinner').remove();
+                    taskDiv.find('.result').removeClass("visually-hidden").html(textStatus);
+
+                    _this.sleep(500).then(function() {
+
+                        _this.taskRunned.value = false;
+                    });
+
+                });
         }
 
         run(item) {
@@ -94,61 +149,50 @@ if($step <= 0) $step = 1;
 
             if(item.method == "get") {
 
-                $.get({
-                    url: item.url
-                }).done(function (data) {
+                if(item.url != null) {
 
-                    $.post(
-                        "/tools/realty/ajax/run.tasks.php",
-                        {
-                            step: item.step,
-                            code: item.code,
-                            data: JSON.stringify(data)
-                        },
-                        function(result){
+                    $.get({
+                        url: item.url
+                    }).done(function (data) {
 
-                            var taskDiv = _this.block.find("#task-" + item.code);
-                            item.done = true;
+                        _this.requestProcessData(item, data);
 
-                            if(result.success) {
+                    }).fail(function (jqXHR, textStatus, errorThrown) {
 
-                                taskDiv.find('.badge').removeClass("bg-secondary").addClass("bg-success");
-                                taskDiv.find('.spinner').remove();
+                        var taskDiv = _this.block.find("#task-" + item.code);
+                        item.done = true;
 
-                            } else {
+                        taskDiv.find('.badge').removeClass("bg-secondary").addClass("bg-danger");
+                        taskDiv.find('.spinner').remove();
 
-                                taskDiv.find('.badge').removeClass("bg-secondary").addClass("bg-danger");
-                                taskDiv.find('.spinner').remove();
-                                taskDiv.find('.result').removeClass("visually-hidden").html(result.errors.join("<br />"));
-                            }
+                        _this.sleep(1000 * 10).then(function () {
 
-                            _this.sleep(500).then(function() {
-
-                                _this.taskRunned.value = false;
-                            });
+                            _this.taskRunned.value = false;
                         });
-
-                }).fail(function (jqXHR, textStatus, errorThrown) {
-
-                    var taskDiv = _this.block.find("#task-" + item.code);
-                    item.done = true;
-
-                    taskDiv.find('.badge').removeClass("bg-secondary").addClass("bg-danger");
-                    taskDiv.find('.spinner').remove();
-
-                    _this.sleep(200).then(function() {
-
-                        _this.taskRunned.value = false;
                     });
-                });
 
+                } else {
+
+                    _this.requestProcessData(item, null);
+                }
             }
+        }
+
+        continue() {
+
+            this.taskRunned.value = false;
+            this.runTasks();
         }
 
         beforeRun(item) {
 
-            const itemHtml = '<div id="task-' + item.code + '" class="mb-2"><div class="clearfix"><div class="badge bg-secondary p-2">' + item.name + '</div><div class="spinner spinner-border float-end" role="status"><span class="visually-hidden">Loading...</span></div></div><div class="result visually-hidden p-4" style="font-size: 80%;"></div></div>';
-            this.block.append(itemHtml);
+            var taskDiv = this.block.find("#task-" + item.code);
+
+            if(taskDiv.length <= 0) {
+
+                const itemHtml = '<div id="task-' + item.code + '" class="mb-2"><div class="clearfix"><div class="badge bg-secondary p-2">' + item.name + ' [' + this.numberItem + '/' + this.tasks.length + ']</div><div class="spinner spinner-border float-end" role="status"><span class="visually-hidden">Loading...</span></div></div><div class="result visually-hidden p-4" style="font-size: 80%;"></div></div>';
+                this.block.append(itemHtml);
+            }
         }
 
         sleep(ms) {
@@ -156,11 +200,35 @@ if($step <= 0) $step = 1;
         }
     }
 
+    const workspace = new WorkspaceImportRealty('.workspace-import-realty');
+
     $(document).ready(function () {
-        const workspace = new WorkspaceImportRealty('.workspace-import-realty');
+
         workspace.execute();
+
+        $(".btn-continue").click(function () {
+
+            workspace.continue();
+            return false;
+        });
     });
 </script>
 <?php
+} else {
+?>
+<div><a href="/tools/realty/import.regions.php?step=1" class="btn btn-success m-2" target="_blank">Загрузить регионы</a></div>
+<div><a href="/tools/realty/import.regions.php?step=2" class="btn btn-success m-2"  target="_blank">Загрузить города</a></div>
+<div><a href="/tools/realty/import.regions.php?step=3" class="btn btn-success m-2"  target="_blank">Загрузить объекты</a></div>
+<div><a href="/tools/realty/import.regions.php?step=4" class="btn btn-success m-2"  target="_blank">Загрузить статистику продаж</a></div>
+<div><a href="/tools/realty/import.regions.php?step=5" class="btn btn-success m-2"  target="_blank">Загрузить застройщиков</a></div>
+<div><a href="/tools/realty/import.regions.php?step=6" class="btn btn-success m-2"  target="_blank">Загрузка фото объектов</a></div>
+<div><a href="/tools/realty/import.regions.php?step=7" class="btn btn-success m-2"  target="_blank">Загрузка квартир</a></div>
+
+<div><a href="/tools/realty/stats/stat.regions.php" class="btn btn-success m-2"  target="_blank">Пересчет статистики по городам</a></div>
+<div><a href="/tools/realty/import.regions.php?step=8" class="btn btn-success m-2"  target="_blank">Пересчет сравнений</a></div>
+<div><a href="/realty/stats/?recalc=Y" class="btn btn-success m-2"  target="_blank">Пересчет "запасов" недвижимости</a></div>
+<?php
+}
+
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");
 ?>

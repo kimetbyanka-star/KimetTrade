@@ -31,6 +31,7 @@ $lastDatetime = null;
 $pathToFile = $_SERVER["DOCUMENT_ROOT"].'/data/exmo/history/60frames/'.$ticker->getCode().'.'.$periodCode.'.json';
 $history = \Kimet\Trade\Data\Exmo\CandlesChart::fromFile($pathToFile);
 $history->recalcExtremums(15);
+$history->calculateImportantPoints();
 
 $cnt = count($history) - 500;
 $data = [];
@@ -50,7 +51,7 @@ foreach($history as $candle) {
         'y' => $candle->getValue(),
     ];
 
-    if($candle->getExtremum() !== 0) {
+    if($candle->getExtremum() !== 0/* && (!in_array($periodCode, ["M15", "M30"]) || $candle->getImportant())*/) {
 
         $point['marker'] = [
             'enabled' => true,
@@ -61,6 +62,62 @@ foreach($history as $candle) {
     }
 
     $data[0][] = $point;
+}
+
+if($candle) {
+
+    $name = ($ticker->getShortname() ? $ticker->getShortname()->getValue() : $ticker->getName());
+
+    $actualIndicators[] = [
+        'code' => $ticker->getCode(),
+        'name' => "Цена",
+        'description' => "",
+        'value' => $candle->getValue(),
+    ];
+}
+
+/* exmo_neuronet_dmm */
+
+$indicator = \Kimet\Trade\Indicators\CoreIndicator::getInstance("exmo_neuronet_dmm");
+$indicator->initIndicatorVariant(111845);
+
+if($indicator->initializedIndicatorVariant()) {
+
+    $name = $indicator->getIndicatorVariant()->getButtonTitle()->getValue() ? $indicator->getIndicatorVariant()->getButtonTitle()->getValue() : $indicator->getIndicatorVariant()->getName();
+
+    $actualIndicators[] = [
+        'code' => $indicator->getIndicator()->getCode(),
+        'name' => $name,
+        'description' => $indicator->getIndicator()->getPreviewText(),
+        'value' => $indicator->getActualRate()
+    ];
+
+    $actions["subscription"][] = [
+        'type' => "indicator",
+        'variants' => [$indicator->getIndicatorVariant()->getId()]
+    ];
+}
+
+/* direction */
+
+$indicator = \Kimet\Trade\Indicators\CoreIndicator::getInstance("exmo_direction");
+$indicator->initIndicatorVariantByParams($code, ['PERIOD' => $periodCode, 'CANDLES' => 15]);
+
+if($indicator->initializedIndicatorVariant()) {
+
+    $name = $indicator->getIndicatorVariant()->getButtonTitle()->getValue() ? $indicator->getIndicatorVariant()->getButtonTitle()->getValue() : $indicator->getIndicatorVariant()->getName();
+
+    $actualIndicators[] = [
+        'code' => $indicator->getIndicator()->getCode(),
+        'name' => $name,
+        'description' => $indicator->getIndicator()->getPreviewText(),
+        'value' => $indicator->getActualRate()
+    ];
+
+    $actions["subscription"][] = [
+        'type' => "indicator",
+        'variants' => [$indicator->getIndicatorVariant()->getId()]
+    ];
 }
 
 /* minimum */
@@ -76,7 +133,7 @@ if($indicator->initializedIndicatorVariant()) {
         'code' => $indicator->getIndicator()->getCode(),
         'name' => $name,
         'description' => $indicator->getIndicator()->getPreviewText(),
-        'value' => $indicator->getActualRate()
+        'value' => sprintf("%.2f", $indicator->getActualRate())
     ];
 
     $actions["subscription"][] = [
@@ -129,7 +186,7 @@ if($indicator->initializedIndicatorVariant()) {
         'code' => $indicator->getIndicator()->getCode(),
         'name' => $name,
         'description' => $indicator->getIndicator()->getPreviewText(),
-        'value' => $indicator->getActualRate()
+        'value' => sprintf("%.2f", $indicator->getActualRate())
     ];
 
     $actions["subscription"][] = [
@@ -167,13 +224,13 @@ if($indicator->initializedIndicatorVariant()) {
 
         $dateStart->add($step);
     }
-
-    $return = [
-        'series' => $data,
-        'acrtualIndicators' => $actualIndicators,
-        'actionsRequest' => base64_encode(json_encode($actions))
-    ];
 }
+
+$return = [
+    'series' => $data,
+    'acrtualIndicators' => $actualIndicators,
+    'actionsRequest' => base64_encode(json_encode($actions))
+];
 
 ?>
 <?=json_encode($return)?>

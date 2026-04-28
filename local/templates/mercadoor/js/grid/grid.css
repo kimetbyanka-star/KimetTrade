@@ -3,6 +3,13 @@
     overflow: auto;
 }
 
+.grid-header-cell {
+}
+
+.grid-header-cell-period {
+    padding-right: 30px!important;
+}
+
 .grid-wrapper {
     /*overflow: hidden;*/
     background: white;
@@ -37,6 +44,10 @@
     flex: 1;
     padding: 12px 16px;
     word-break: break-word;
+}
+
+.grid-cell.highlight {
+    background: #FFF5F5;
 }
 
 .grid-cell.full-width {

@@ -212,14 +212,15 @@ if($code) {
                                 yAxis: [
                                     {
                                         labels: {
-                                            format: '{value}'
+                                            format: '{value}',
+                                            enabled: false
                                         },
                                         title: {
                                             text: 'Индикаторы',
                                         },
-                                        opposite: true/*,
-                                        min: -10,
-                                        max: 10*/
+                                        opposite: true,
+                                        min: 0,
+                                        max: 1,
                                     }, {
                                         labels: {
                                             format: '{value}'
@@ -228,6 +229,14 @@ if($code) {
                                             text: 'Котировки',
                                         },
                                         opposite: false
+                                    }, {
+                                        labels: {
+                                            format: '{value}'
+                                        },
+                                        title: {
+                                            text: 'ИИФ',
+                                        },
+                                        opposite: true
                                     }
                                 ],
                                 tooltip: {
@@ -258,7 +267,7 @@ if($code) {
                                     {
                                         name: 'Индекс информационного фона',
                                         type: 'spline',
-                                        yAxis: 0,
+                                        yAxis: 2,
                                         data: data.series[1],
                                         marker: {
                                             enabled: false

@@ -3,10 +3,31 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 
 use Kimet\Trade\Application;
 use Kimet\Trade\Entities\Content\RealtyObjectsStatTable;
+use Kimet\Trade\Entities\Content\RealtyObjectsPhotosTable;
+use \Bitrix\Main\Page\Asset;
+
+Asset::getInstance()->addJs("/realty/sales/workspace.js");
+
+Asset::getInstance()->addJs("/local/templates/mercadoor/assets/libs/swiper/swiper-bundle.min.js");
+Asset::getInstance()->addCss("/local/templates/mercadoor/assets/libs/swiper/swiper-bundle.min.css");
+
+Asset::getInstance()->addJs("/local/templates/mercadoor/js/zoneslider.js");
+
+Asset::getInstance()->addCss("/local/templates/mercadoor/assets/libs/lightgallery/css/lightgallery-bundle.css");
+//Asset::getInstance()->addJs("/local/templates/mercadoor/assets/libs/lightgallery/lightgallery.umd.js");
+Asset::getInstance()->addJs("/local/templates/mercadoor/assets/libs/lightgallery/lightgallery.min.js");
+
+Asset::getInstance()->addJs("/local/templates/mercadoor/assets/libs/lightgallery/plugins/thumbnail/lg-thumbnail.min.js");
 
 if($APPLICATION->GetCurDir() == "/realty/sales/") {
     LocalRedirect("/realty/sales/moskva-gorod/moskva/");
     die();
+}
+
+$isAjax = false;
+if(!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
+    $isAjax = true;
+    $APPLICATION->RestartBuffer();
 }
 
 $region = trim($_REQUEST["region"]);
@@ -22,7 +43,7 @@ $cityObject = null;
 if($region) {
 
     $regionObject = $entity::getList([
-        "select" => ["*", "UF_IS_CITY", "UF_STATS"],
+        "select" => ["*", "UF_IS_CITY", "UF_STATS", "UF_PREV_STATS", 'UF_R_NAME'],
         "filter" => [
             "IBLOCK_ID" => $iblockId,
             "CODE" => $region
@@ -37,7 +58,7 @@ if($regionObject->getUfIsCity()) {
 } else if($city) {
 
     $cityObject = $entity::getList([
-        "select" => ["*", "UF_IS_CITY", "UF_STATS"],
+        "select" => ["*", "UF_IS_CITY", "UF_STATS", "UF_PREV_STATS", 'UF_R_NAME'],
         "filter" => [
             "IBLOCK_ID" => $iblockId,
             "CODE" => $city
@@ -48,12 +69,13 @@ if($regionObject->getUfIsCity()) {
 if($regionObject && $cityObject) {
 
     $arTitles = [];
-    /*if(!$regionObject->getUfIsCity()) $arTitles = [$regionObject->getName(), $cityObject->getName()];
-    else */$arTitles[] = "г. ". $cityObject->getName();
 
-    $APPLICATION->SetTitle("Статистика продаж новостроек в ".implode(", ", $arTitles));
-    $APPLICATION->SetPageProperty("description", "Анализ недвижимости. Статистика продаж новостроек в ".implode(", ", $arTitles).".");
-    $APPLICATION->SetPageProperty("keywords", implode(", ", $arTitles).", статистика, недвижимость, анализ");
+    /*if(!$regionObject->getUfIsCity()) $arTitles = [$regionObject->getName(), $cityObject->getName()];
+    else */
+    if($cityObject->get("UF_R_NAME")) $arTitles[] = $cityObject->get("UF_R_NAME");
+    else $arTitles[] = $cityObject->getName();
+
+    if(!$USER->IsAdmin()) \Kimet\Trade\Repository\Realty\ViewsRepository::touch($cityObject->getId());
 
     $regionObjects = $entity::getList([
         "select" => ["*", "UF_URL", "UF_IS_CITY"],
@@ -76,54 +98,150 @@ if($regionObject && $cityObject) {
     ])->fetchCollection();
 
 ?>
-        <div class="row row-cols-auto">
-            <div class="col">
-                <div class="dropdown">
-                    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                        <?=$regionObject->getName()?>
-                    </button>
-                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1" style="max-height:200px; overflow-y:auto;">
-                        <?php foreach ($regionObjects as $item) {
+<?php
+$ids = [];
+$nav = new \Bitrix\Main\UI\PageNavigation("nav");
+$nav->allowAllRecords(false)
+        ->setPageSize(50)
+        ->initFromUri();
+$realtyObjects = \Bitrix\Iblock\Elements\ElementRealtyObjectsTable::getList([
+        'select' => ['ID', 'CODE', 'NAME', 'PREVIEW_PICTURE', 'XML_ID', 'IBLOCK_SECTION_ID', 'AVG_PRICE', 'SQUARE_LIVING', 'SHORT_ADDR', 'DATE_READY', 'INVEST_MERGE', 'IPOTEKA_MERGE', 'DEVELOPER.ELEMENT'],
+        'filter' => [
+                'STATUS.VALUE' => 2056,
+                'IBLOCK_SECTION_ID' => $cityObject->getId()
+        ],
+        "order" => ["SORT" => "ASC"],
+        "count_total" => true,
+        "offset" => $nav->getOffset(),
+        "limit" => $nav->getLimit()
+]);
+$nav->setRecordCount($realtyObjects->getCount());
+$realtyObjectsCollection = $realtyObjects->fetchCollection();
+foreach($realtyObjectsCollection as $realtyObject) $ids[] = $realtyObject->getId();
 
-                            if($item->getId() == $regionObject->getId()) continue;
+$stats = [];
+$prevStats = [];
+//\COption::SetOptionString("kimet",  "prev_start_stat_date", "28.02.2026");
+$startStatDate = \COption::GetOptionString("kimet",  "start_stat_date", "");
+$prevStartStatDate = \COption::GetOptionString("kimet",  "prev_start_stat_date", "");
+if(empty($startStatDate)) {
 
-                            ?>
-                        <li><a class="dropdown-item" href="<?=$item->getUfUrl()?>"><?=$item->getName()?></a></li>
-                        <?php } ?>
-                    </ul>
-                </div>
-            </div>
-            <?php if(count($cityObjects) > 0) { ?>
-            <div class="col">
-                <div class="dropdown">
-                    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                        <?=$cityObject->getName()?>
-                    </button>
-                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1" style="max-height:200px; overflow-y:auto;">
-                        <?php foreach ($cityObjects as $item) {
+    $startStat = RealtyObjectsStatTable::getList([
+            "select" => ["UF_DATE"],
+            "filter" => ["UF_BLOCK" => "sales"],
+            "order" => ["UF_DATE" => "DESC"],
+            "limit" => 1
+    ])->fetchObject();
+    if($startStatDate = $startStat->getUfDate()->format("d.m.Y"))
+        \COption::SetOptionString("kimet",  "start_stat_date", $startStatDate);
+}
 
-                            if($item->getId() == $cityObject->getId()) continue;
+if($startStatDate) {
 
-                            ?>
+    $statObjects = RealtyObjectsStatTable::getList([
+            "filter" => ["UF_DATE" => $startStatDate, "UF_BLOCK" => "sales", "UF_OBJECT" => $ids],
+    ])->fetchCollection();
+    foreach ($statObjects as $statObject) {
+
+        $stats[$statObject->getUfObject()][$statObject->getUfParam()] = $statObject->getUfValue();
+    }
+
+    $statObjects = RealtyObjectsStatTable::getList([
+            "filter" => ["UF_DATE" => $prevStartStatDate, "UF_BLOCK" => "sales", "UF_OBJECT" => $ids]
+    ])->fetchCollection();
+    foreach ($statObjects as $statObject) {
+
+        $prevStats[$statObject->getUfObject()][$statObject->getUfParam()] = $statObject->getUfValue();
+    }
+}
+
+/*$totalApartmentsAggRealised = 0;
+foreach($realtyObjectsCollection as $realtyObject) {
+
+    $stat = $stats[$realtyObject->getId()];
+    $prevStat = $prevStats[$realtyObject->getId()];
+    if($stat["apartmentsAggRealised"] - $prevStat["apartmentsAggRealised"]) $totalApartmentsAggRealised += ($stat["apartmentsAggRealised"] - $prevStat["apartmentsAggRealised"]);
+}*/
+
+// $ids
+$photosByObjects = [];
+$photosCollection = RealtyObjectsPhotosTable::getList([
+        "filter" => ["UF_OBJECT_ID" => $ids]
+])->fetchCollection();
+foreach($photosCollection as $photo) {
+
+    $photosByObjects[$photo->getUfObjectId()][] = $photo;
+}
+
+$arStats = json_decode($cityObject->getUfStats(), true);
+$arPrevStats = json_decode($cityObject->getUfPrevStats(), true);
+
+$APPLICATION->SetTitle("Квартиры новостройки ".implode(", ", $arTitles).". Цены, динамика рынка, анализ продаж.".($nav->getCurrentPage() > 1 ? " Страница ".$nav->getCurrentPage()."." : ""));
+$APPLICATION->SetPageProperty("h1", "Новостройки ".implode(", ", $arTitles));
+$APPLICATION->SetPageProperty("keywords", "статистика продаж новостроек, новостройки ".implode(", ", $arTitles).", рынок недвижимости ".implode(", ", $arTitles).", цены на квартиры в новостройках, аналитика новостроек, процент проданных квартир, динамика продаж ЖК, средняя цена квадратного метра, рейтинг ЖК ".implode(", ", $arTitles).", данные по новостройкам, ЖК ".implode(", ", $arTitles)." ".date("Y"));
+$APPLICATION->SetPageProperty("description", "Актуальная статистика продаж новостроек ".implode(", ", $arTitles).": средняя цена ".number_format($arStats["avgPrice"], 0, '.', ' ')." руб., % проданных квартир - ".$arStats["apartmentsAggPerc"]."%, данные по ".Application::plural($arStats["cntObjects"], ['дому', 'домам', 'домам'], true)." и динамика по каждому ЖК. Подробный анализ рынка.".($nav->getCurrentPage() > 1 ? " Страница ".$nav->getCurrentPage()."." : ""));
+
+?>
+        <?php if(!$isAjax) { ?>
+        <div class="workspace-realty">
+            <div class="d-flex justify-content-between">
+            <div class="row row-cols-auto">
+                <div class="col" style="margin-bottom: 4px;">
+                    <div class="dropdown">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                            <?=$regionObject->getName()?>
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1" style="max-height:200px; overflow-y:auto;">
+                            <?php foreach ($regionObjects as $item) {
+
+                                if($item->getId() == $regionObject->getId()) continue;
+
+                                ?>
                             <li><a class="dropdown-item" href="<?=$item->getUfUrl()?>"><?=$item->getName()?></a></li>
-                        <?php } ?>
-                    </ul>
+                            <?php } ?>
+                        </ul>
+                    </div>
                 </div>
+                <?php if(count($cityObjects) > 0) { ?>
+                <div class="col">
+                    <div class="dropdown">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                            <?=$cityObject->getName()?>
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1" style="max-height:200px; overflow-y:auto;">
+                            <?php foreach ($cityObjects as $item) {
+
+                                if($item->getId() == $cityObject->getId()) continue;
+
+                                ?>
+                                <li><a class="dropdown-item" href="<?=$item->getUfUrl()?>"><?=$item->getName()?></a></li>
+                            <?php } ?>
+                        </ul>
+                    </div>
+                </div>
+                <?php } ?>
             </div>
-            <?php } ?>
+            <div class="d-flex">
+                <div style="margin-right: 12px; line-height: 15px; font-size: 0.9rem;"><small>Просмотры<br>за месяц</small></div>
+                <div style="padding-top: 3px;"><span class="btn btn-sm btn-outline-secondary mb-3" target="_blank"><?=\Kimet\Trade\Repository\Realty\ViewsRepository::views($cityObject->getId());?></span></div>
+            </div>
         </div>
-        <?php
-        $arStats = json_decode($cityObject->getUfStats(), true);
-        ?>
-        <div class="container p-0 mt-4 mb-4">
+            <div class="container p-0 mt-2 mb-3">
             <div class="row gy-4">
                 <div class="col-12 col-md-4">
-                    <div class="card widget-card border-light shadow-sm bg-light">
+                    <div class="card widget-card border-light bg-light">
                         <div class="card-body p-4">
                             <div class="row">
                                 <div class="col-8">
-                                    <h5 class="card-title widget-card-title mb-3 rounded">В продаже</h5>
-                                    <h4 class="card-subtitle text-body-secondary m-0"><?=$arStats["cntObjects"]?> домов</h4>
+                                    <h5 class="card-title widget-card-title mb-3">В продаже</h5>
+                                    <h4 class="card-subtitle text-body-secondary m-0">
+                                        <?php
+                                        $rate = 0;
+                                        if($arStats["cntObjects"] > 0) $rate = (1 - $arPrevStats["cntObjects"] / $arStats["cntObjects"]) * 100; ?>
+                                        <?php if($arPrevStats && $rate != 0) { ?>
+                                        <?=$arStats["cntObjects"]?><sup class="text-success"><?=sprintf("%+.1f", $rate)?>%</sup>
+                                        <?php } else { ?><?=$arStats["cntObjects"]?><?php } ?>
+                                    домов</h4>
                                 </div>
                                 <div class="col-4">
                                     <div class="d-flex justify-content-end">
@@ -150,12 +268,20 @@ if($regionObject && $cityObject) {
                     </div>
                 </div>
                 <div class="col-12 col-md-4">
-                    <div class="card widget-card border-light shadow-sm bg-light">
+                    <div class="card widget-card border-light bg-light">
                         <div class="card-body p-4">
                             <div class="row">
                                 <div class="col-8">
-                                    <h5 class="card-title widget-card-title mb-3 rounded">Средняя цена</h5>
-                                    <h4 class="card-subtitle text-body-secondary m-0"><?=number_format($arStats["avgPrice"], 0, '.', ' ')?> руб.</h4>
+                                    <h5 class="card-title widget-card-title mb-3">Средняя цена</h5>
+                                    <h4 class="card-subtitle text-body-secondary m-0">
+                                    <?php
+                                    $rate = 0;
+                                    if($arStats["avgPrice"] > 0) $rate = (1 - $arPrevStats["avgPrice"] / $arStats["avgPrice"]) * 100;
+                                    ?>
+                                    <?php if($arPrevStats && $rate != 0) { ?>
+                                        <?=number_format($arStats["avgPrice"], 0, '.', ' ')?><sup class="text-success">&nbsp;<?=sprintf("%+.1f", $rate)?>%</sup>
+                                    <?php } else { ?><?=number_format($arStats["avgPrice"], 0, '.', ' ')?><?php } ?>
+                                        &#8381;</h4>
                                 </div>
                                 <div class="col-4">
                                     <div class="d-flex justify-content-end">
@@ -172,7 +298,14 @@ if($regionObject && $cityObject) {
                                             <i class="bi bi-arrow-right-short bsb-rotate-n45"></i>
                                         </span>
                                         <div>
-                                            <p class="fs-7 mb-0"><?=number_format($arStats["apartmentsAggRealised"], 0, ',', ' ')?></p>
+                                            <?php
+                                            $totalApartmentsAggRealised = ($arStats["apartmentsAggRealised"] - $arPrevStats["apartmentsAggRealised"]);
+                                            ?>
+                                            <p class="fs-7 mb-0"><?=number_format($arStats["apartmentsAggRealised"], 0, ',', ' ')?>
+                                                <?php if($totalApartmentsAggRealised > 0) { ?>
+                                                <sup class="text-success">&nbsp;+<?=number_format($totalApartmentsAggRealised, 0, ',', ' ')?></sup>
+                                                <?php } ?>
+                                            </p>
                                             <p class="fs-7 mb-0 text-secondary">проданных квартир</p>
                                         </div>
                                     </div>
@@ -182,11 +315,11 @@ if($regionObject && $cityObject) {
                     </div>
                 </div>
                 <div class="col-12 col-md-4">
-                    <div class="card widget-card border-light shadow-sm bg-light">
+                    <div class="card widget-card border-light bg-light">
                         <div class="card-body p-4">
                             <div class="row">
                                 <div class="col-8">
-                                    <h5 class="card-title widget-card-title mb-3 rounded">Уже продано</h5>
+                                    <h5 class="card-title widget-card-title mb-3">Уже продано</h5>
                                     <h4 class="card-subtitle text-body-secondary m-0"><?=$arStats["apartmentsAggPerc"]?>%</h4>
                                 </div>
                                 <div class="col-4">
@@ -215,86 +348,123 @@ if($regionObject && $cityObject) {
                 </div>
             </div>
         </div>
+            <div class="realty-objects">
+        <?php } ?>
         <?php
-        $ids = [];
-        $realtyObjects = \Bitrix\Iblock\Elements\ElementRealtyObjectsTable::getList([
-                'select' => ['ID', 'CODE', 'NAME', 'PREVIEW_PICTURE', 'XML_ID', 'IBLOCK_SECTION_ID', 'AVG_PRICE', 'SQUARE_LIVING', 'SHORT_ADDR', 'DATE_READY', 'INVEST_MERGE'],
-                'filter' => [
-                    'STATUS.VALUE' => 2056,
-                    'IBLOCK_SECTION_ID' => $cityObject->getId()
-                ]
-        ])->fetchCollection();
-        foreach($realtyObjects as $realtyObject) $ids[] = $realtyObject->getId();
-
-        $stats = [];
-        if($startStat = RealtyObjectsStatTable::getList([
-                "select" => ["UF_DATE"],
-                "filter" => ["UF_BLOCK" => "sales"],
-                "order" => ["UF_DATE" => "DESC"],
-                "limit" => 1
-        ])->fetchObject()) {
-
-            $statObjects = RealtyObjectsStatTable::getList([
-                    "filter" => ["UF_DATE" => $startStat->getUfDate(), "UF_BLOCK" => "sales"]
-            ])->fetchCollection();
-            foreach ($statObjects as $statObject) {
-
-                $stats[$statObject->getUfObject()][$statObject->getUfParam()] = $statObject->getUfValue();
-            }
-        }
-
-        ?>
-        <?php
-        foreach($realtyObjects as $realtyObject) {
+        foreach($realtyObjectsCollection as $realtyObject) {
 
             $stat = $stats[$realtyObject->getId()];
+            $prevStat = $prevStats[$realtyObject->getId()];
+            $photos = $photosByObjects[$realtyObject->getId()];
         ?>
-            <div class="card widget-card border-light shadow-sm mb-2">
-                <div class="card-body p-2">
+            <div class="card widget-card border-1 mb-3">
+                <div class="card-body p-3">
                     <div class="row">
-                        <div class="col-12 col-sm-5 col-md-4 col-lg-3 col-xl-2">
-                        <?php if($realtyObject->getPreviewPicture() > 0) {
+                        <div class="col-12 col-sm-5 col-md-4 col-lg-3 col-xl-3">
+                        <?php if($photos && count($photos) > 0) { ?>
+                        <div class="realty-slider-outer">
+                            <div class="realty-slider" data-id="<?=$realtyObject->getId()?>">
+                                <div class="slider-with-zones">
+                                    <!-- Swiper -->
+                                    <div class="swiper">
+                                        <div class="swiper-wrapper">
+                            <?php
+                            $cnt = 0;
+                            foreach ($photos as $photo) {
+
+                                if($cnt > 4) break;
+                                $renderImage = CFile::ResizeImageGet($photo->getUfFile(), Array("width" => 400, "height" => 300), BX_RESIZE_IMAGE_PROPORTIONAL_ALT);
+                                ?><div class="swiper-slide"><img src="<?=$renderImage["src"]?>" width="<?=($renderImage["width"] ? $renderImage["width"] : 400)?>" height="<?=($renderImage["height"] ? $renderImage["height"] : 300)?>" alt="<?=$realtyObject->getName()?>"></div><?php
+                                $cnt++;
+                            }
+
+                            if($realtyObject->getPreviewPicture() > 0) {
+
+                                $renderImage = CFile::ResizeImageGet($realtyObject->getPreviewPicture(), Array("width" => 400, "height" => 300), BX_RESIZE_IMAGE_PROPORTIONAL_ALT);
+                                $cnt++;
+                                ?>
+                                <div class="swiper-slide"><img src="<?=$renderImage["src"]?>" width="<?=($renderImage["width"] ? $renderImage["width"] : 400)?>" height="<?=($renderImage["height"] ? $renderImage["height"] : 300)?>" alt="<?=$realtyObject->getName()?>"></div>
+                                <?php
+                            }
+
+                            ?>
+                                        </div>
+                                        <!-- Счетчик -->
+                                        <div class="slider-counter">
+                                            <span class="slider-current-slide">1</span> / <span calss="slider-total-slides"><?=$cnt?></span>
+                                        </div>
+                                    </div>
+                                    <!-- Зоны для наведения (полоски) -->
+                                    <div class="slider-hover-zones"></div>
+                                </div>
+
+                                <!-- Индикаторы -->
+                                <div class="slider-custom-dots"></div>
+                            </div>
+                            <div class="slider-gallery-link p-2 pb-0 text-center"><button class="btn btn-sm btn-outline-secondary">Весь процесс строительства</button></div>
+                        </div>
+                        <?php } else if($realtyObject->getPreviewPicture() > 0) {
 
                             $renderImage = CFile::ResizeImageGet($realtyObject->getPreviewPicture(), Array("width" => 400, "height" => 300), BX_RESIZE_IMAGE_PROPORTIONAL_ALT);
 
                             ?>
-                            <img src="<?=$renderImage["src"]?>" class="img-fluid" alt="<?=$realtyObject->getName()?>">
+                            <img src="<?=$renderImage["src"]?>" width="<?=($renderImage["width"] ? $renderImage["width"] : 400)?>" height="<?=($renderImage["height"] ? $renderImage["height"] : 300)?>" class="img-fluid rounded" alt="<?=$realtyObject->getName()?>">
                         <?php } ?>
                         </div>
-                        <div class="col-12 col-sm-7 col-md-8 col-lg-9 col-xl-10">
-                            <h5 class="card-title rounded mt-0"><?=$realtyObject->getName()?></h5>
-                            <p class="card-text">
+                        <div class="col-12 col-sm-7 col-md-8 col-lg-9 col-xl-9">
+                            <div class="row mb-3 mt-3 mt-sm-0">
+                                <div class="col-auto mt-1">
+                                    <h5 class="card-title border-0 mt-0 mb-0 pb-0"><?php if(false) { ?>#<?=$realtyObject->getId()?>, <?php } ?><?=$realtyObject->getName()?></h5>
+                                    <?php if($realtyObject->getShortAddr()->getValue()) { ?>
+                                    <div class="card-address mb-2 text-secondary"><small><?=$realtyObject->getShortAddr()->getValue()?></small></div>
+                                    <?php } ?>
+                                    <button class="btn btn-sm btn-outline-success mb-2 ajax-map" data-ajax-url="/realty/sales/ajax/map.php?ID=<?=$realtyObject->getId()?>" data-bs-toggle="modal" data-bs-target="#mapModal"><i class="bi bi-geo-alt-fill"></i> На карте</button>
+                                    <?php if($USER->IsAdmin()) { ?>
+                                        <button class="btn btn-sm btn-outline-secondary mb-2">Квартиры в продаже</button>
+                                    <?php } ?>
+                                </div>
+                                <div class="col-auto">
+                                    <?php if($realtyObject->getAvgPrice()->getValue()) { ?><div class="p-3 pb-1 pt-1 bg-light rounded fs-6" style="line-height: 20px"><div><small>Средняя цена,  руб.</small></div><div style="text-align: center"><strong><?=number_format($realtyObject->getAvgPrice()->getValue(), 0, '.', ' ')?></strong></div></div><?php } ?>
+                                </div>
+                                <div class="col ms-auto text-end">
+                                    <div class="developer-name"><?=$realtyObject->getDeveloper()->getElement()->getName()?></div>
+                                    <button data-ajax-url="/realty/sales/ajax/developer.php?ID=<?=$realtyObject->getDeveloper()->getElement()->getId()?>" class="btn btn-sm btn-outline-dark ajax-modal" data-bs-toggle="modal" data-bs-target="#developerModal">Контакты застройщика</button>
+                                </div>
+                            </div>
+
+                            <div class="card-text">
                                 <div class="row">
-                                    <div class="col">
-                                        <?php if($realtyObject->getShortAddr()->getValue()) { ?>
-                                            <div><strong><?=$realtyObject->getShortAddr()->getValue()?></strong></div>
-                                        <?php } ?>
+                                    <div class="col-12 col-lg-6 mb-3 mb-lg-0">
                                         <?php if($realtyObject->getDateReady()->getValue()) {
 
                                             $dateReady = new \Bitrix\Main\Type\DateTime($realtyObject->getDateReady()->getValue(), "Y-m-d");
                                             ?>
-                                            <div>Ожидаемая готовность - <strong><?=$dateReady->format("d.m.Y")?></strong></div>
+                                            <div class="card-property"><p><span>Ожидаемая готовность</span><span><strong><?=$dateReady->format("d.m.Y")?></strong></span></p></div>
                                         <?php } ?>
                                         <?php if($stat) { ?>
-                                        <div>Квартир в доме - <strong><?=$stat["apartmentsAggTotal"]?></strong> шт.</div>
-                                        <div>Квартир реализовано - <strong><?=$stat["apartmentsAggRealised"]?></strong> шт.</div>
+                                            <div class="card-property"><p><span>Квартир в доме</span><span><strong><?=$stat["apartmentsAggTotal"]?></strong>  шт.</span></p></div>
+                                            <div class="card-property"><p><span>Квартир реализовано</span><span><strong><?=$stat["apartmentsAggRealised"]?></strong><?php if($stat["apartmentsAggRealised"] - $prevStat["apartmentsAggRealised"]) { ?><sup class="text-success">&nbsp;+<?=($stat["apartmentsAggRealised"] - $prevStat["apartmentsAggRealised"])?></sup><?php } ?></strong>  шт.</span></p></div>
                                         <?php } ?>
                                         <?php if($realtyObject->getSquareLiving()->getValue()) { ?>
-                                            <div>Общая площадь - <strong><?=number_format($realtyObject->getSquareLiving()->getValue(), 0, '.', ' ')?></strong> кв. м.</div>
+                                            <div class="card-property"><p><span>Общая площадь</span><span><strong><?=number_format($realtyObject->getSquareLiving()->getValue(), 0, '.', ' ')?></strong>  кв. м.</span></p></div>
                                         <?php } ?>
                                     </div>
-                                    <div class="col">
-                                        <?php if($realtyObject->getAvgPrice()->getValue()) { ?><div class="mb-3">Средняя цена - <strong><?=number_format($realtyObject->getAvgPrice()->getValue(), 0, '.', ' ')?></strong> руб.</div><?php } ?>
+                                    <div class="col-12 col-lg-6">
                                         <?php if($realtyObject->getInvestMerge()->getValue()) { ?>
                                         <div class="row row-cols-auto">
-                                            <div class="col"><div class="badge <?=($realtyObject->getInvestMerge()->getValue() > 0 ? "bg-success" : "bg-danger")?> fs-4"><?=($realtyObject->getInvestMerge()->getValue())?> %</div></div>
-                                            <div class="col" style="line-height: 18px"><a href="https://mercadoor.ru/realty/investment/">Инвестиционная привлекательность<br />против вклада</a></div>
+                                            <div class="col"><div class="border border-1 rounded p-3 pb-2 pt-2 <?=($realtyObject->getInvestMerge()->getValue() > 0 ? "border-success text-success" : "border-danger text-danger")?> fs-6"><?=sprintf("%+d", $realtyObject->getInvestMerge()->getValue())?> %</div></div>
+                                            <div class="col" style="line-height: 18px"><a href="https://mercadoor.ru/realty/investment/">Инвестиция<br />против вклада</a></div>
                                         </div>
-                                        <div class="mt-3"><a href="https://mercadoor.ru/realty/ipoteka/">Ипотека против вклада?</a></div>
+                                        <?php } ?>
+                                        <?php if($realtyObject->getIpotekaMerge()->getValue()) { ?>
+                                        <div class="row row-cols-auto mt-2">
+                                            <div class="col"><div class="border border-1 rounded p-3 pb-2 pt-2 <?=($realtyObject->getIpotekaMerge()->getValue() > 0 ? "border-success text-success" : "border-danger text-danger")?> fs-6"><?=sprintf("%+d", $realtyObject->getIpotekaMerge()->getValue())?> %</div></div>
+                                            <div class="col" style="line-height: 18px"><a href="https://mercadoor.ru/realty/ipoteka/">Льготная ипотека 6%<br />против вклада</a></div>
+                                        </div>
                                         <?php } ?>
                                     </div>
                                 </div>
-                            </p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -302,6 +472,79 @@ if($regionObject && $cityObject) {
         <?php
         }
         ?>
+        <?php if(!$isAjax) { ?></div><?php } ?>
+        <?php
+        $APPLICATION->IncludeComponent(
+                "bitrix:main.pagenavigation",
+                "",
+                array(
+                        "NAV_OBJECT" => $nav,
+                        "SEF_MODE" => "Y",
+                        "LIST_SELECTOR" => ".realty-objects"
+                ),
+                false
+        );
+        ?>
+        <?php if($nav->getCurrentPage() == 1 && !$isAjax) { ?>
+            <br /><br /><br />
+            <p><strong>Актуальная статистика продаж новостроек <?=implode(", ", $arTitles)?></strong> — это главный инструмент для анализа рынка недвижимости, позволяющий оценить реальный спрос, динамику реализации квартир и ценовые тренды. На этой странице собраны данные по <strong><?=Application::plural($arStats["cntObjects"], ['дому', 'домам', 'домам'], true)?></strong> в различных районах города, включая ключевые показатели: среднюю цену, общую площадь объектов, количество проданных и оставшихся квартир, а также сроки ожидаемой готовности.</p>
+            <p>Согласно нашим данным, <strong>средняя цена</strong> на рынке новостроек <?=implode(", ", $arTitles)?> сегодня составляет <strong><?=number_format($arStats["avgPrice"], 0, '.', ' ')?> <?=Application::plural($arStats["avgPrice"], ['рубль', 'рубля', 'рублей'], false)?></strong>. Общая реализация достигла <strong><?=$arStats["apartmentsAggPerc"]?>%</strong> от общего числа квартир — это значит, что из <strong><?=number_format($arStats["apartmentsAggTotal"], 0, '.', ' ')?> <?=Application::plural($arStats["apartmentsAggTotal"], ['квартира', 'квартиры', 'квартир'], false)?></strong> в представленных домах уже продано <strong><?=number_format($arStats["apartmentsAggRealised"], 0, ',', ' ')?></strong>. Динамика продаж фиксируется ежемесячно, что позволяет отслеживать темпы выхода новых корпусов и интерес покупателей к конкретным жилым комплексам.</p>
+        </div>
+
+        <div id="developerModal" class="modal fade right">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" data-code="name"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="d-flex">
+                            <div class="info-icon p-2"><i class="bi bi-telephone-fill"></i></div>
+                            <div class="info-text p-2" data-code="phone"></div>
+                        </div>
+                        <div class="d-flex">
+                            <div class="info-icon p-2"><i class="bi bi-envelope-fill"></i></div>
+                            <div class="info-text p-2" data-code="email"></div>
+                        </div>
+                        <div class="d-flex">
+                            <div class="info-icon p-2"><i class="bi bi-newspaper"></i></div>
+                            <div class="info-text p-2" data-code="www"></div>
+                        </div>
+                        <div class="d-flex">
+                            <div class="info-icon p-2"><i class="bi bi-people-fill"></i></div>
+                            <div class="info-text p-2" data-code="contact"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script type="text/javascript" src="https://api-maps.yandex.ru/v3/?apikey=3cf93975-17de-480a-b410-1057666e176f&lang=ru_RU"></script>
+        <div id="mapModal" class="modal fade right wide">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Расположение объекта</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-0">
+                        <div id="objectMap" style="width: 100%; height: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+            $(document).ready(function () {
+
+                const workspace = new WorkspaceRealty('.workspace-realty');
+                workspace.init();
+
+            });
+        </script>
+
+        <?php } ?>
 <?php
     $error404 = false;
 }
@@ -319,5 +562,7 @@ if($error404) {
         true, // Показать страницу 404
     );
 }
+
+if($isAjax) die();
 
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");

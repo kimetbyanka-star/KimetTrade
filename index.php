@@ -6,6 +6,25 @@ $APPLICATION->SetPageProperty("description", "Индекс информацио�
 $APPLICATION->SetPageProperty("keywords", "ИИФ, акции, индекс, ММВБ");
 $APPLICATION->SetPageProperty("not_show_h1", "Y");
 ?>
+<?$APPLICATION->IncludeComponent(
+        "bitrix:news.line",
+        "reviews.index",
+        Array(
+                "ACTIVE_DATE_FORMAT" => "d.m.Y",
+                "CACHE_GROUPS" => "Y",
+                "CACHE_TIME" => "300",
+                "CACHE_TYPE" => "A",
+                "DETAIL_URL" => "",
+                "FIELD_CODE" => array("DETAIL_TEXT", ""),
+                "IBLOCKS" => array("15"),
+                "IBLOCK_TYPE" => "content",
+                "NEWS_COUNT" => "1",
+                "SORT_BY1" => "ACTIVE_FROM",
+                "SORT_BY2" => "SORT",
+                "SORT_ORDER1" => "DESC",
+                "SORT_ORDER2" => "ASC"
+        )
+);?>
 <div class="row">
     <div class="col-12 col-lg-8">
         <?php

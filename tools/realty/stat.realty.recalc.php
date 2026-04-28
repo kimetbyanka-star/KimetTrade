@@ -33,6 +33,13 @@ if($startStat = RealtyObjectsStatTable::getList([
     $stats = [];
     $realtyObjectBySections = [];
 
+    $startStatDate = \COption::GetOptionString("kimet",  "start_stat_date", "");
+    if($startStat->getUfDate()->format("d.m.Y") != $startStatDate) {
+
+        \COption::SetOptionString("kimet", "prev_start_stat_date", $startStatDate);
+        \COption::SetOptionString("kimet", "start_stat_date", $startStat->getUfDate()->format("d.m.Y"));
+    }
+
     $statObjects = RealtyObjectsStatTable::getList([
         "filter" => ["UF_DATE" => $startStat->getUfDate(), "UF_BLOCK" => "sales"]
     ])->fetchCollection();
@@ -42,7 +49,7 @@ if($startStat = RealtyObjectsStatTable::getList([
     }
 
     $realtyObjects = \Bitrix\Iblock\Elements\ElementRealtyObjectsTable::getList([
-        'select' => ['ID', 'CODE', 'NAME', 'XML_ID', 'IBLOCK_SECTION_ID', 'AVG_PRICE', 'SQUARE_LIVING', 'DATE_READY'],
+        'select' => ['ID', 'CODE', 'NAME', 'XML_ID', 'IBLOCK_SECTION_ID', 'AVG_PRICE', 'SQUARE_LIVING', 'DATE_READY', 'UPDATE_DATE', 'INVEST_MERGE', 'IPOTEKA_MERGE'],
         'filter' => [
             'STATUS.VALUE' => 2056,
             //'ID' => array_keys($stats)
@@ -56,6 +63,7 @@ if($startStat = RealtyObjectsStatTable::getList([
 
     $entity = \Bitrix\Iblock\Model\Section::compileEntityByIblock($iblockId);
     $cities = $entity::getList([
+        "select" => ["*", "UF_STATS", "UF_PREV_STATS"],
         "filter" => [
             "IBLOCK_ID" => $iblockId,
             "UF_IS_CITY" => true
@@ -96,7 +104,12 @@ if($startStat = RealtyObjectsStatTable::getList([
             ];
 
             $city->setUfVisible(true);
-            $city->setUfStats(json_encode($arStatData));
+
+            if($city->getUfStats() != json_encode($arStatData)) {
+
+                $city->setUfPrevStats($city->getUfStats());
+                $city->setUfStats(json_encode($arStatData));
+            }
             $city->save();
 
             $existRegionIds[$city->getIblockSectionId()][] = $city->getId();
@@ -158,11 +171,15 @@ if($startStat = RealtyObjectsStatTable::getList([
             }
         }
 
+        $updateDate = new \Bitrix\Main\Type\Date();
+
         if(count($regionRealtyObjects)) {
 
             echo $region->getName()." - ".count($regionRealtyObjects)."<br />";
 
             foreach($regionRealtyObjects as $regionRealtyObject) {
+
+                if($regionRealtyObject->getUpdateDate()->getValue() == $updateDate) continue;
 
                 $stat = $stats[$regionRealtyObject->getId()];
 
@@ -183,13 +200,38 @@ if($startStat = RealtyObjectsStatTable::getList([
                     $calculator = new \Kimet\Trade\Helpers\Realty\InvestmentRealtyAgainstDepositCalculate($enumRegion, $enumMarket, $enumType, $regionRealtyObject->getAvgPrice()->getValue(), 10, $startDate, true, $readyDate);
                     $result = $calculator->calculate();
 
+                    $saveSuccess = false;
                     if($result["finishDateRealtyPrice"] > 0) {
 
                         $rate = round((($result["finishDateRealtyPrice"] + $result["totalRentSum"]) / $result["accumulateDepositSum"] - 1) * 100, 0);
 
                         $regionRealtyObject->setInvestMerge($rate);
+                        $saveSuccess = true;
+                    }
+
+                    $annuityPayment = \Kimet\Trade\Helpers\Algoritm\LoanCalculator::calculateAnnuityPayment($regionRealtyObject->getAvgPrice()->getValue() * 0.8, 6, 12 * 10);
+                    $calculator = new \Kimet\Trade\Helpers\Realty\RealtyDepositAgainstMortgageCalculate($enumRegion, $enumMarket, $enumType, $regionRealtyObject->getAvgPrice()->getValue(), $regionRealtyObject->getAvgPrice()->getValue() * 0.2, 10, $annuityPayment, $startDate, "rent", $readyDate);
+                    $result = $calculator->calculate();
+
+                    if($result["finishDateRealtyPrice"] > 0) {
+
+                        $rate = round((($result["finishDateRealtyPrice"] + $result["totalRentSum"] - $result["totalMortgagePrice"]) / $result["accumulateDepositSum"] - 1) * 100, 0);
+                        /*echo "<pre>";
+                        print_r($result);
+                        echo "</pre>";
+                        var_dump($rate);
+                        exit;*/
+
+                        $regionRealtyObject->setIpotekaMerge($rate);
+                        $saveSuccess = true;
+                    }
+
+                    if($saveSuccess) {
+
+                        $regionRealtyObject->setUpdateDate($updateDate);
                         $regionRealtyObject->save();
                     }
+
                 }
             }
         }

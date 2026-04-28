@@ -15,6 +15,7 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.ph
 $tickers = \Bitrix\Iblock\Elements\ElementTickersTable::getList([
     'select' => ['ID', 'CODE', 'NAME', 'PERIODS.ITEM'],
     'filter' => ['ACTIVE' => 'Y', 'IBLOCK_SECTION_ID' => 9, 'VISIBLE.ITEM.XML_ID' => 'Y', 'PERIODS.ITEM.XML_ID' => $PERIOD],
+    'order' => ['SORT' => 'ASC']
 ])->fetchCollection();
 
 $encoders = [new JsonEncoder()];
@@ -25,7 +26,10 @@ $serializer = new Serializer($normalizers, $encoders);
 
 $connector = new \Kimet\Trade\Connectors\ExmoHttpConnector();
 $pathHistory = $_SERVER["DOCUMENT_ROOT"].'/data/exmo/history/60frames/';
+$pathPoints = $_SERVER["DOCUMENT_ROOT"].'/data/exmo/points/';
+$pathGrids = $_SERVER["DOCUMENT_ROOT"].'/data/exmo/grids/';
 
+$grid = new \Kimet\Trade\Data\Exmo\CandlesGrid();
 foreach($tickers as $ticker) {
 
     $periods = $ticker->getPeriods();
@@ -56,7 +60,53 @@ foreach($tickers as $ticker) {
         echo $startTime."<br />";
         echo date('Y-m-d H:i:s', $startTime) . ' - ' . date('Y-m-d H:i:s', $endTime) . ' ' . $ticker->getCode() . ' ' . $periodCode . '<br />';
 
-        $data = $connector->getCandles($ticker->getCode(), $exmoPeriod, $startTime, $endTime);
-        if(count($data) > 0) file_put_contents($pathHistory . $ticker->getCode(). '.' . $periodCode . '.json', $serializer->serialize($data, 'json'));
+        $data = $connector->getWideCandles($ticker->getCode(), $exmoPeriod, $startTime, $endTime);
+
+        if(count($data) > 0) {
+
+            file_put_contents($pathHistory . $ticker->getCode(). '.' . $periodCode . '.json', $serializer->serialize($data, 'json'));
+
+            $importantPoints = [];
+            $filePoints = $pathPoints . $ticker->getCode(). '.' . $periodCode . '.json';
+            if(file_exists($filePoints)) $importantPoints = json_decode(file_get_contents($filePoints), true);
+
+            $data->recalcExtremums(15);
+            $data->calculateImportantPoints();
+
+            /*if($ticker->getCode() == "SHIB_USDT") {
+
+                foreach($data as $candle) {
+
+                    if($candle->getExtremum() !== 0 && $candle->getImportant()) {
+                        echo $candle->getTimestamp()." - ".date("d.m.Y H:i:s", $candle->getTimestamp())."\n";
+                    }
+                }
+
+                exit;
+            }*/
+
+            $bUpdate = false;
+            $updateImportantPoints = $serializer->normalize($data->getImportantPoints());
+            $timestamps = array_column($importantPoints, "t");
+
+            foreach($updateImportantPoints as $point) {
+
+                if(!in_array($point["t"], $timestamps)) {
+
+                    $importantPoints[] = $point;
+                    $bUpdate = true;
+                }
+            }
+
+            if($bUpdate) file_put_contents($filePoints, json_encode($importantPoints));
+
+            $gridItem = $data->get2Points($data->count() - 2);
+            $gridItem->setTickerCode($ticker->getCode());
+
+            $grid->add($gridItem);
+        }
     }
 }
+
+$fileGrids = $pathGrids . 'index.' . $PERIOD . '.json';
+$grid->toFile($fileGrids);

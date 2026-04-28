@@ -34,6 +34,7 @@ while($ticker = $tickers->fetchObject()) {
             $indicatorVariant->setUpdatePeriod($timeRefresh[0]);
             $indicatorVariant->setUpdatePeriodMinutes($timeRefresh[1]);
             $indicatorVariant->setUpdatedDatatime(new \Bitrix\Main\Type\DateTime());
+            $indicatorVariant->setButtonTitle("Направление");
             $result = $indicatorVariant->save();
             $errors = $result->getErrors();
         }

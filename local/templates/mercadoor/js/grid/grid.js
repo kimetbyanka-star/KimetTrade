@@ -34,6 +34,7 @@ class Grid {
         this.isMobile = window.innerWidth < this.mobileBreakpoint;
         this.isLoading = false;
         this.originalData = [...this.data];
+        this.cellsData = [];
 
         // Инициализация
         this.init();
@@ -58,6 +59,7 @@ class Grid {
             mobileMinWidth: col.mobileMinWidth || 0,
             mobileMaxWidth: col.mobileMaxWidth || null,
             align: col.align || 'left',
+            mobileAlign: col.mobileAlign || 'left',
             sortable: col.sortable || false,
             filterable: col.filterable || false,
             hidden: col.hidden || false,
@@ -333,6 +335,23 @@ class Grid {
         }
     }
 
+    highlightChangedCells() {
+        const rows = this.container.querySelectorAll('.grid-row');
+        rows.forEach((row, rowIndex) => {
+            const cells = row.querySelectorAll('.grid-cell');
+            cells.forEach((cell, cellIndex) => {
+
+                // Отслеживание изменений в реальном времени
+                const observer = new MutationObserver(() => {
+                    cell.classList.add('highlight');
+                    setTimeout(() => cell.classList.remove('highlight'), 2000);
+                });
+
+                observer.observe(cell, { childList: true, subtree: true, characterData: true });
+            });
+        });
+    }
+
     renderSearch() {
         const searchDiv = document.createElement('div');
         searchDiv.className = 'grid-search';
@@ -408,7 +427,7 @@ class Grid {
 
                 if(column.full != true) {
                     const cell = document.createElement('div');
-                    cell.className = `grid-cell grid-header-cell ${column.headerClassName}`;
+                    cell.className = `grid-cell grid-header-cell` + (column.headerClassName ? ' ' + column.headerClassName : '');
 
                     if (column.width !== 'auto') {
                         cell.style.width = column.width;
@@ -475,13 +494,14 @@ class Grid {
 
             this.columns
                 .filter(col => this.isColumnVisible(col))
-                .forEach(column => {
+                .forEach((column, columnIndex) => {
                     const cell = document.createElement('div');
                     if(!column.className) column.className = '';
                     cell.className = `grid-cell ${column.className}`;
-                    cell.style.textAlign = column.align;
 
                     if (this.isMobile) {
+
+                        cell.style.textAlign = column.mobileAlign ? column.mobileAlign : column.align;
 
                         if(column.mobileRow) {
 
@@ -505,6 +525,7 @@ class Grid {
 
                             if (column.mobileWidth !== 'auto') {
                                 cell.style.width = column.mobileWidth;
+                                cell.style.flex = 'auto';
                             }
 
                             if (column.mobileMinWidth) {
@@ -515,6 +536,8 @@ class Grid {
                         }
 
                     } else {
+
+                        cell.style.textAlign = column.align;
 
                         if(column.row) {
 
@@ -527,7 +550,7 @@ class Grid {
 
                             extraCell.innerHTML = this.formatCellValue(column, rowData, absoluteIndex);
 
-                            if(extraCell.innerHTML.length) {
+                            if (extraCell.innerHTML.length) {
 
                                 row.className += ' grid-extra-row';
                                 rowExtra.appendChild(extraCell);
@@ -547,7 +570,21 @@ class Grid {
                         }
                     }
 
-                    if(!this.row || !column.mobileRow) row.appendChild(cell);
+                    if (!this.row || !column.mobileRow) {
+
+                        if(this.cellsData[rowIndex] && this.cellsData[rowIndex][columnIndex] != cell.innerHTML)
+                            cell.className += ' highlight';
+
+                        if(!this.cellsData[rowIndex]) this.cellsData[rowIndex] = [];
+                        this.cellsData[rowIndex][columnIndex] = cell.innerHTML;
+
+                        row.appendChild(cell);
+
+                    } else if(extraCell) {
+
+                        if(!this.cellsData[rowIndex]) this.cellsData[rowIndex] = [];
+                        this.cellsData[rowIndex][columnIndex] = extraCell.innerHTML;
+                    }
                 });
 
             if (this.rowClickHandler) {
@@ -557,7 +594,7 @@ class Grid {
             }
 
             body.appendChild(row);
-            if(extraRows.length) {
+            if (extraRows.length) {
 
                 extraRows.forEach(function(item) {
                     body.appendChild(item);

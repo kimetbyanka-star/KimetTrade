@@ -24,6 +24,7 @@ Disallow: /blog/TheGascon/post_edit.php
 Disallow: /profile/edit/
 Disallow: /robots/*
 Disallow: /tools/*
+Disallow: /manager/*
 
 Host: mercadoor.ru
 Sitemap: https://mercadoor.ru/sitemap.php

@@ -41,63 +41,71 @@ abstract class CoreIndicator
         return self::$instances[$code];
     }
 
+    protected function init(): bool{
+
+        return true;
+    }
+
     public function execute(): bool {
 
         $indicator = $this->getIndicator();
         $indicatorVariant = $this->getIndicatorVariant();
         $ticker = $indicatorVariant->getTicker()->getElement();
 
-        $value = $this->calc();
-        $this->setNeedNotify(false);
+        if($this->init()) {
 
-        if($this->needSave()) {
+            $value = $this->calc();
+            $this->setNeedNotify(false);
 
-            if (!is_null($value)) {
+            if ($this->needSave()) {
 
-                $rateObject = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsTable::getList([
-                    'filter' => [
-                        'UF_INDICATOR' => $indicator->getId(),
-                        'UF_INDICATOR_VARIANT' => $indicatorVariant->getId(),
-                        'UF_TICKER' => $ticker?->getId() ?? 0
-                    ]
-                ])->fetchObject();
+                if (!is_null($value)) {
 
-                if (!$rateObject || $rateObject->getUfRate() != $value) {
+                    $rateObject = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsTable::getList([
+                        'filter' => [
+                            'UF_INDICATOR' => $indicator->getId(),
+                            'UF_INDICATOR_VARIANT' => $indicatorVariant->getId(),
+                            'UF_TICKER' => $ticker?->getId() ?? 0
+                        ]
+                    ])->fetchObject();
 
-                    if (!$rateObject) {
+                    if (!$rateObject || $rateObject->getUfRate() != $value) {
 
-                        $rateObject = new \Kimet\Trade\Entities\Indicators\EO_IndicatorEstimations();
-                        $rateObject->setUfTicker($ticker?->getId() ?? 0);
-                        $rateObject->setUfIndicator($indicator->getId());
-                        $rateObject->setUfIndicatorVariant($indicatorVariant->getId());
+                        if (!$rateObject) {
+
+                            $rateObject = new \Kimet\Trade\Entities\Indicators\EO_IndicatorEstimations();
+                            $rateObject->setUfTicker($ticker?->getId() ?? 0);
+                            $rateObject->setUfIndicator($indicator->getId());
+                            $rateObject->setUfIndicatorVariant($indicatorVariant->getId());
+                        }
+
+                        $rateObject->setUfRate($value);
+                        $rateObject->setUfDatetime(($this->getDatetime()));
+                        $rateObject->save();
+
+                        $rateHistoryObject = new \Kimet\Trade\Entities\Indicators\EO_IndicatorEstimationsHistory();
+                        $rateHistoryObject->setUfTicker($ticker?->getId() ?? 0);
+                        $rateHistoryObject->setUfIndicator($indicator->getId());
+                        $rateHistoryObject->setUfIndicatorVariant($indicatorVariant->getId());
+                        $rateHistoryObject->setUfRate($value);
+                        $rateHistoryObject->setUfDatetime($this->getDatetime());
+                        $rateHistoryObject->save();
+
+                        $this->setNeedNotify(true);
                     }
-
-                    $rateObject->setUfRate($value);
-                    $rateObject->setUfDatetime(($this->getDatetime()));
-                    $rateObject->save();
-
-                    $rateHistoryObject = new \Kimet\Trade\Entities\Indicators\EO_IndicatorEstimationsHistory();
-                    $rateHistoryObject->setUfTicker($ticker?->getId() ?? 0);
-                    $rateHistoryObject->setUfIndicator($indicator->getId());
-                    $rateHistoryObject->setUfIndicatorVariant($indicatorVariant->getId());
-                    $rateHistoryObject->setUfRate($value);
-                    $rateHistoryObject->setUfDatetime($this->getDatetime());
-                    $rateHistoryObject->save();
-
-                    $this->setNeedNotify(true);
                 }
-            }
 
-            $indicatorVariant->setUpdatedDatatime($this->getDatetime());
-            $indicatorVariant->setIntermediateData(json_encode($this->intermediateData));
-            $indicatorVariant->save();
+                $indicatorVariant->setUpdatedDatatime($this->getDatetime());
+                $indicatorVariant->setIntermediateData(json_encode($this->intermediateData));
+                $indicatorVariant->save();
+            }
         }
 
         return true;
     }
 
-    public function getActualRate(): ?float
-    {
+    public function getActualEstimation() {
+
         $indicator = $this->getIndicator();
         $indicatorVariant = $this->getIndicatorVariant();
 
@@ -108,6 +116,12 @@ abstract class CoreIndicator
             ]
         ])->fetchObject();
 
+        return $rateObject;
+    }
+
+    public function getActualRate(): ?float
+    {
+        $rateObject = $this->getActualEstimation();
         return $rateObject ? $rateObject->getUfRate() : null;
     }
 
@@ -161,6 +175,12 @@ abstract class CoreIndicator
     {
         return $this->params[$code]['VALUE'] ?? null;
     }
+
+    public function getMultipleParamValue($code): ?array
+    {
+        return $this->params[$code]['VALUE'] ? explode(",", $this->params[$code]['VALUE']) : null;
+    }
+
 
     public function getIndicator(): \Bitrix\Iblock\Elements\EO_ElementIndicators
     {

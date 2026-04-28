@@ -33,6 +33,38 @@ class ExmoHttpConnector extends \Kimet\Trade\Connectors\JsonHttpConnector
         return new \Kimet\Trade\Data\Exmo\PairsCollection();
     }
 
+    public function getWideCandles(string $symbol, string $resolution, int $from, int $to, $dataClass = \Kimet\Trade\Data\Exmo\Candle::class): ?\Kimet\Trade\Data\Exmo\CandlesChart
+    {
+        $dataTotal = null;
+
+        $step = 3000;
+        $startTime = $from;
+        while($startTime < $to) {
+
+            $endTime = $startTime + $step * match ($resolution) {
+                '1' => 60,
+                '5' => 60 * 5,
+                '15' => 60 * 15,
+                '30' => 60 * 30,
+                '60' => 60 * 60,
+                '120' => 60 * 60 * 2,
+                '240' => 60 * 60 * 4,
+                'D' => 60 * 60 * 24,
+                'W' => 60 * 60 * 24 * 7,
+                'M' => 60 * 60 * 24 * 30,
+            };
+            if($endTime > $to) $endTime = $to;
+
+            $data = $this->getCandles($symbol, $resolution, $startTime, $endTime, $dataClass);
+            if(empty($dataTotal)) $dataTotal = $data;
+            else $dataTotal->merge($data);
+
+            $startTime = $endTime;
+        }
+
+        return $dataTotal;
+    }
+
     public function getCandles(string $symbol, string $resolution, int $from, int $to, $dataClass = \Kimet\Trade\Data\Exmo\Candle::class): \Kimet\Trade\Data\Exmo\CandlesChart
     {
         $endpoint = 'candles_history';

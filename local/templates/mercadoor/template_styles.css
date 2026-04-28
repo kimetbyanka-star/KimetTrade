@@ -143,13 +143,38 @@ footer {
 
 	font-size: 110%;
 	line-height: normal;
-	margin-top: 12px;
-	background: #eee;
-	padding: 6px 12px;
-	border-radius: 0px;
+	padding: 6px 0px;
+	border-radius: 0;
+	border-bottom: 1px solid #666;
+	padding-top: 0px;
 }
 
-.card .card-meta {
+.card .card-address {
+	line-height: 20px;
+}
+
+.card .card-property p {
+	overflow: hidden;
+	font-size: 90%;
+	margin-bottom: 4px;
+}
+.card .card-property p:after {
+	content:'.......................................................................................';
+	display: block;
+	white-space: nowrap;
+	overflow: hidden;
+}
+.card .card-property p span:first-of-type {
+	float:left;
+	margin-right: 10px;
+}
+.card .card-property p span:last-of-type {
+	float:right;
+	margin-left: 10px;
+}
+
+.card .card-meta,
+.blog-post-current .card-meta {
 	font-size: 85%;
 	color: #6c757d;
 	margin-top: 15px;
@@ -157,13 +182,15 @@ footer {
 	padding-top: 6px;
 }
 
-.card .card-meta .item {
+.card .card-meta .item,
+.blog-post-current .card-meta .item {
 	display: flex;
 	gap: 8px;
 	align-items: center;
 }
 
-.card .card-meta .item .number {
+.card .card-meta .item .number,
+.blog-post-current .card-meta .item .number {
 	margin-top: 2px;
 }
 
@@ -232,4 +259,214 @@ footer {
 	font-weight: normal;
 	margin-top: 0px;
 	padding-top: 0px;
+}
+
+.modal.right .modal-dialog {
+	position: fixed;
+	margin: 0;
+	width: 400px;
+	max-width: 90%;
+	height: 100%;
+	right: 0;
+	top: 0;
+	bottom: 0;
+	transform: translateX(100%);
+	transition: transform 0.3s ease-out;
+}
+
+.modal.right.wide .modal-dialog {
+	width: 90%;
+}
+
+.modal.right.show .modal-dialog {
+	transform: translateX(0);
+}
+
+.modal.right .modal-content {
+	height: 100%;
+	border-radius: 0;
+	border: none;
+}
+
+.modal.right .modal-header {
+	border-bottom: 1px solid #dee2e6;
+	padding: 1rem;
+}
+
+.modal.right .modal-body {
+	overflow-y: auto;
+	padding: 1.5rem;
+}
+
+.modal.right .modal-footer {
+	border-top: 1px solid #dee2e6;
+	padding: 1rem;
+}
+
+.realty-objects .developer-name {
+	font-size: 0.6rem !important;
+	margin-bottom: 6px;
+}
+
+/* Контейнер слайдера */
+.realty-slider {
+	width: 100%;
+	max-width: 400px;
+	background: white;
+	border-radius: 6px;
+	overflow: hidden;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+	position: relative;
+}
+
+/* Область слайдера с зонами */
+.slider-with-zones {
+	position: relative;
+	overflow: hidden;
+}
+
+/* Swiper контейнер */
+.swiper {
+	width: 100%;
+}
+
+.swiper-slide img {
+	width: 100%;
+	height: auto;
+	display: block;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	pointer-events: none;
+}
+
+/* Контейнер для зон (полосок) */
+.slider-hover-zones {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	z-index: 10;
+	pointer-events: none; /* родитель не перехватывает события */
+}
+
+.mobile .slider-hover-zones {
+	display: none;
+}
+
+/* Каждая полоска-зона */
+.slider-hover-zone {
+	flex: 1;
+	pointer-events: auto; /* каждая полоска перехватывает наведение */
+	cursor: pointer;
+	transition: background 0.2s ease;
+	position: relative;
+}
+
+/* Индикаторы (точки) */
+.slider-custom-dots {
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+	padding: 12px;
+	margin-top: -32px;
+	z-index: 999;
+	position: absolute;
+	width: 100%;
+}
+
+.slider-custom-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #ddd;
+	cursor: pointer;
+	transition: 0.2s;
+}
+
+.slider-custom-dot.active {
+	background: #ff5500;
+	width: 20px;
+	border-radius: 4px;
+}
+
+/* Счетчик */
+.slider-counter {
+	position: absolute;
+	bottom: 12px;
+	right: 12px;
+	background: rgba(0,0,0,0.6);
+	color: white;
+	padding: 4px 10px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 500;
+	backdrop-filter: blur(4px);
+	z-index: 20;
+	pointer-events: none;
+}
+
+/* Контейнер миниатюр - делаем горизонтальную прокрутку */
+.lg-thumb-item {
+	display: inline-block !important;
+	float: none !important;
+}
+
+.lg-thumb-outer {
+	overflow-x: auto !important;  /* Горизонтальная прокрутка */
+	overflow-y: hidden !important;
+	white-space: nowrap !important; /* Запрещаем перенос */
+	margin-bottom: 6px;
+}
+
+.lg-thumb {
+	white-space: nowrap !important;
+	display: inline-block !important;
+	width: auto !important;
+}
+
+/* Опционально: скрываем вертикальную прокрутку */
+.lg-thumb-outer::-webkit-scrollbar {
+	height: 6px; /* Высота горизонтального скролла */
+}
+
+.lg-thumb-outer::-webkit-scrollbar-thumb {
+	background: rgba(255, 255, 255, 0.7);
+	border-radius: 3px;
+}
+
+@media (min-width: 768px) {
+	.lg-outer .lg-thumb {
+		padding:0;
+	}
+}
+
+.custom-house-marker {
+	background-image: url('/local/templates/mercadoor/images/house.svg'); /* Ссылка на вашу иконку домика */
+	background-size: contain;
+	background-repeat: no-repeat;
+	height: 40px;
+	cursor: pointer;
+	transition: transform 0.2s;
+	margin-top: -40px;
+	margin-left: -12px;
+}
+.custom-house-marker:hover {
+	transform: scale(1.1);
+}
+
+.custom-house-marker .title {
+	white-space: nowrap;
+	margin-left: 50px;
+	background: rgba(255, 255, 255, 0.8);
+	padding: 0px 12px;
+}
+
+.custom-house-marker .description {
+	margin-left: 50px;
+	font-size: 11px;
+	line-height: 13px;
+	background: rgba(255, 255, 255, 0.8);
+	padding: 0px 12px 8px 12px;
 }

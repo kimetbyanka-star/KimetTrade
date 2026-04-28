@@ -106,4 +106,20 @@ class LoanCalculator {
             'total_payment' => round($this->monthlyPayment * count($schedule), 2)
         ];
     }
+
+    static public function calculateAnnuityPayment($loanAmount, $annualRate, $months): float {
+
+        // Месячная процентная ставка
+        $monthlyRate = $annualRate / 12 / 100;
+
+        // Расчет аннуитетного платежа
+        if ($monthlyRate == 0) {
+            return $loanAmount / $months;
+        }
+
+        $annuityCoefficient = $monthlyRate * pow(1 + $monthlyRate, $months) / (pow(1 + $monthlyRate, $months) - 1);
+        $monthlyPayment = $loanAmount * $annuityCoefficient;
+
+        return round($monthlyPayment, 2);
+    }
 }

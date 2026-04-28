@@ -34,10 +34,26 @@ $arUrlRewrite=array (
         ),
     4 =>
         array (
+            'CONDITION' => '#^/realty/sales/(.*)/(.*)/nav/(.*)/#',
+            'RULE' => 'region=$1&city=$2',
+            'ID' => NULL,
+            'PATH' => '/realty/sales/index.php',
+            'SORT' => 500,
+        ),
+    5 =>
+        array (
             'CONDITION' => '#^/realty/sales/(.*)/(.*)/#',
             'RULE' => 'region=$1&city=$2',
             'ID' => NULL,
             'PATH' => '/realty/sales/index.php',
+            'SORT' => 500,
+        ),
+    6 =>
+        array (
+            'CONDITION' => '#^/content/reviews/#',
+            'RULE' => '',
+            'ID' => 'bitrix:news',
+            'PATH' => '/content/reviews/index.php',
             'SORT' => 500,
         ),
 );

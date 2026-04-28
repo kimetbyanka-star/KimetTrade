@@ -4,6 +4,8 @@ namespace Kimet\Trade\Parsers\WWW\Rbk;
 
 use Kimet\Trade\Connectors\BaseHttpConnector;
 use Kimet\Trade\Parsers\BaseParser;
+use Nesk\Puphpeteer\Puppeteer;
+use Nesk\Rialto\Data\JsFunction;
 
 class RbkDetailParser extends BaseParser
 {
@@ -17,7 +19,10 @@ class RbkDetailParser extends BaseParser
 
         $data = $this->fetch($this->parseUrl);
 
-        $dom = new \DOMDocument();
+        if(preg_match_all('/<p class="paragraph">.*?<\/p>/iu', $data, $regs))
+            $content = trim(implode("\n", $regs[0]));
+
+        /*$dom = new \DOMDocument();
         @$dom->loadHTML($data);
         $xpath = new \DOMXPath($dom);
         $nodes = $xpath->query("//*[contains(concat(' ', normalize-space(@class), ' '), ' article__text ') and contains(concat(' ', normalize-space(@class), ' '), ' article__text_free ')]");
@@ -36,7 +41,8 @@ class RbkDetailParser extends BaseParser
                 $paragraphs[] = $dom->saveHTML($p);
             }
         }
-        $content = trim(implode("\n", $paragraphs));
+
+        $content = trim(implode("\n", $paragraphs));*/
 
         return ["content" => $content];
     }
@@ -49,13 +55,12 @@ class RbkDetailParser extends BaseParser
      */
     protected function fetch(string $url): string
     {
-        $options = [
-            'http' => [
-                'header' => "User-Agent: Mozilla/5.0\r\n"
-            ]
-        ];
-        $context = stream_context_create($options);
-        $content = file_get_contents($url, false, $context);
+        $puppeteer = new Puppeteer;
+
+        $browser = $puppeteer->launch();
+        $page = $browser->newPage();
+        $page->goto($url);
+        $content = $page->content();
 
         return $content;
     }

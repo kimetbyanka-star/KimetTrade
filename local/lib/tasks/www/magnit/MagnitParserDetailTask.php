@@ -81,7 +81,7 @@ class MagnitParserDetailTask extends BaseTask
                     $productObject->setDateUpdated((new \Bitrix\Main\Type\DateTime())->format('Y-m-d'));
                     $productObject->save();
 
-                } else if($data["price"] > 0 && $data["multiplicity"] > 0) {
+                } else if($data["price"] > 0 || $data["multiplicity"] > 0) {
 
                     $productObject->setDateUpdated((new \Bitrix\Main\Type\DateTime())->format('Y-m-d'));
                     $productObject->save();

@@ -1,5 +1,5 @@
 <?php
-
+exit;
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
 
 $connector = new \Kimet\Trade\Connectors\ExmoHttpConnector();
@@ -65,6 +65,11 @@ while($ticker = $tickers->fetchObject()) {
             $indicatorVariant->setUrl("https://mercadoor.ru/crypto/ticker/".$ticker->getName()."/");
             $result = $indicatorVariant->save();
             $errors = $result->getErrors();
+
+        } else {
+
+            $variantExist->setButtonTitle('Макс');
+            $variantExist->save();
         }
 
         $codeSection = mb_strtolower('exmo_minimum_value_'.$period->getXmlId()."_15cc");
@@ -103,6 +108,9 @@ while($ticker = $tickers->fetchObject()) {
             $indicatorVariant->setUpdatedDatatime(new \Bitrix\Main\Type\DateTime());
             $result = $indicatorVariant->save();
             $errors = $result->getErrors();
+        } else {
+            $variantExist->setButtonTitle('Мин');
+            $variantExist->save();
         }
 
     }

@@ -16,6 +16,11 @@ $periods = [
     //'M' => "1 months"
 ];
 
+$pathGrids = $_SERVER["DOCUMENT_ROOT"].'/data/exmo/grids/';
+$fileGrids = $pathGrids . 'index.M15.json';
+
+$grid = \Kimet\Trade\Data\Exmo\CandlesGrid::fromFile($fileGrids);
+
 $ticketIds = [];
 $tickers = \Bitrix\Iblock\Elements\ElementTickersTable::getList([
     'select' => ['ID', 'CODE', 'NAME', 'SHORTNAME'],
@@ -85,15 +90,36 @@ foreach ($estimations as $estimation) {
     $estimationByTicker[$estimation->getUfTicker()][$estimation->getUfIndicatorVariant()] = $estimation;
 }
 
-//var_dump(array_keys($indicatorVariants)); exit;
+//if($_REQUEST["DEV"] == "Y") {
+    //var_dump($estimationByTicker);
+    //exit;
+//}
 
 foreach ($tickers as $ticker) {
 
     if (!array_key_exists($ticker->getId(), $estimationByTicker)) continue;
 
+    $price = false;
+    $delta = false;
+
+    foreach($grid as $itemGrid) {
+
+        if($itemGrid->getTickerCode() == $ticker->getCode()) {
+
+            foreach ($itemGrid as $itemCandle) {
+
+                if($delta == false) $delta = $itemCandle->getValue();
+                else $price = $itemCandle->getValue();
+            }
+        }
+    }
+
     $row = [
+        "tid" => $ticker->getId(),
         "code" => $ticker->getCode(),
         "name" => $ticker->getShortname()->getValue(),
+        "price" => $price,
+        "delta" => $delta > 0 ? round(($price / $delta - 1) * 100, 1) : 0
     ];
 
     $estimations = $estimationByTicker[$ticker->getId()];

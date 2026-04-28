@@ -19,13 +19,19 @@ Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/js/grid/grid.css");
 Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/assets/libs/up-btn/up-btn.js");
 Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/assets/libs/up-btn/up-btn.css");
 
+if (!empty($_GET['backurl'])) {
+
+    $backUrl = $_GET['backurl'];
+    LocalRedirect($backUrl);
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="ru" dir="ltr">
 <head>
 	<title><?$APPLICATION->ShowTitle()?></title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-    <link rel="canonical" href="https://<?=SITE_SERVER_NAME?><?=$APPLICATION->GetCurDir()?>" />
+    <link rel="canonical" href="https://<?=SITE_SERVER_NAME?><?=preg_replace("/\/nav\/page\-[0-9]+\//iu", "/", $APPLICATION->GetCurDir())?>" />
     <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
     <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
     <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
@@ -58,6 +64,16 @@ Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/assets/libs/up-btn/up-btn.css"
     </script>
     <noscript><div><img src="https://mc.yandex.ru/watch/105676545" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <!-- /Yandex.Metrika counter -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-92KX62JCTD"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-92KX62JCTD');
+    </script>
 </head>
 <body>
     <div clas="panel"><?$APPLICATION->ShowPanel();?></div>
@@ -108,7 +124,7 @@ Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/assets/libs/up-btn/up-btn.css"
                     <ul class="dropdown-menu" aria-labelledby="dropdownAuthButton">
                         <li><a class="dropdown-item" href="/profile/edit/">Профиль</a></li>
                         <li><a class="dropdown-item" href="/profile/subscriptions/">Подписки</a></li>
-                        <li><a class="dropdown-item" href="/?logout=yes&<?=bitrix_sessid_get()?>">Выход</a></li>
+                        <li><a class="dropdown-item" href="/?logout=yes&<?=bitrix_sessid_get()?>&backurl=<?=urlencode($APPLICATION->GetCurDir())?>">Выход</a></li>
                     </ul>
                 </div>
             <?php } else { ?>

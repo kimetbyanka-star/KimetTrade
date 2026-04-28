@@ -3,6 +3,12 @@
 namespace Kimet\Trade\Data;
 
 use Kimet\Trade\Data\Data;
+use Symfony\Component\Serializer\Encoder\JsonEncoder;
+use Symfony\Component\Serializer\Mapping\Factory\ClassMetadataFactory;
+use Symfony\Component\Serializer\Mapping\Loader\AttributeLoader;
+use Symfony\Component\Serializer\NameConverter\MetadataAwareNameConverter;
+use Symfony\Component\Serializer\Normalizer\ObjectNormalizer;
+use Symfony\Component\Serializer\Serializer;
 
 class Collection implements \IteratorAggregate, \Countable
 {
@@ -51,6 +57,11 @@ class Collection implements \IteratorAggregate, \Countable
         return new static($items);
     }
 
+    public function getSubCollection(int $offset, $length = null): self {
+
+        return new static(array_slice($this->items, $offset, $length));
+    }
+
     public static function fromFile(string $pathToFile, $dataClass): self
     {
         if(file_exists($pathToFile)) {
@@ -62,6 +73,17 @@ class Collection implements \IteratorAggregate, \Countable
         }
 
         return new $dataClass;
+    }
+
+    public function toFile(string $pathToFile): int
+    {
+        $encoders = [new JsonEncoder()];
+        $classMetadataFactory = new ClassMetadataFactory(new AttributeLoader());
+        $nameConverter = new MetadataAwareNameConverter($classMetadataFactory);
+        $normalizers = [new ObjectNormalizer($classMetadataFactory, $nameConverter)];
+        $serializer = new Serializer($normalizers, $encoders);
+
+        return file_put_contents($pathToFile, $serializer->serialize($this, 'json'));
     }
 
     public function reverse(): void

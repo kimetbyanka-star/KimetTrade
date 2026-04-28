@@ -36,19 +36,41 @@ class ImportObjectsTask extends SyncTask
                     'limit' => 1
                 ])->fetchObject();
 
-                if(!$realtyObject) {
+                $name = $object["objCommercNm"];
+                if(mb_strlen($name) > 255) $name = mb_substr($name, 0, 255);
+                else if(empty($name)) $name = $object["shortAddr"];
+
+                if($realtyObject) {
+
+                    $realtyObject->setName($name);
+                    $realtyObject->setJsonList(json_encode($object));
+                    $realtyObject->setAvgPrice($object["objPriceAVG"]);
+
+                    if(array_key_exists("objStatus", $object) && array_key_exists("siteStatus", $object)) {
+
+                        $xmlId = 'STATUS'.$object["objStatus"];
+                        if(!array_key_exists($xmlId, $arStatuses)) $arStatuses[$xmlId] = IBlock::addEnumValue($iblockId, "STATUS", $object["siteStatus"], $xmlId);
+                        $realtyObject->setStatus($arStatuses[$xmlId]->getId());
+                    }
+
+                    if(array_key_exists("objProblemFlg", $object) && array_key_exists("problemFlag", $object)) {
+
+                        $xmlId = 'PROBLEM'.$object["objProblemFlg"];
+                        if(!array_key_exists($xmlId, $arProblems)) $arProblems[$xmlId] = IBlock::addEnumValue($iblockId, "PROBLEM_FLAG", $object["problemFlag"], $xmlId);
+                        $realtyObject->setProblemFlag($arProblems[$xmlId]->getId());
+                    }
+
+                    $result = $realtyObject->save();
+
+                    if (!$result->isSuccess()) {
+
+                        $errors = $result->getErrors();
+                        foreach ($errors as $error) $this->error('[' . $error->getCode() . '] ' . $error->getMessage());
+                    }
+
+                } else {
 
                     $realtyObject = \Bitrix\Iblock\Elements\ElementRealtyObjectsTable::createObject();
-
-                    $name = $object["objCommercNm"];
-                    if(mb_strlen($name) > 255) {
-
-                        $name = mb_substr($name, 0, 255);
-
-                    } else if(empty($name)) {
-
-                        $name = $object["shortAddr"];
-                    }
 
                     $realtyObject->setName($name);
                     $realtyObject->setXmlId($xmlId);
@@ -121,7 +143,6 @@ class ImportObjectsTask extends SyncTask
                         if(!array_key_exists($xmlId, $arBuildTypes)) $arBuildTypes[$xmlId] = IBlock::addEnumValue($iblockId, "BUILD_TYPE", $object["buildType"], $xmlId);
                         $realtyObject->setBuildType($arBuildTypes[$xmlId]->getId());
                     }
-
 
                     $result = $realtyObject->save();
 
