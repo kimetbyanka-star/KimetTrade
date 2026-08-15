@@ -43,12 +43,12 @@ class Bot
 
                     if (!self::$chatData) {
 
-                        file_put_contents('log.txt', json_encode([
+                        /*file_put_contents('log.txt', json_encode([
                             'UF_CHAT_ID' => $chatId,
                             'UF_USERNAME' => $bot->user()->username,
                             'UF_FIRSTNAME' => $bot->user()->first_name,
                             'UF_LASTNAME' => $bot->user()->last_name
-                        ]));
+                        ]));*/
 
                         $id = $entityChatsDataClass::add([
                             'UF_CHAT_ID' => $chatId,

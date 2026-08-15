@@ -20,7 +20,7 @@ $permission = \Kimet\Trade\Permissions::get("subscribe");
     if ($arUser = $existUser->Fetch()) $uuid = $arUser["UF_TELEGRAM_UUID"];
     ?>
 <div class="workspace-profile-subscribe">
-    <p>С помощью Telegram-подписки вы можете подписаться на изменения индикаторов, продуктовых корзин и блогов.</p>
+    <p>С помощью Max-подписки вы можете подписаться на изменения индикаторов, продуктовых корзин и блогов.</p>
     <?php if(empty($uuid)) { ?>
     <form id="tokenGenerateForm" action="/profile/subscriptions/ajax/token.php" method="post">
         <input type="hidden" name="action" value="generate">
@@ -39,7 +39,7 @@ $permission = \Kimet\Trade\Permissions::get("subscribe");
     <?php if(empty($uuid)) { ?></form><?php } ?>
     <ol>
         <li>Скопируйте сгенерированный токен.</li>
-        <li>Перейдите в Telegram-бот <a href="https://t.me/MercadoorBot" target="_blank">@MercadoorBot</a>.</li>
+        <li>Перейдите в Max-бот <a href="https://max.ru/id760213133605_bot" target="_blank">@Mercadoor</a>.</li>
         <li>Введите команду <strong>/attachUser</strong> и введите скопированный токен.</li>
         <li>Далее, заходя на любой биржевой инструмент, подписывайтесь на уведомления.</li>
     </ol>

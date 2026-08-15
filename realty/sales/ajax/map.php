@@ -18,6 +18,8 @@ if($ID > 0) {
         ]
     ])->fetchObject();
 
+    if(!$USER->IsAdmin()) \Kimet\Trade\Repository\Realty\ViewsRepository::touch(false, $ID, false, false, false, true, false);
+
     $response["success"] = true;
     $response["data"] = [
         "name" => $realtyObject->getName(),

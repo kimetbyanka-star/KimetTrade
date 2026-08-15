@@ -2,6 +2,8 @@
 
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
 
+use Kimet\Trade\Entities\Content\RealtyObjectsViewsTable;
+
 $response = [
     'success' => false,
     'data' => [
@@ -14,6 +16,7 @@ $response = [
 ];
 
 $ID = intval($_REQUEST["ID"]);
+$OID = intval($_REQUEST["OID"]);
 
 $developerObject = \Bitrix\Iblock\Elements\ElementRealtyDevelopersTable::getList([
     'select' => ['ID', 'CODE', 'NAME', 'SHORTNAME', 'INN', 'CONTACT', 'EMAIL', 'WWW', 'PHONE'],
@@ -24,6 +27,8 @@ $developerObject = \Bitrix\Iblock\Elements\ElementRealtyDevelopersTable::getList
 ])->fetchObject();
 
 if($developerObject) {
+
+    if(!$USER->IsAdmin()) \Kimet\Trade\Repository\Realty\ViewsRepository::touch(false, $OID, false, true, false, false, false);
 
     $response["success"] = true;
     $response["data"] = [

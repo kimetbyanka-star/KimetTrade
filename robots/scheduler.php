@@ -6,7 +6,7 @@ use GO\Scheduler;
 
 $scheduler = new Scheduler();
 
-$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/core/robot.errors.alert.php')->at('0 * * * *');
+//$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/core/robot.errors.alert.php')->at('0 * * * *');
 
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/news/robot.tasks.init.php')->at('*/45 * * * *');
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/news/robot.tasks.estimation.init.php')->at('* * * * *');
@@ -44,6 +44,8 @@ $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/stats/realty.stats.php')->at(
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/system/robot.system.remove.files.php')->at('0 0 * * *');
 
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/realty/realty.resort.php')->at('0 */8 * * *');
+
+$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/realty/realty.subscribe.php')->at('*/8 * * * *');
 
 $scheduler->run();
 

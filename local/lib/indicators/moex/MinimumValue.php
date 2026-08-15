@@ -44,8 +44,11 @@ class  MinimumValue extends \Kimet\Trade\Indicators\Moex\Extremum
         if(!$lastExtremum || $lastExtremum->isMinimum()) $return = 0;
         else if($lastCandle->getValue() < $lastExtremum->getValue()) {
 
+            if(count($frames) == 0) return 0;
+
             $currentFrame = abs($lastCandle->getValue() - $lastExtremum->getValue());
             $mean = \Kimet\Trade\Helpers\Algoritm\StatisticsCalculator::mean($frames);
+
             if ($currentFrame > $mean) {
 
                 $delta = $currentFrame - $mean;

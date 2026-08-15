@@ -5,7 +5,7 @@ use \Kimet\Trade\Application;
 use CloudDark\OpenRouter\OpenRouter;
 
 $token = Application::getEnvConfigParam("ai.openrouter.key");
-$model = "arcee-ai/trinity-large-preview:free"; //Application::getEnvConfigParam("ai.openrouter.model");
+$model = "nvidia/nemotron-3-super-120b-a12b:free"; //Application::getEnvConfigParam("ai.openrouter.model");
 
 $openRouter = new OpenRouter(
     $token,

@@ -4,7 +4,7 @@ namespace Kimet\Trade\Permissions\Types;
 
 class Auth extends \Kimet\Trade\Permissions\Core
 {
-    public static function allow(): bool
+    public static function allow(array $params = []): bool
     {
         $currentUser = \Bitrix\Main\Engine\CurrentUser::get();
         return $currentUser->getId() > 0;

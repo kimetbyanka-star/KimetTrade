@@ -33,7 +33,7 @@ class EstimationInitTask extends BaseTask
                 ])->fetchObject();
                 $tickerObject = \Bitrix\Iblock\Elements\ElementTickersTable::getById($task->getUfParam_0())->fetchObject();
 
-                $this->sendMessageInBotYN2Managers(
+                $this->sendMessageInMaxBotYN2Managers(
                     "Внимание! Повторно! \n".$tickerObject->getName() . "\n" . $newObject->getName() . "\n" . $newObject->getUrl()->getValue() . "\n\nУчаствует ли новость в оценке?",
                     $newTask
                 );
@@ -65,7 +65,7 @@ class EstimationInitTask extends BaseTask
 
                         if ($taskResult) {
 
-                            $this->sendMessageInBotYN2Managers(
+                            $this->sendMessageInMaxBotYN2Managers(
                                 $tickerName . "\n" . $newObject->getName() . "\n" . $newObject->getUrl()->getValue() . "\n\nУчаствует ли новость в оценке?",
                                 $taskResult
                             );

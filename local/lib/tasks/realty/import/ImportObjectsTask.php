@@ -73,6 +73,11 @@ class ImportObjectsTask extends SyncTask
                     $realtyObject = \Bitrix\Iblock\Elements\ElementRealtyObjectsTable::createObject();
 
                     $realtyObject->setName($name);
+
+                    $arParams = array("replace_space" => "-","replace_other" => "-");
+                    $code = strtolower(\Cutil::translit($name, "ru", $arParams));
+                    $realtyObject->setCode($code);
+
                     $realtyObject->setXmlId($xmlId);
                     $realtyObject->setIblockSectionId($sectionId);
                     $realtyObject->setInSections(true);

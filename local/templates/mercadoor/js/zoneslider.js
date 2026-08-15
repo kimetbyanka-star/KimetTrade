@@ -63,37 +63,46 @@ class ZoneSlider {
 
     openGallery(element) {
 
-        const id = this.container.data("id");
+        const id = Number(this.container.data("id"));
+        const flatId = Number(this.container.data("flat-id"));
         const _this = this;
 
-        $.ajax({
-            url: '/realty/sales/ajax/gallery.php?ID=' + id,
-            success: function(response) {
+        if(id > 0 || flatId > 0) {
 
-                if(response.success) {
+            $.ajax({
+                url: id > 0 ? '/realty/sales/ajax/gallery.php?ID=' + id : '/realty/sales/ajax/gallery.php?FID=' + flatId,
+                success: function (response) {
 
-                    const dynamicGallery = lightGallery(element, {
-                        thumbnail: true,
-                        animateThumb: false,
-                        zoomFromOrigin: false,
-                        //allowMediaOverlap: true,
-                        //toggleThumb: true,
-                        plugins: [lgThumbnail],
-                        dynamic: true,
-                        dynamicEl: response.data,
-                        mobileSettings: {
-                            controls: true,       // Показывать кнопки "вперед/назад"
-                            showCloseIcon: true,  // Показывать крестик закрытия ⬅️
-                            download: true        // Показывать кнопку скачивания
-                        }
-                    });
+                    if (response.success) {
 
-                    dynamicGallery.openGallery(_this.currentIndex);
+                        const dynamicGallery = lightGallery(element, {
+                            thumbnail: true,
+                            animateThumb: false,
+                            zoomFromOrigin: false,
+                            //allowMediaOverlap: true,
+                            //toggleThumb: true,
+                            plugins: [lgThumbnail],
+                            dynamic: true,
+                            dynamicEl: response.data,
+                            mobileSettings: {
+                                controls: true,       // Показывать кнопки "вперед/назад"
+                                showCloseIcon: true,  // Показывать крестик закрытия ⬅️
+                                download: true        // Показывать кнопку скачивания
+                            }
+                        });
+
+                        dynamicGallery.openGallery(_this.currentIndex);
+                    }
+                },
+                error: function (xhr, status, error) {
                 }
-            },
-            error: function(xhr, status, error) {
-            }
-        });
+            });
+        } else {
+
+            lightGallery(this, {
+                thumbnail: true,
+            });
+        }
     }
 
     /**

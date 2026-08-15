@@ -34,13 +34,21 @@ $arUrlRewrite=array (
         ),
     4 =>
         array (
+            'CONDITION' => '#^/realty/sales/(.*)/(.*)/object/(.*)/#',
+            'RULE' => 'region=$1&city=$2&object=$3',
+            'ID' => NULL,
+            'PATH' => '/realty/sales/object/index.php',
+            'SORT' => 500,
+        ),
+    5 =>
+        array (
             'CONDITION' => '#^/realty/sales/(.*)/(.*)/nav/(.*)/#',
             'RULE' => 'region=$1&city=$2',
             'ID' => NULL,
             'PATH' => '/realty/sales/index.php',
             'SORT' => 500,
         ),
-    5 =>
+    6 =>
         array (
             'CONDITION' => '#^/realty/sales/(.*)/(.*)/#',
             'RULE' => 'region=$1&city=$2',
@@ -48,7 +56,7 @@ $arUrlRewrite=array (
             'PATH' => '/realty/sales/index.php',
             'SORT' => 500,
         ),
-    6 =>
+    7 =>
         array (
             'CONDITION' => '#^/content/reviews/#',
             'RULE' => '',

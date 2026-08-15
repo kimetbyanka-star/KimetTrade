@@ -19,7 +19,7 @@ class ScriptHelper {
     }
 }
 
-$url = "https://www.fedstat.ru/indicator/31452?format=excel";
+/*$url = "https://www.fedstat.ru/indicator/31452?format=excel";
 
 $options = array(
     CURLOPT_RETURNTRANSFER => true,     // return web page
@@ -34,12 +34,12 @@ $options = array(
 $ch      = curl_init( $url );
 curl_setopt_array( $ch, $options );
 $content = curl_exec( $ch );
-curl_close( $ch );
+curl_close( $ch );*/
 
-if($content) {
+if(true || $content) {
 
     $inputFileName = $_SERVER["DOCUMENT_ROOT"] . '/data/stats/realty.xls';
-    file_put_contents($inputFileName, $content);
+    //file_put_contents($inputFileName, $content);
 
     $regionSections = [];
     $regionSectionsResult = \Bitrix\Iblock\SectionTable::getList([
@@ -64,9 +64,22 @@ if($content) {
     $worksheet = $spreadsheet->getActiveSheet();
 
     $thRow = false;
-    $thCells = [];
+    $thCells = [
+        "A" => [
+            "TYPE" => "OKATO"
+        ],
+        "B" => [
+            "TYPE" => "TYPE"
+        ],
+        "C" => [
+            "TYPE" => "MARKET"
+        ],
+        "D" => [
+            "TYPE" => "QUARTER"
+        ]
+    ];
 
-    foreach ($worksheet->getRowIterator() as $row) {
+    foreach ($worksheet->getRowIterator() as $keyRow => $row) {
 
         $cellIterator = $row->getCellIterator();
         $cellIterator->setIterateOnlyExistingCells(false); // This loops through all cells,
@@ -76,13 +89,15 @@ if($content) {
         foreach ($cellIterator as $key => $cell) {
 
             $value = $cell->getValue();
-            if (!$thRow && $key == 'A' && preg_match("/ОКАТО/iu", $value)) {
+
+            if (!$thRow && /*$key == 'A' && preg_match("/ОКАТО/iu", $value*/$keyRow == 3) {
                 $thRow = true;
                 $thRowCurrent = true;
             }
 
             $type = 'YEAR';
-            if ($value == "Единица измерения") $type = 'UNIT';
+            if(array_key_exists($key, $thCells)) $type = $tdCells[$key]["TYPE"];
+            else if ($value == "Единица измерения") $type = 'UNIT';
             else if ($value == "Период") $type = 'QUARTER';
             else if ($value == "Рынок жилья") $type = 'MARKET';
             else if ($value == "Типы квартир") $type = 'TYPE';
@@ -99,10 +114,17 @@ if($content) {
                     }
                 }
 
-                $thCells[$key] = [
-                    'TYPE' => $type,
-                    'NAME' => trim($value)
-                ];
+                if(array_key_exists($key, $thCells)) {
+
+                    $thCells[$key]["NAME"] = trim($value);
+
+                } else {
+
+                    $thCells[$key] = [
+                        'TYPE' => $type,
+                        'NAME' => trim($value)
+                    ];
+                }
 
             } else {
 
@@ -124,15 +146,18 @@ if($content) {
             foreach ($tdCells as $key => $cell) {
 
                 $type = $cell["TYPE"];
+
                 if ($type == 'OKATO') {
 
                     $words = explode(" ", $cell["VALUE"]);
-                    if(!preg_match('/^\d{6,20}$/iu', $words[0])) break;
+                    if(preg_match('/^\d{6,20}$/iu', $words[0])) {
 
-                    $okatoCode = $words[0];
-                    $regionName = implode(" ", array_slice($words, 1));
+                        $okatoCode = $words[0];
+                        $regionName = implode(" ", array_slice($words, 1));
 
-                    if(!array_key_exists($okatoCode, $regionSections)) {
+                    } else $regionName = trim($cell["VALUE"]);
+
+                    /*if(!array_key_exists($okatoCode, $regionSections)) {
 
                         $section = \Bitrix\Iblock\SectionTable::createObject();
                         $section->setIblockId(\Kimet\Trade\Entities\Content\ElementStatRealtyPricesTable::getIBlockId());
@@ -149,25 +174,59 @@ if($content) {
 
                         $region = IBlock::addEnumValue(\Kimet\Trade\Entities\Content\ElementStatRealtyPricesTable::getIBlockId(), 'REGION', $regionName, $okatoCode);
                         $regions[$okatoCode] = $region;
-                    }
+                    }*/
 
-                    $region = $regions[$okatoCode];
+                    if($okatoCode) $region = $regions[$okatoCode];
+                    else {
+
+                        foreach ($regions as $regionItem) {
+
+                            if($regionItem->getValue() == $regionName) {
+                                $region = $regionItem;
+                                break;
+                            }
+                        }
+                    }
 
                 } else if ($type == 'MARKET') {
 
                     $words = explode(" ", $cell["VALUE"]);
                     $market = $markets["MARKET".$words[0]];
 
+                    if(!$market) {
+
+                        foreach ($markets as $marketItem) {
+
+                            if($marketItem->getValue() == $cell["VALUE"]) {
+
+                                $market = $marketItem;
+                                break;
+                            }
+                        }
+                    }
+
                 } else if ($type == 'TYPE') {
 
                     $words = explode(" ", $cell["VALUE"]);
                     $typeRealty = $types[$words[0]."TYPE"];
 
+                    if(!$typeRealty) {
+
+                        foreach ($types as $typeItem) {
+
+                            if($typeItem->getValue() == trim($cell["VALUE"])) {
+
+                                $typeRealty = $typeItem;
+                                break;
+                            }
+                        }
+                    }
+
                 } else if ($type == 'QUARTER') {
 
                     $words = explode(" ", $cell["VALUE"]);
 
-                    $quarterString = trim($words[1]);
+                    $quarterString = trim($words[0]);
                     if($quarterString == "I") $quarterString = "1";
                     else if($quarterString == "II") $quarterString = "2";
                     else if($quarterString == "III") $quarterString = "3";
@@ -175,7 +234,7 @@ if($content) {
 
                     $quarter = $quarters[$quarterString."QUATER"];
 
-                } else if ($type == 'YEAR') {
+                } else if ($type == 'YEAR' && $region) {
 
                     $yearName = ($thCells[$key]["NAME"]);
                     $year = $years[$yearName];

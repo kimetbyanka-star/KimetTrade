@@ -19,6 +19,8 @@ Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/js/grid/grid.css");
 Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/assets/libs/up-btn/up-btn.js");
 Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/assets/libs/up-btn/up-btn.css");
 
+Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/css/adaptive.css");
+
 if (!empty($_GET['backurl'])) {
 
     $backUrl = $_GET['backurl'];
@@ -78,9 +80,12 @@ if (!empty($_GET['backurl'])) {
 <body>
     <div clas="panel"><?$APPLICATION->ShowPanel();?></div>
     <div class="container">
-        <header class="row" style="margin: auto;">
+        <header class="row mb-3" style="margin: auto;">
             <nav class="col-9 col-md navbar navbar-expand-lg navbar-fixed-top navbar-light">
-                <a class="navbar-brand" href="<?=SITE_DIR?>"><img width="190" src="<?=SITE_TEMPLATE_PATH?>/images/logo.svg" alt="Меркадор. Анализ рынков." /></a>
+                <a class="navbar-brand" href="<?=SITE_DIR?>">
+                    <img width="190" src="<?=SITE_TEMPLATE_PATH?>/images/logo.svg" alt="Меркадор. Умные инвестиции. Анализ рынков." />
+                    <div class="slogan">Умные инвестиции</div>
+                </a>
                 <a href="https://t.me/Mercadoor" class="link-dark text-decoration-none fs-3" target="_blank"><i class="fa-brands fa-telegram" style="font-style: normal;"></i></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -116,18 +121,25 @@ if (!empty($_GET['backurl'])) {
                 $personalPhotoId = $USER->GetParam("PERSONAL_PHOTO");
                 if($personalPhotoId) $personalPhoto = \CFile::GetPath($personalPhotoId);
                 else $personalPhoto = SITE_TEMPLATE_PATH."/images/no-avatar.png";
+
+                $permission = \Kimet\Trade\Permissions::get("realtyEdit");
                 ?>
-                <div class="dropdown col-3 col-md-auto">
-                    <button class="btn btn-sm btn-secondary dropdown-toggle active avatar" type="button" id="dropdownAuthButton" data-bs-toggle="dropdown" aria-expanded="false">
-                        <img src="<?=$personalPhoto?>" width="32" height="32" />
-                    </button>
-                    <ul class="dropdown-menu" aria-labelledby="dropdownAuthButton">
-                        <li><a class="dropdown-item" href="/profile/edit/">Профиль</a></li>
-                        <li><a class="dropdown-item" href="/profile/subscriptions/">Подписки</a></li>
-                        <li><a class="dropdown-item" href="/?logout=yes&<?=bitrix_sessid_get()?>&backurl=<?=urlencode($APPLICATION->GetCurDir())?>">Выход</a></li>
-                    </ul>
+                <div class="d-flex justify-content-center align-items-center col-3 col-md-auto">
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-secondary dropdown-toggle active avatar" type="button" id="dropdownAuthButton" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="<?=$personalPhoto?>" width="32" height="32" />
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownAuthButton">
+                            <li><a class="dropdown-item" href="/profile/edit/">Мой профиль</a></li>
+                            <?php if($permission->access()) { ?>
+                                <li><a class="dropdown-item" href="/profile/realty/">Моя недвижимость</a></li>
+                            <?php } ?>
+                            <li><a class="dropdown-item" href="/profile/subscriptions/">Мои подписки</a></li>
+                            <li><a class="dropdown-item" href="/?logout=yes&<?=bitrix_sessid_get()?>&backurl=<?=urlencode($APPLICATION->GetCurDir())?>">Выход</a></li>
+                        </ul>
+                    </div>
                 </div>
-            <?php } else { ?>
+            <?php } else if(!\CSite::InDir("/services/")) { ?>
             <div class="dropdown col-3 col-md-auto">
                 <button class="btn btn-sm btn-secondary dropdown-toggle dropdown-authorize" type="button" id="dropdownAuthButton" data-bs-toggle="dropdown" aria-expanded="false">Вход</button>
                 <div class="dropdown-menu" aria-labelledby="dropdownAuthButton">
@@ -185,7 +197,7 @@ if (!empty($_GET['backurl'])) {
             <?php } ?>
         </header>
         <div class="content">
-            <?$APPLICATION->IncludeComponent("bitrix:breadcrumb","",Array(
+            <?$APPLICATION->IncludeComponent("bitrix:breadcrumb", "", Array(
                     "START_FROM" => "0",
                     "PATH" => "",
                     "SITE_ID" => "s1"

@@ -4,6 +4,7 @@ $APPLICATION->SetPageProperty("not_show_nav_chain", "Y");
 $APPLICATION->SetTitle("ИМПОРТ: НАШ.ДОМ.РФ");
 
 $step = intval($_REQUEST["step"]);
+$order = intval($_REQUEST["order"]);
 //if($step <= 0) $step = 1;
 
 if($step) {
@@ -23,6 +24,7 @@ if($step) {
             this.tasks = [];
             this.numberStep = <?=($step - 1)?>;
             this.numberItem = 1;
+            this.order = <?=$order?>;
 
             this.reactive();
         }
@@ -79,9 +81,18 @@ if($step) {
 
             this.tasks.forEach(function(item) {
 
-                if(item.done == false) allDone = false;
-                if(_this.taskRunned.value == false && item.done == false) {
-                    _this.run(item);
+                if(_this.order > 0) {
+
+                    item.done = true;
+                    _this.order--;
+                    _this.numberItem++;
+
+                } else {
+
+                    if (item.done == false) allDone = false;
+                    if (_this.taskRunned.value == false && item.done == false) {
+                        _this.run(item);
+                    }
                 }
             });
 
@@ -165,7 +176,7 @@ if($step) {
                         taskDiv.find('.badge').removeClass("bg-secondary").addClass("bg-danger");
                         taskDiv.find('.spinner').remove();
 
-                        _this.sleep(1000 * 10).then(function () {
+                        _this.sleep(1000 * 2).then(function () {
 
                             _this.taskRunned.value = false;
                         });
@@ -216,17 +227,42 @@ if($step) {
 <?php
 } else {
 ?>
-<div><a href="/tools/realty/import.regions.php?step=1" class="btn btn-success m-2" target="_blank">Загрузить регионы</a></div>
-<div><a href="/tools/realty/import.regions.php?step=2" class="btn btn-success m-2"  target="_blank">Загрузить города</a></div>
-<div><a href="/tools/realty/import.regions.php?step=3" class="btn btn-success m-2"  target="_blank">Загрузить объекты</a></div>
-<div><a href="/tools/realty/import.regions.php?step=4" class="btn btn-success m-2"  target="_blank">Загрузить статистику продаж</a></div>
-<div><a href="/tools/realty/import.regions.php?step=5" class="btn btn-success m-2"  target="_blank">Загрузить застройщиков</a></div>
-<div><a href="/tools/realty/import.regions.php?step=6" class="btn btn-success m-2"  target="_blank">Загрузка фото объектов</a></div>
-<div><a href="/tools/realty/import.regions.php?step=7" class="btn btn-success m-2"  target="_blank">Загрузка квартир</a></div>
+<div class="row">
+    <div class="col-auto">Начать с номера</div>
+    <div class="col-auto"><input type="text" name="order" class="form-control" value="0"></div>
+</div>
+<div class="row">
+    <div class="col">
+        <div><a href="/tools/realty/import.regions.php?step=3" class="btn btn-success m-2 plus-order"  target="_blank">Загрузить объекты</a></div>
+        <div><a href="/tools/realty/import.regions.php?step=4" class="btn btn-success m-2 plus-order"  target="_blank">Загрузить статистику продаж</a></div>
+        <div><a href="/tools/realty/import.regions.php?step=7" class="btn btn-success m-2 plus-order"  target="_blank">Загрузка квартир</a></div>
+        <div>
+            Перетащить файл Excel от сюда https://www.fedstat.ru/indicator/31452 -> /data/stats/realty.xls<br />
+            И вызов скрипта robots/stats/realty.stats.php
+        </div>
+        <hr />
+        <div><a href="/tools/realty/stats/price.objects.save.php" class="btn btn-success m-2"  target="_blank">Сохранить средние цены</a></div>
+        <div><a href="/tools/realty/stats/stat.regions.php" class="btn btn-success m-2"  target="_blank">Пересчет статистики по городам</a></div>
+        <div><a href="/tools/realty/import.regions.php?step=8" class="btn btn-success m-2 plus-order"  target="_blank">Пересчет сравнений</a></div>
+        <div><a href="/realty/stats/?recalc=Y" class="btn btn-success m-2"  target="_blank">Пересчет "запасов" недвижимости</a></div>
+    </div>
+    <div class="col">
+        <div><a href="/tools/realty/import.regions.php?step=1" class="btn btn-success m-2 plus-order" target="_blank">Загрузить регионы</a></div>
+        <div><a href="/tools/realty/import.regions.php?step=2" class="btn btn-success m-2 plus-order"  target="_blank">Загрузить города</a></div>
+        <div><a href="/tools/realty/import.regions.php?step=5" class="btn btn-success m-2 plus-order"  target="_blank">Загрузить застройщиков</a></div>
+        <div><a href="/tools/realty/import.regions.php?step=6" class="btn btn-success m-2 plus-order"  target="_blank">Загрузка фото объектов</a></div>
+    </div>
+</div>
+<script type="text/javascript">
 
-<div><a href="/tools/realty/stats/stat.regions.php" class="btn btn-success m-2"  target="_blank">Пересчет статистики по городам</a></div>
-<div><a href="/tools/realty/import.regions.php?step=8" class="btn btn-success m-2"  target="_blank">Пересчет сравнений</a></div>
-<div><a href="/realty/stats/?recalc=Y" class="btn btn-success m-2"  target="_blank">Пересчет "запасов" недвижимости</a></div>
+    $(".btn.plus-order").click(function() {
+
+        const href = $(this).attr("href") + '&order=' + $("input[name=order]").val();
+        window.open(href, '_blank');
+
+        return false;
+    });
+</script>
 <?php
 }
 

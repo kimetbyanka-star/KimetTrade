@@ -59,7 +59,9 @@ class RbkDetailParser extends BaseParser
 
         $browser = $puppeteer->launch();
         $page = $browser->newPage();
-        $page->goto($url);
+        $page->goto($url, [
+            'waitUntil' => 'domcontentloaded'
+        ]);
         $content = $page->content();
 
         return $content;

@@ -38,7 +38,7 @@ class ErrorsAlertTask extends BaseTask
 
         if(count($errorMessages) > 0) {
 
-            $this->sendMessageInBotManagers(
+            $this->sendMessageInMaxBotManagers(
                 "Обнаружена ошибка в работе сайта. Пожалуйста, проверьте лог ошибок в административной панели:\n\n" .implode("\n", $errorMessages)
             );
         }

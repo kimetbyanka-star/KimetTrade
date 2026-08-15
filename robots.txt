@@ -25,6 +25,7 @@ Disallow: /profile/edit/
 Disallow: /robots/*
 Disallow: /tools/*
 Disallow: /manager/*
+Disallow: /services/*
 
 Host: mercadoor.ru
 Sitemap: https://mercadoor.ru/sitemap.php

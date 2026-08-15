@@ -16,7 +16,7 @@ class NotifyTask extends BaseTask
         $indicatorVariant = $this->getParam('variant');
 
         $app = \Kimet\Trade\Application::getInstance();
-        $bot = $app->getNutgramInstance();
+        $bot = $app->getMaxBotInstance();
 
         $indicator = \Kimet\Trade\Indicators\CoreIndicator::getInstance($indicator);
         $indicator->initIndicatorVariant($indicatorVariant);
@@ -30,9 +30,9 @@ class NotifyTask extends BaseTask
             $bot->sendMessage(
                 text: "Новое значение индикатора \"".$indicatorVariant->getName() ."\": <strong>".$actualRate."</strong>\n\n".
                         "Подробнее: ".$indicatorVariant->getUrl()?->getValue(),
-                chat_id: $chatId,
+                chat_id: $chatId/*,
                 parse_mode: ParseMode::HTML,
-                disable_web_page_preview: true
+                disable_web_page_preview: true*/
             );
         }
 

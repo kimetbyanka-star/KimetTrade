@@ -39,7 +39,7 @@ class StatisticsCalculator
     public static function mean(array $data): float
     {
         if (count($data) === 0) {
-            throw new InvalidArgumentException('Массив не может быть пустым');
+            throw new \InvalidArgumentException('Массив не может быть пустым');
         }
 
         return array_sum($data) / count($data);

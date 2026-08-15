@@ -43,7 +43,7 @@ $cityObject = null;
 if($region) {
 
     $regionObject = $entity::getList([
-        "select" => ["*", "UF_IS_CITY", "UF_STATS", "UF_PREV_STATS", 'UF_R_NAME'],
+        "select" => ["*", "UF_IS_CITY", "UF_STATS", "UF_PREV_STATS", 'UF_R_NAME', "UF_URL"],
         "filter" => [
             "IBLOCK_ID" => $iblockId,
             "CODE" => $region
@@ -51,14 +51,14 @@ if($region) {
     ])->fetchObject();
 }
 
-if($regionObject->getUfIsCity()) {
+if($regionObject && $regionObject->getUfIsCity()) {
 
     $cityObject = $regionObject;
 
 } else if($city) {
 
     $cityObject = $entity::getList([
-        "select" => ["*", "UF_IS_CITY", "UF_STATS", "UF_PREV_STATS", 'UF_R_NAME'],
+        "select" => ["*", "UF_IS_CITY", "UF_STATS", "UF_PREV_STATS", 'UF_R_NAME', "UF_URL"],
         "filter" => [
             "IBLOCK_ID" => $iblockId,
             "CODE" => $city
@@ -205,7 +205,7 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                 <?php if(count($cityObjects) > 0) { ?>
                 <div class="col">
                     <div class="dropdown">
-                        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                        <button class="btn btn-secondary dropdown-toggle mb-3" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
                             <?=$cityObject->getName()?>
                         </button>
                         <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1" style="max-height:200px; overflow-y:auto;">
@@ -220,10 +220,16 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                     </div>
                 </div>
                 <?php } ?>
+                <div class="col">
+                    <button class="btn btn-outline-success mb-2 ajax-objects-map" data-ajax-url="/realty/sales/ajax/map.objects.php?CID=<?=$cityObject->getId()?>" data-bs-toggle="modal" data-bs-target="#mapObjectsModal"><i class="bi bi-geo-alt-fill"></i> Объекты на карте</button>
+                </div>
             </div>
             <div class="d-flex">
                 <div style="margin-right: 12px; line-height: 15px; font-size: 0.9rem;"><small>Просмотры<br>за месяц</small></div>
-                <div style="padding-top: 3px;"><span class="btn btn-sm btn-outline-secondary mb-3" target="_blank"><?=\Kimet\Trade\Repository\Realty\ViewsRepository::views($cityObject->getId());?></span></div>
+                <?php
+                $views = \Kimet\Trade\Repository\Realty\ViewsRepository::views($cityObject->getId());
+                ?>
+                <div style="padding-top: 3px;"><span class="btn btn-sm btn-outline-secondary mb-3" target="_blank"><?=($views ? $views->getUfViews() : 0)?></span></div>
             </div>
         </div>
             <div class="container p-0 mt-2 mb-3">
@@ -302,8 +308,8 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                                             $totalApartmentsAggRealised = ($arStats["apartmentsAggRealised"] - $arPrevStats["apartmentsAggRealised"]);
                                             ?>
                                             <p class="fs-7 mb-0"><?=number_format($arStats["apartmentsAggRealised"], 0, ',', ' ')?>
-                                                <?php if($totalApartmentsAggRealised > 0) { ?>
-                                                <sup class="text-success">&nbsp;+<?=number_format($totalApartmentsAggRealised, 0, ',', ' ')?></sup>
+                                                <?php if(false && $totalApartmentsAggRealised != 0) { ?>
+                                                <sup class="<?=($totalApartmentsAggRealised > 0 ? "text-success" : "text-danger")?>">&nbsp<?=($totalApartmentsAggRealised > 0 ? "+" : "")?><?=number_format($totalApartmentsAggRealised, 0, ',', ' ')?></sup>
                                                 <?php } ?>
                                             </p>
                                             <p class="fs-7 mb-0 text-secondary">проданных квартир</p>
@@ -336,8 +342,15 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                                         <span class="lh-1 me-3 bg-success-subtle text-success rounded-circle p-1 d-flex align-items-center justify-content-center">
                                             <i class="bi bi-arrow-right-short bsb-rotate-n45"></i>
                                         </span>
+                                        <?php
+                                        $apartmentsAggTotal = ($arStats["apartmentsAggTotal"] - $arPrevStats["apartmentsAggTotal"]);
+                                        ?>
                                         <div>
-                                            <p class="fs-7 mb-0"><?=number_format($arStats["apartmentsAggTotal"], 0, '.', ' ')?></p>
+                                            <p class="fs-7 mb-0"><?=number_format($arStats["apartmentsAggTotal"], 0, '.', ' ')?>
+                                                <?php if(false && $apartmentsAggTotal != 0) { ?>
+                                                    <sup class="<?=($apartmentsAggTotal > 0 ? "text-success" : "text-danger")?>">&nbsp<?=($apartmentsAggTotal > 0 ? "+" : "")?><?=number_format($apartmentsAggTotal, 0, ',', ' ')?></sup>
+                                                <?php } ?>
+                                            </p>
                                             <p class="fs-7 mb-0 text-secondary">из общего числа квартир</p>
                                         </div>
                                     </div>
@@ -414,7 +427,7 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                         <div class="col-12 col-sm-7 col-md-8 col-lg-9 col-xl-9">
                             <div class="row mb-3 mt-3 mt-sm-0">
                                 <div class="col-auto mt-1">
-                                    <h5 class="card-title border-0 mt-0 mb-0 pb-0"><?php if(false) { ?>#<?=$realtyObject->getId()?>, <?php } ?><?=$realtyObject->getName()?></h5>
+                                    <h5 class="card-title border-0 mt-0 mb-0 pb-0"><a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/"><?php if($USER->IsAdmin()) { ?>#<?=$realtyObject->getId()?>, <?php } ?><?=$realtyObject->getName()?></a></h5>
                                     <?php if($realtyObject->getShortAddr()->getValue()) { ?>
                                     <div class="card-address mb-2 text-secondary"><small><?=$realtyObject->getShortAddr()->getValue()?></small></div>
                                     <?php } ?>
@@ -422,13 +435,14 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                                     <?php if($USER->IsAdmin()) { ?>
                                         <button class="btn btn-sm btn-outline-secondary mb-2">Квартиры в продаже</button>
                                     <?php } ?>
+                                    <a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/" class="btn btn-sm btn-success mb-2">Подробнее</a>
                                 </div>
                                 <div class="col-auto">
                                     <?php if($realtyObject->getAvgPrice()->getValue()) { ?><div class="p-3 pb-1 pt-1 bg-light rounded fs-6" style="line-height: 20px"><div><small>Средняя цена,  руб.</small></div><div style="text-align: center"><strong><?=number_format($realtyObject->getAvgPrice()->getValue(), 0, '.', ' ')?></strong></div></div><?php } ?>
                                 </div>
                                 <div class="col ms-auto text-end">
                                     <div class="developer-name"><?=$realtyObject->getDeveloper()->getElement()->getName()?></div>
-                                    <button data-ajax-url="/realty/sales/ajax/developer.php?ID=<?=$realtyObject->getDeveloper()->getElement()->getId()?>" class="btn btn-sm btn-outline-dark ajax-modal" data-bs-toggle="modal" data-bs-target="#developerModal">Контакты застройщика</button>
+                                    <button data-ajax-url="/realty/sales/ajax/developer.php?OID=<?=$realtyObject->getId()?>&ID=<?=$realtyObject->getDeveloper()->getElement()->getId()?>" class="btn btn-sm btn-outline-dark ajax-modal" data-bs-toggle="modal" data-bs-target="#developerModal">Контакты застройщика</button>
                                 </div>
                             </div>
 
@@ -530,6 +544,20 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                     </div>
                     <div class="modal-body p-0">
                         <div id="objectMap" style="width: 100%; height: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="mapObjectsModal" class="modal fade right wide">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Объекты на карте</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-0">
+                        <div id="objectsMap" style="width: 100%; height: 100%"></div>
                     </div>
                 </div>
             </div>

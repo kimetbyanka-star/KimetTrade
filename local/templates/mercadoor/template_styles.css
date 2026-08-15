@@ -6,6 +6,13 @@
 	/*border-bottom: 1px solid #eee;*/
 }
 
+.navbar-brand .slogan {
+	font-size: 70%;
+	color: #666;
+	line-height: 11px;
+	letter-spacing: 0.28em;
+}
+
 @media (max-width: 979px) {
 	.navbar-brand {
 		margin-right: 4px!important;
@@ -13,7 +20,6 @@
 }
 
 .navbar + div {
-	margin-top: 68px;
 }
 
 .navbar + div.dropdown {
@@ -153,22 +159,22 @@ footer {
 	line-height: 20px;
 }
 
-.card .card-property p {
+.card .card-property p, .statistic-property p {
 	overflow: hidden;
 	font-size: 90%;
 	margin-bottom: 4px;
 }
-.card .card-property p:after {
-	content:'.......................................................................................';
+.card .card-property p:after, .statistic-property p:after {
+	content:'...................................................................................................................................';
 	display: block;
 	white-space: nowrap;
 	overflow: hidden;
 }
-.card .card-property p span:first-of-type {
+.card .card-property p span:first-of-type, .statistic-property p span:first-of-type {
 	float:left;
 	margin-right: 10px;
 }
-.card .card-property p span:last-of-type {
+.card .card-property p span:last-of-type, .statistic-property p span:last-of-type {
 	float:right;
 	margin-left: 10px;
 }
@@ -264,8 +270,8 @@ footer {
 .modal.right .modal-dialog {
 	position: fixed;
 	margin: 0;
-	width: 400px;
-	max-width: 90%;
+	width: 500px;
+	max-width: 95%;
 	height: 100%;
 	right: 0;
 	top: 0;
@@ -306,6 +312,15 @@ footer {
 .realty-objects .developer-name {
 	font-size: 0.6rem !important;
 	margin-bottom: 6px;
+}
+
+h2.widjet-name {
+	font-size: 1rem !important;
+	margin-bottom: 6px;
+	font-weight: normal;
+	text-transform: uppercase;
+	border-bottom: 1px solid #ccc;
+	margin-bottom: 12px;
 }
 
 /* Контейнер слайдера */
@@ -369,11 +384,18 @@ footer {
 	display: flex;
 	justify-content: center;
 	gap: 8px;
-	padding: 12px;
-	margin-top: -32px;
+	padding: 12px 12px;
+	/*margin-top: -32px;*/
+	bottom: 10px;
 	z-index: 999;
 	position: absolute;
 	width: 100%;
+	flex-wrap: wrap;
+}
+
+.workspace-object-realty .slider-custom-dots {
+	flex-wrap: wrap;
+	padding: 0px 12px;
 }
 
 .slider-custom-dot {
@@ -407,7 +429,13 @@ footer {
 	pointer-events: none;
 }
 
-/* Контейнер миниатюр - делаем горизонтальную прокрутку */
+.workspace-object-realty .slider-counter {
+	top: 12px;
+	bottom: auto;
+	right: 12px;
+}
+
+	/* Контейнер миниатюр - делаем горизонтальную прокрутку */
 .lg-thumb-item {
 	display: inline-block !important;
 	float: none !important;
@@ -444,29 +472,116 @@ footer {
 
 .custom-house-marker {
 	background-image: url('/local/templates/mercadoor/images/house.svg'); /* Ссылка на вашу иконку домика */
-	background-size: contain;
+	background-size: 32px 32px;
 	background-repeat: no-repeat;
+	min-width: 32px;
 	height: 40px;
 	cursor: pointer;
 	transition: transform 0.2s;
 	margin-top: -40px;
 	margin-left: -12px;
 }
+.custom-house-marker .marker-info.marker-popup {
+	display: none;
+	position: absolute;
+	top: 0;
+	left: 0;
+	transform: translate(-15px, 0px);
+	z-index: 1000;
+}
 .custom-house-marker:hover {
 	transform: scale(1.1);
 }
+.custom-house-marker:hover .marker-info.marker-popup {
+	display: block;
+}
 
-.custom-house-marker .title {
-	white-space: nowrap;
+.custom-house-marker .marker-info .info {
+	border-radius: 6px;
 	margin-left: 50px;
 	background: rgba(255, 255, 255, 0.8);
-	padding: 0px 12px;
+	width: 250px;
+	overflow: hidden;
+}
+
+.custom-house-marker:hover .marker-info .info {
+	background: rgba(255, 255, 255, 0.95);
+}
+
+.custom-house-marker .title {
+	padding: 6px 12px 4px 12px;
+	max-height: 40px;
+	overflow: hidden;
+	line-height: 16px;
+	font-size: 14px;
 }
 
 .custom-house-marker .description {
-	margin-left: 50px;
 	font-size: 11px;
 	line-height: 13px;
-	background: rgba(255, 255, 255, 0.8);
 	padding: 0px 12px 8px 12px;
+}
+
+.custom-house-marker .price {
+	font-size: 11px;
+	line-height: 13px;
+	padding: 0px 12px 8px 12px;
+}
+
+.custom-house-marker .picture {
+	text-align: center;
+	max-height: 200px;
+	overflow: hidden;
+}
+
+.custom-house-marker .price span {
+	font-weight: bold;
+	white-space: nowrap;
+}
+
+.fullscreen {
+	width: 28px;
+	height: 28px;
+	cursor: pointer;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath fill='%23555' d='M5 5v6h2V7h4V5H5zm14 0v2h4v4h2V5h-6zm-4 16h4v4h2v-6h-2v4h-4v2zm-8-2v-4H5v6h6v-2H7z'/%3E%3C/svg%3E");
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+}
+
+/* Иконка для выхода из полноэкранного режима */
+.fullscreen.exit-fullscreen {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath fill='%23555' d='M7 7h4V5H5v6h2V7zm10 0h4v4h2V5h-6v2zm-8 14H7v-4H5v6h6v-2zm10 0h-4v2h6v-6h-2v4z'/%3E%3C/svg%3E");
+}
+
+.table-modal th {
+
+	font-weight: lighter;
+}
+
+.file-input-hidden {
+	display: none;
+}
+
+.custom-file-upload .file-label {
+	cursor: pointer;
+	display: inline-block;
+	padding: 4px 12px;
+	text-align: left;
+}
+
+.custom-file-upload .file-label i {
+	display: block!important;
+}
+
+a:active {
+	cursor: pointer;
+}
+
+.widjet-flats-payed .card {
+	width: calc(20% - 13px);
+}
+
+.widjet-flats-payed .card .card-image, .widjet-flats-payed .card .card-image .realty-slider {
+	min-height: 170px;
 }

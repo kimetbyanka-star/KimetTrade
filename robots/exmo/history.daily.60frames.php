@@ -14,7 +14,7 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.ph
 
 $tickers = \Bitrix\Iblock\Elements\ElementTickersTable::getList([
     'select' => ['ID', 'CODE', 'NAME', 'PERIODS.ITEM'],
-    'filter' => ['ACTIVE' => 'Y', 'IBLOCK_SECTION_ID' => 9, 'VISIBLE.ITEM.XML_ID' => 'Y', 'PERIODS.ITEM.XML_ID' => $PERIOD],
+    'filter' => [/*'ID' => 2037, */'ACTIVE' => 'Y', 'IBLOCK_SECTION_ID' => 9, 'VISIBLE.ITEM.XML_ID' => 'Y', 'PERIODS.ITEM.XML_ID' => $PERIOD],
     'order' => ['SORT' => 'ASC']
 ])->fetchCollection();
 

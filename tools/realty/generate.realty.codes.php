@@ -25,3 +25,16 @@ foreach ($cities as $city) {
     $city->setCode($code);
     $city->save();
 }
+
+$realtyObjects = \Bitrix\Iblock\Elements\ElementRealtyObjectsTable::getList([
+    'select' => ['ID', 'NAME'],
+    "order" => ["SORT" => "ASC"],
+])->fetchCollection();
+
+foreach ($realtyObjects as $realtyObject) {
+
+    $arParams = array("replace_space" => "-","replace_other" => "-");
+    $code = strtolower(Cutil::translit($realtyObject->getName(), "ru", $arParams))."-".$realtyObject->getId();
+    $realtyObject->setCode($code);
+    $realtyObject->save();
+}

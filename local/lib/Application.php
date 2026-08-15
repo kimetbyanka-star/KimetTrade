@@ -60,6 +60,19 @@ class Application
         return $bot;
     }
 
+    public static function getMaxBotInstance():\BushlanovDev\MaxMessengerBot\Api
+    {
+
+        $rawLogger = new Logger('raw_logger');
+        $rawLogger->pushHandler(new StreamHandler($_SERVER["DOCUMENT_ROOT"] . '/bots/logs/max.log', Logger::DEBUG));
+
+        $token = Application::getEnvConfigParam('max-bot.token');
+        $bot = new \BushlanovDev\MaxMessengerBot\Api($token, null, null, $rawLogger);
+        //$bot = new \PHPMaxBot($token);
+
+        return $bot;
+    }
+
     public static function getEnvConfigParam(string $name, $default = null)
     {
         global $envConfig;
@@ -161,6 +174,10 @@ class Application
         );
 
         FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/entities/max'
+        );
+
+        FileLoader::includeFromDirectory(
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/entities/tickers',
             ['ContentPlatformsElementTable.php']
         );
@@ -202,13 +219,25 @@ class Application
         );
 
         FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/bots/max/helpers'
+        );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/bots/max/conversations'
+        );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/bots/max/callbacks'
+        );
+
+        FileLoader::includeFromDirectory(
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/indicators',
             ['CoreIndicator.php']
         );
 
         FileLoader::includeFromDirectory(
-            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/components',
-            ['AbstractForm.php', 'AbstractFormController.php']
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/components/forms',
+            ['AbstractForm.php', 'AbstractFormController.php', 'AbstractValidator.php']
         );
 
         FileLoader::includeFromDirectory(

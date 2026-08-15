@@ -7,6 +7,7 @@ $APPLICATION->SetPageProperty("keywords", "криптовалюты, сигна�
 use \Kimet\Trade\Application;
 
 ?>
+<div class="alert alert-danger">В даный момент биржа EXMO.me работает нестабильно.<br />Данные могут не отражать реальную картину.</div>
 <div class="row justify-content-between">
     <div class="col-8 d-inline">
         <div class="d-flex">

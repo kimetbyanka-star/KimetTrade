@@ -41,12 +41,15 @@ if($startStat = RealtyObjectsStatTable::getList([
     }
 
     $statObjects = RealtyObjectsStatTable::getList([
+        "select" => ["UF_OBJECT", "UF_PARAM", "UF_VALUE"],
         "filter" => ["UF_DATE" => $startStat->getUfDate(), "UF_BLOCK" => "sales"]
-    ])->fetchCollection();
+    ])->fetchAll();
     foreach($statObjects as $statObject) {
 
-        $stats[$statObject->getUfObject()][$statObject->getUfParam()] = $statObject->getUfValue();
+        //$stats[$statObject->getUfObject()][$statObject->getUfParam()] = $statObject->getUfValue();
+        $stats[$statObject["UF_OBJECT"]][$statObject["UF_PARAM"]] = $statObject["UF_VALUE"];
     }
+    unset($statObjects);
 
     $realtyObjects = \Bitrix\Iblock\Elements\ElementRealtyObjectsTable::getList([
         'select' => ['ID', 'CODE', 'NAME', 'XML_ID', 'IBLOCK_SECTION_ID', 'AVG_PRICE', 'SQUARE_LIVING', 'DATE_READY', 'UPDATE_DATE', 'INVEST_MERGE', 'IPOTEKA_MERGE'],

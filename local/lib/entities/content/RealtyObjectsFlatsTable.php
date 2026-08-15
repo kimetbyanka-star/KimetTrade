@@ -82,6 +82,24 @@ class RealtyObjectsFlatsTable extends DataManager
                     'title' => "Объект",
                 ]
             ),
+            new IntegerField(
+                'UF_PLAN',
+                [
+                    'title' => "План помещения",
+                ]
+            ),
+            new IntegerField(
+                'UF_PRICE',
+                [
+                    'title' => "Ценовое предложение",
+                ]
+            ),
+            new BooleanField(
+                'UF_FOR_SALE',
+                [
+                    'title' => "В продаже",
+                ]
+            ),
         ];
     }
 }

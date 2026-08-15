@@ -54,8 +54,8 @@ class ExmoHttpConnector extends \Kimet\Trade\Connectors\JsonHttpConnector
                 'M' => 60 * 60 * 24 * 30,
             };
             if($endTime > $to) $endTime = $to;
-
             $data = $this->getCandles($symbol, $resolution, $startTime, $endTime, $dataClass);
+
             if(empty($dataTotal)) $dataTotal = $data;
             else $dataTotal->merge($data);
 

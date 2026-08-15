@@ -7,6 +7,9 @@ use PhpAmqpLib\Connection\AMQPStreamConnection;
 use PhpAmqpLib\Message\AMQPMessage;
 use SergiX44\Nutgram\Telegram\Types\Keyboard\InlineKeyboardButton;
 use SergiX44\Nutgram\Telegram\Types\Keyboard\InlineKeyboardMarkup;
+use BushlanovDev\MaxMessengerBot\Models\Attachments\Requests\InlineKeyboardAttachmentRequest;
+use BushlanovDev\MaxMessengerBot\Models\Attachments\Buttons\Inline\CallbackButton;
+use BushlanovDev\MaxMessengerBot\Enums\MessageFormat;
 
 abstract class BaseTask
 {
@@ -229,7 +232,7 @@ abstract class BaseTask
         return self::getTasksEntityClass()::add($fields);
     }
 
-    protected function sendMessageInBot(string $message, int $chatId) {
+    protected function sendMessageInTelegramBot(string $message, int $chatId) {
 
         $app = \Kimet\Trade\Application::getInstance();
         $bot = $app->getNutgramInstance();
@@ -240,7 +243,18 @@ abstract class BaseTask
         );
     }
 
-    protected function sendMessageInBotYN(string $message, int $chatId, string $questionPrefix) {
+    protected function sendMessageInMaxBot(string $message, int $chatId) {
+
+        $app = \Kimet\Trade\Application::getInstance();
+        $bot = $app->getMaxBotInstance();
+
+        $bot->sendMessage(
+            text: $message,
+            chatId: $chatId
+        );
+    }
+
+    protected function sendMessageInTelegramBotYN(string $message, int $chatId, string $questionPrefix) {
 
         $app = \Kimet\Trade\Application::getInstance();
         $bot = $app->getNutgramInstance();
@@ -256,28 +270,75 @@ abstract class BaseTask
         );
     }
 
-    protected function sendMessageInBotManagers(string $message) {
+    protected function sendMessageInMaxBotYN(string $message, int $chatId, string $questionPrefix) {
+
+        $app = \Kimet\Trade\Application::getInstance();
+        $bot = $app->getMaxBotInstance();
+
+        $bot->sendMessage(
+            text: $message,
+            chatId: $chatId,
+            attachments: [
+                new InlineKeyboardAttachmentRequest([
+                    [new CallbackButton('Да', $questionPrefix . ':yes')],
+                    [new CallbackButton('Нет', $questionPrefix . ':no')],
+                ]),
+            ],
+            format: MessageFormat::Markdown
+        );
+    }
+
+    protected function sendMessageInTelegramBotManagers(string $message) {
 
         $userIds = \Kimet\Trade\Bots\Telegram\Helpers\Bot::getManageUserIds();
         foreach ($userIds as $userId) {
 
             $chatId = \Kimet\Trade\Bots\Telegram\Helpers\Bot::getChatId($userId);
 
-            $this->sendMessageInBot(
+            $this->sendMessageInTelegramBot(
                 message: $message,
                 chatId: $chatId
             );
         }
     }
 
-    protected function sendMessageInBotYN2Managers(string $message, $task) {
+    protected function sendMessageInMaxBotManagers(string $message) {
+
+        $userIds = \Kimet\Trade\Bots\Max\Helpers\Bot::getManageUserIds();
+        foreach ($userIds as $userId) {
+
+            $chatId = \Kimet\Trade\Bots\Max\Helpers\Bot::getChatId($userId);
+
+            $this->sendMessageInTelegramBot(
+                message: $message,
+                chatId: $chatId
+            );
+        }
+    }
+
+    protected function sendMessageInTelegramBotYN2Managers(string $message, $task) {
 
         $userIds = \Kimet\Trade\Bots\Telegram\Helpers\Bot::getManageUserIds();
         foreach ($userIds as $userId) {
 
             $chatId = \Kimet\Trade\Bots\Telegram\Helpers\Bot::getChatId($userId);
 
-            $this->sendMessageInBotYN(
+            $this->sendMessageInTelegramBotYN(
+                message: $message,
+                chatId: $chatId,
+                questionPrefix: $this->typeTask . ':' . $task->getId()
+            );
+        }
+    }
+
+    protected function sendMessageInMaxBotYN2Managers(string $message, $task) {
+
+        $userIds = \Kimet\Trade\Bots\Max\Helpers\Bot::getManageUserIds();
+        foreach ($userIds as $userId) {
+
+            $chatId = \Kimet\Trade\Bots\Max\Helpers\Bot::getChatId($userId);
+
+            $this->sendMessageInMaxBotYN(
                 message: $message,
                 chatId: $chatId,
                 questionPrefix: $this->typeTask . ':' . $task->getId()

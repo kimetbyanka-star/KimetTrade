@@ -100,6 +100,12 @@ class RealtyObjectsViewsTable extends DataManager
                     'title' => "Просмотры детальной страницы",
                 ]
             ),
+            new IntegerField(
+                'UF_MAP_VIEWS',
+                [
+                    'title' => "Просмотры карты",
+                ]
+            )
         ];
     }
 }

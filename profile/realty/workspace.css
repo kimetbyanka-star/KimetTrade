@@ -1,0 +1,57 @@
+.plan-item-picture {
+    position: relative;
+}
+
+.plan-item-picture .preview-picture {
+    border-radius: 12px;
+    height: 170px;
+    width: 170px;
+    text-align: center;
+    background: white;
+    margin-bottom: 10px;
+}
+
+.plan-item-picture .delete-action {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    border-radius: 8px;
+    background: white;
+    border: 1px solid;
+    width: 28px;
+    height: 28px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.ajax-list-object-prices .price-item {
+    font-size: 90%;
+    position: relative;
+}
+
+.ajax-list-object-prices .price-item .rooms .room,
+.ajax-list-object-prices .price-item .floors .floor {
+    padding: 2px;
+    width: 23px;
+    text-align: center;
+    font-size: 80%;
+    font-weight: 500;
+}
+
+.ajax-list-object-prices .price-item .actions {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+}
+
+.ajax-list-object-prices .price-item .actions .action {
+    /*border-radius: 8px;
+    background: #fff;
+    border: 1px solid;*/
+    width: 23px;
+    height: 23px;
+    text-align: center;
+    cursor: pointer;
+    display: block;
+    font-size: 110%;
+}

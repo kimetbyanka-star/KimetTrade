@@ -10,13 +10,15 @@ class Permission extends Data
     protected string $name;
     protected string $description;
     protected string $type;
+    protected array $params;
 
-    public function __construct(string $code, string $name, string $description, string $type)
+    public function __construct(string $code, string $name, string $description, string $type, array $params = [])
     {
         $this->code = $code;
         $this->name = $name;
         $this->description = $description;
         $this->type = $type;
+        $this->params = $params;
     }
 
     public static function fromArray(array $data): self
@@ -25,7 +27,8 @@ class Permission extends Data
             (string) $data['code'],
             (string) $data['name'],
             (string) $data['description'],
-            (string) $data['type']
+            (string) $data['type'],
+            (array) $data['params'] ?? []
         );
     }
 
@@ -49,11 +52,18 @@ class Permission extends Data
         return $this->type;
     }
 
+    public function getParam($code): string
+    {
+        return $this->params[$code] ?? '';
+    }
+
     public function access(): bool
     {
+        if($this->getCode() == "") return false;
+
         if($this->getType()) {
             $typeClass = $this->getType();
-            return $typeClass::allow();
+            if(class_exists($typeClass)) return $typeClass::allow($this->params);
         }
 
         return false;
