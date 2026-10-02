@@ -64,4 +64,20 @@ $arUrlRewrite=array (
             'PATH' => '/content/reviews/index.php',
             'SORT' => 500,
         ),
+    8 =>
+        array (
+            'CONDITION' => '#^/bonds/(.*)/ticker/(.*)/#',
+            'RULE' => 'section=$1&code=$2',
+            'ID' => NULL,
+            'PATH' => '/bonds/ticker/index.php',
+            'SORT' => 600,
+        ),
+    9 =>
+        array (
+            'CONDITION' => '#^/bonds/(.*)/#',
+            'RULE' => 'section=$1',
+            'ID' => NULL,
+            'PATH' => '/bonds/index.php',
+            'SORT' => 700,
+        ),
 );

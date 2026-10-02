@@ -8,12 +8,19 @@ $aMenuLinks = Array(
         ""
     ),
     Array(
+        "Облигации",
+        "/bonds/ofz/",
+        Array(),
+        Array(),
+        ""
+    ),
+    /*Array(
         "Криптовалюты",
         "/crypto/",
         Array(),
         Array(),
         ""
-    ),
+    ),*/
     Array(
         "Недвижимость",
         "/realty/sales/moskva-gorod/moskva/",

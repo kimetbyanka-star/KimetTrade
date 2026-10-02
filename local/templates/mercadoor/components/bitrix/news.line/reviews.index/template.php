@@ -24,7 +24,7 @@ $this->setFrameMode(true);
             </div>
             <div class="card-body">
                 <div  style="overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical;">
-                    <?echo $arItem["DETAIL_TEXT"]?>
+                    <?echo ($arItem["PREVIEW_TEXT"] ? $arItem["PREVIEW_TEXT"] : $arItem["DETAIL_TEXT"]) ?>
                 </div>
                 <div class="pt-3"><a href="<?echo $arItem["DETAIL_PAGE_URL"]?>" class="btn btn-secondary">Подробнее</a></div>
             </div>

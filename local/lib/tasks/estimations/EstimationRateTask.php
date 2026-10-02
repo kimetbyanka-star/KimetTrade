@@ -28,7 +28,7 @@ class EstimationRateTask extends BaseTask
                 [
                     'LOGIC' => 'OR',
                     'CNT_ESTIMATIONS_VALUE' => false,
-                    '<CNT_ESTIMATIONS_VALUE' => 6
+                    '<CNT_ESTIMATIONS_VALUE' => 3
                 ]
             ],
             'order' => [
@@ -170,7 +170,7 @@ class EstimationRateTask extends BaseTask
 
         $variant = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(
             [
-                'filter' => ['=IBLOCK_SECTION_ID' => 3, 'TICKER.ELEMENT.ID' => $tickerId],
+                'filter' => ['ACTIVE' => 'Y', '=IBLOCK_SECTION_ID' => 3, 'TICKER.ELEMENT.ID' => $tickerId],
                 'select' => ['ID', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS']
             ]
         )->fetchObject();

@@ -15,10 +15,10 @@ if($USER->IsAuthorized()) {
     $currentUser = \Bitrix\Main\Engine\CurrentUser::get();
 
     $app = \Kimet\Trade\Application::getInstance();
-    $bot = $app->getNutgramInstance();
+    $bot = $app->getMaxBotInstance();
     $user = Kimet\Trade\Helpers\System\User::get($currentUser->getId());
 
-    $chat = \Kimet\Trade\Entities\Telegram\TelegramChatsTable::getList([
+    $chat = \Kimet\Trade\Entities\Max\MaxChatsTable::getList([
         "filter" => [
             "UF_USER_ID" => $currentUser->getId()
         ]
@@ -27,15 +27,15 @@ if($USER->IsAuthorized()) {
     $variant = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(
         [
             'filter' => ['=ID' => $id],
-            'select' => ['ID', 'NAME', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS', 'UPDATE_PERIOD', 'UPDATED_DATATIME']
+            'select' => ['ID', 'NAME', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS', 'UPDATE_PERIOD', 'UPDATED_DATETIME']
         ]
     )->fetchObject();
 
-    $typeId = \Kimet\Trade\Entities\Telegram\TelegramSubscriptionsTable::typeIdByCode($typeCode);
+    $typeId = \Kimet\Trade\Entities\Max\MaxSubscriptionsTable::typeIdByCode($typeCode);
 
     if($chat && $variant && $typeId > 0) {
 
-        $subscription = \Kimet\Trade\Entities\Telegram\TelegramSubscriptionsTable::getList([
+        $subscription = \Kimet\Trade\Entities\Max\MaxSubscriptionsTable::getList([
             "filter" => [
                 "UF_TYPE" => $typeId,
                 "UF_ENTITY_ID" => $id,
@@ -48,7 +48,7 @@ if($USER->IsAuthorized()) {
 
             if(!$subscription) {
 
-                $subscription = \Kimet\Trade\Entities\Telegram\TelegramSubscriptionsTable::createObject();
+                $subscription = \Kimet\Trade\Entities\Max\MaxSubscriptionsTable::createObject();
                 $subscription->setUfType($typeId);
                 $subscription->setUfEntityId($id);
                 $subscription->setUfChat($chat->getId());
@@ -60,7 +60,7 @@ if($USER->IsAuthorized()) {
                 $subscription->save();
                 $bot->sendMessage(
                     text: "Вы подписались на уведомления \"".$variant->getName()."\"",
-                    chat_id: $chat->getUfChatId()
+                    chatId: $chat->getUfChatId()
                 );
             }
 

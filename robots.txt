@@ -19,6 +19,7 @@ Disallow: /*BACKURL=*
 Disallow: /*back_url=*
 Disallow: /*BACK_URL=*
 Disallow: /*back_url_admin=*
+Disallow: /*show_page_exec_time=*
 Disallow: /*index.php$
 Disallow: /blog/TheGascon/post_edit.php
 Disallow: /profile/edit/
@@ -26,6 +27,8 @@ Disallow: /robots/*
 Disallow: /tools/*
 Disallow: /manager/*
 Disallow: /services/*
+Disallow: /crypto/*
+Disallow: /_crypto_old_/*
 
 Host: mercadoor.ru
 Sitemap: https://mercadoor.ru/sitemap.php

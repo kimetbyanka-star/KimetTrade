@@ -1,0 +1,6 @@
+<?
+$sSectionName = "Облигации";
+$arDirProperties = Array(
+
+);
+?>

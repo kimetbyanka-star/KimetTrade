@@ -33,7 +33,7 @@ while($ticker = $tickers->fetchObject()) {
             $indicatorVariant->addToParams(new \Bitrix\Iblock\ORM\PropertyValue(15, 'CANDLES'));
             $indicatorVariant->setUpdatePeriod($timeRefresh[0]);
             $indicatorVariant->setUpdatePeriodMinutes($timeRefresh[1]);
-            $indicatorVariant->setUpdatedDatatime(new \Bitrix\Main\Type\DateTime());
+            $indicatorVariant->setUpdatedDatetime(new \Bitrix\Main\Type\DateTime());
             $indicatorVariant->setButtonTitle("Направление");
             $result = $indicatorVariant->save();
             $errors = $result->getErrors();

@@ -24,7 +24,8 @@ class RbkParserListTask extends BaseTask
         $ticker = $this->getParam('ticker');
         $tags = $this->getParam('tags');
 
-        $urlJson = 'https://www.rbc.ru/search/ajax/?project=rbcnews&tag='.$tags.'&page=0';
+        //$urlJson = 'https://www.rbc.ru/search/ajax/?project=rbcnews&tag='.$tags.'&page=0';
+        $urlJson = 'https://www.rbc.ru/search/ajax/?query='.$tags.'&page=0';
 
         if($parserClass) {
 

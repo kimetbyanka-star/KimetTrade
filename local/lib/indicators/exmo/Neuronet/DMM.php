@@ -120,7 +120,7 @@ class DMM extends \Kimet\Trade\Indicators\CoreIndicator
             $filePoints = $this->getFileWithPoints();
             if(file_exists($filePoints)) {
 
-                $lastUpdatedDatetime = new \Bitrix\Main\Type\DateTime($variant->getUpdatedDatatime()->getValue(), 'd.m.Y H:i:s');
+                $lastUpdatedDatetime = new \Bitrix\Main\Type\DateTime($variant->getUpdatedDatetime()->getValue(), 'd.m.Y H:i:s');
                 $filetime = filemtime($filePoints);
                 if($lastUpdatedDatetime->getTimestamp() < $filetime) $bNeedLearning = true;
             }

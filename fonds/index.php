@@ -30,6 +30,22 @@ $APPLICATION->SetPageProperty("keywords", "ИИФ, акции, индекс, М�
     <div class="badge p-0"><i class="bi bi-arrow-up-right text-success"></i><i class="bi bi-arrow-down-right text-danger"></i></div> - возможная смена тренда с повышения на понижение<br />
     <div class="badge p-0"><i class="bi bi-arrow-down-right text-danger"><i class="bi bi-arrow-up-right text-success"></i></i></div> - возможная смена тренда с понижения на повыжение
     </p>
+
+    <div id="tickerEventsModal" class="modal fade right">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">События</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="ajax-ticker-events">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script type="text/javascript">
 
         const grid = new Grid({
@@ -111,7 +127,7 @@ $APPLICATION->SetPageProperty("keywords", "ИИФ, акции, индекс, М�
                     title: 'Действия',
                     width: '150px',
                     align: 'center',
-                    formatter: (_, row) => '<a href="/fonds/ticker/' + row.code + '/" class="btn btn-sm btn-outline-secondary link">Подробнее</a>',
+                    formatter: (_, row) => '<a href="/fonds/ticker/' + row.code + '/" class="btn btn-sm btn-outline-success link d-block">Подробнее</a>' + (row.events > 0 ? '<a href="#" data-ajax-href="/fonds/ajax/events/?code=' + row.code + '" class="btn btn-sm btn-outline-secondary link ajax-ticker-events-modal d-block mt-2" data-bs-toggle="modal" data-bs-target="#tickerEventsModal">События: ' + row.nowEvents + ' / ' + row.events + '</a>' : ''),
                     hiddenMobile: true
                     //mobileFormatter: (_, row) => '<a href="/fonds/ticker/' + row.code + '/" class="btn btn-sm btn-outline-secondary">...</a>'
                 }
@@ -136,6 +152,36 @@ $APPLICATION->SetPageProperty("keywords", "ИИФ, акции, индекс, М�
                         $(".grid-row").click(function () {
 
                             if($(this).find(".link").length) location.href = $(this).find(".link").attr("href");
+                        });
+
+                        $(".ajax-ticker-events-modal").click(function() {
+
+                            $.ajax({
+                                url: $(this).data('ajax-href'),
+                                success: function (data) {
+
+                                    if(data.success) {
+
+                                        var html = '';
+                                        if(data.events && data.events.length) {
+
+                                            data.events.forEach(function(item) {
+
+                                                html += '<div class="ticker-event-item border-bottom mb-2 pb-2">';
+                                                html += '<div class="date d-flex justify-content-between"><div>' + item.date + '</div></div>';
+                                                html += '<div class="content">' + item.content + '</div>';
+                                                html += '</div>';
+                                            });
+                                        } else {
+                                            html = '<p>Событий нет</p>';
+                                        }
+
+                                        $(".ajax-ticker-events").html(html);
+                                    }
+                                }
+                            });
+
+                            return false;
                         });
                     });
                 }

@@ -96,9 +96,51 @@ foreach ($estimations as $estimation) {
     $estimationByTicker[$estimation->getUfTicker()] = $estimation;
 }
 
+$tickerEvents = [];
+$tickerNowEvents = [];
+foreach ($tickers as $ticker) $tickerEvents[$ticker->getId()] = 0;
+
+if(count($tickerEvents)) {
+
+    $eventObjectsStat = \Kimet\Trade\Entities\Content\InterfaxEventsTable::getList([
+        "filter" => [
+            "UF_TICKER_ID" => array_keys($tickerEvents),
+            "UF_PROCESSED" => true
+        ],
+        "select" => [
+            "UF_TICKER_ID",
+            new \Bitrix\Main\Entity\ExpressionField(
+                'CNT',
+                'COUNT(*)'
+            )
+        ],
+        "group" => ["UF_TICKER_ID"]
+    ]);
+
+    while ($row = $eventObjectsStat->fetch()) $tickerEvents[$row["UF_TICKER_ID"]] = $row["CNT"];
+
+    $eventObjectsStat = \Kimet\Trade\Entities\Content\InterfaxEventsTable::getList([
+        "filter" => [
+            "UF_TICKER_ID" => array_keys($tickerEvents),
+            "UF_PROCESSED" => true,
+            "UF_DATE" => date("d.m.Y")
+        ],
+        "select" => [
+            "UF_TICKER_ID",
+            new \Bitrix\Main\Entity\ExpressionField(
+                'CNT',
+                'COUNT(*)'
+            )
+        ],
+        "group" => ["UF_TICKER_ID"]
+    ]);
+
+    while ($row = $eventObjectsStat->fetch()) $tickerNowEvents[$row["UF_TICKER_ID"]] = $row["CNT"];
+}
+
 foreach ($tickers as $ticker) {
 
-    if (!array_key_exists($ticker->getId(), $estimationByTicker)) continue;
+    //if (!array_key_exists($ticker->getId(), $estimationByTicker)) continue;
 
     $rate = $estimationByTicker[$ticker->getId()] ? $estimationByTicker[$ticker->getId()]->getUfRate() : 0;
     $rateRussia = round(($rate + 2 * $estimationByTicker[361]?->getUfRate()) / 3, 1);
@@ -182,14 +224,18 @@ foreach ($tickers as $ticker) {
         }
     }
 
-    $response[] = [
+    $itemTickerData = [
         "code" => $ticker->getCode(),
         "name" => $ticker->getName(),
-        "updatedDatetime" => $estimationByTicker[$ticker->getId()]?->getUfDatetime()->format("d.m.Y"),
+        "updatedDatetime" => array_key_exists($ticker->getId(), $estimationByTicker) ? $estimationByTicker[$ticker->getId()]?->getUfDatetime()->format("d.m.Y") : "",
         "iif" => $rateType,
         "iifPlusRussia" => $rateRussiaType,
-        "indicators" => $indicators
+        "indicators" => $indicators,
+        "events" => $tickerEvents[$ticker->getId()] ?? 0,
+        "nowEvents" => $tickerNowEvents[$ticker->getId()] ?? 0
     ];
+
+    $response[] = $itemTickerData;
 }
 
 header('Content-Type: application/json');

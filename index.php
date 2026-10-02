@@ -6,6 +6,10 @@ $APPLICATION->SetPageProperty("description", "Индекс информацио�
 $APPLICATION->SetPageProperty("keywords", "ИИФ, акции, индекс, ММВБ");
 $APPLICATION->SetPageProperty("not_show_h1", "Y");
 ?>
+<div class="row mb-4">
+    <div class="col-12 col-lg-12">
+    </div>
+    <div class="col-12 col-lg-12">
 <?$APPLICATION->IncludeComponent(
         "bitrix:news.line",
         "reviews.index",
@@ -15,7 +19,7 @@ $APPLICATION->SetPageProperty("not_show_h1", "Y");
                 "CACHE_TIME" => "300",
                 "CACHE_TYPE" => "A",
                 "DETAIL_URL" => "",
-                "FIELD_CODE" => array("DETAIL_TEXT", ""),
+                "FIELD_CODE" => array("DETAIL_TEXT", "PREVIEW_TEXT"),
                 "IBLOCKS" => array("15"),
                 "IBLOCK_TYPE" => "content",
                 "NEWS_COUNT" => "1",
@@ -25,6 +29,8 @@ $APPLICATION->SetPageProperty("not_show_h1", "Y");
                 "SORT_ORDER2" => "ASC"
         )
 );?>
+    </div>
+</div>
 <div class="row">
     <div class="col-12 col-lg-8">
         <?php
@@ -200,6 +206,7 @@ $APPLICATION->SetPageProperty("not_show_h1", "Y");
             <?php } ?>
             <div class="m-2"><a class="btn btn-outline-secondary" href="/fonds/">Все акции</a></div>
         </div>
+        <?php if(false) { ?>
         <h3>Криптовалюта</h3>
         <div class="ticker-estimations-block bg-light p-2">
             <?php foreach($estimations as $estimation) {
@@ -246,6 +253,7 @@ $APPLICATION->SetPageProperty("not_show_h1", "Y");
             <?php } ?>
             <div class="m-2"><a class="btn btn-outline-secondary" href="/crypto/">Все криптовалюты</a></div>
         </div>
+        <?php } ?>
     </div>
 </div>
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

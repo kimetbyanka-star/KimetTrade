@@ -35,6 +35,9 @@ $callback = function (AMQPMessage $msg) {
             }
         }
 
+        $timestamp = $data['timestamp'];
+        $scriptName = $data['script_name'];
+        //fwrite(STDOUT, '['.date('d.m.Y H:i:s').'] '.$msg->getRoutingKey().': '.$command.(count($paramLines) ? "[".implode(", ", $paramLines)."]" : "")." [Created: ".date('d.m.Y H:i:s', $timestamp).", ".$scriptName."]"."\n");
         fwrite(STDOUT, '['.date('d.m.Y H:i:s').'] '.$msg->getRoutingKey().': '.$command.(count($paramLines) ? "[".implode(", ", $paramLines)."]" : "")."\n");
 
     } catch (\Throwable $exception) {

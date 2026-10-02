@@ -50,28 +50,37 @@ abstract class  Extremum extends \Kimet\Trade\Indicators\CoreIndicator
         $period = $this->getParamValue('PERIOD');
         $candlesCount = (int)$this->getParamValue('CANDLES');
 
-        $connector = \Kimet\Trade\Connectors\TBankHttpConnector::getInstance();
-        $connector->setToken(Application::getEnvConfigParam('tbank.token'));
+        $pathToFile = $_SERVER["DOCUMENT_ROOT"].'/data/moex/candles/candles.'.strtolower($ticker->getCode()).'.'.strtolower($period).'.3000.0.json';
+        if(file_exists($pathToFile)) $candles = \Kimet\Trade\Data\Moex\CandlesChart::fromFile($pathToFile);
+        else {
 
-        $endTime = time();
-        $cntNeededCandles = 50 * ($candlesCount * 2 + 1);
-        if($cntNeededCandles > 3000) $cntNeededCandles = 3000;
-        $startTime = $endTime - $cntNeededCandles * match($period) {
-                'M1' => 60,
-                'M5' => 60 * 5,
-                'M15' => 60 * 15,
-                'M30' => 60 * 30,
-                'M60' => 60 * 60,
-                'M120' => 60 * 60 * 2,
-                'M240' => 60 * 60 * 4,
-                'D' => 60 * 60 * 24,
-                'W' => 60 * 60 * 24 * 7,
-                'M' => 60 * 60 * 24 * 30,
-                default => 60 * 60
-            };
+            $connector = \Kimet\Trade\Connectors\TBankHttpConnector::getInstance();
+            $connector->setToken(Application::getEnvConfigParam('tbank.token'));
 
-        $moexPeriod = $connector->innerPeriodCode2OExternal($period);
-        $candles = $connector->getWideCandles($ticker->getCode(), $moexPeriod, $startTime, $endTime);
+            $endTime = time();
+            $cntNeededCandles = 50 * ($candlesCount * 2 + 1);
+            if ($cntNeededCandles > 3000) $cntNeededCandles = 3000;
+            $startTime = $endTime - $cntNeededCandles * match ($period) {
+                    'M1' => 60,
+                    'M5' => 60 * 5,
+                    'M15' => 60 * 15,
+                    'M30' => 60 * 30,
+                    'M60' => 60 * 60,
+                    'M120' => 60 * 60 * 2,
+                    'M240' => 60 * 60 * 4,
+                    'D' => 60 * 60 * 24,
+                    'W' => 60 * 60 * 24 * 7,
+                    'M' => 60 * 60 * 24 * 30,
+                    default => 60 * 60
+                };
+
+            $moexPeriod = $connector->innerPeriodCode2OExternal($period);
+            $candles = $connector->getWideCandles($ticker->getCode() . "_TQBR", $moexPeriod, $startTime, $endTime);
+            $connector->clearCache();
+        }
+
+        $currentCandle = json_decode($ticker->getCurrentCandle()->getDescription(), true);
+        if($currentCandle) $candles->add(\Kimet\Trade\Data\Moex\Candle::fromArray($currentCandle));
 
         return $candles;
     }

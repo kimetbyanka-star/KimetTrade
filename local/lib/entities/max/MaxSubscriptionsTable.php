@@ -105,7 +105,7 @@ class MaxSubscriptionsTable extends DataManager
             ))->configureJoinType('inner'),
             (new Reference(
                 'CHAT',
-                \Kimet\Trade\Entities\Telegram\TelegramChatsTable::class,
+                \Kimet\Trade\Entities\Max\MaxChatsTable::class,
                 Join::on('this.UF_CHAT', 'ref.ID')
             ))->configureJoinType('inner'),
         ];
@@ -113,9 +113,9 @@ class MaxSubscriptionsTable extends DataManager
 
     public static function typeIdByCode($code)
     {
-        if($code == "indicator") return 8;
-        else if($code == "blog") return 9;
-        else if($code == "basket") return 10;
+        if($code == "indicator") return 11;
+        else if($code == "blog") return 12;
+        else if($code == "basket") return 13;
 
         return 0;
     }

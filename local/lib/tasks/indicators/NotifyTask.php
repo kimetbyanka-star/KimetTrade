@@ -28,9 +28,9 @@ class NotifyTask extends BaseTask
         foreach($chatIds as $chatId) {
 
             $bot->sendMessage(
-                text: "Новое значение индикатора \"".$indicatorVariant->getName() ."\": <strong>".$actualRate."</strong>\n\n".
+                text: "Новое значение индикатора \"".$indicatorVariant->getName() ."\": ".$actualRate."\n\n".
                         "Подробнее: ".$indicatorVariant->getUrl()?->getValue(),
-                chat_id: $chatId/*,
+                chatId: $chatId/*,
                 parse_mode: ParseMode::HTML,
                 disable_web_page_preview: true*/
             );

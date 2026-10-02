@@ -30,6 +30,8 @@ window.__blogOnUCFormClear = function(obj) {
 
 window.__blogOnUCFormAfterShow = function(obj, text, data){
 	data = (!!data ? data : {});
+    var act = (obj.id[1] > 0 ? 'edit' : 'add');
+    if(typeof data.act != 'undefined') act = data.act;
 	var
 		post_data = {
 			ENTITY_XML_ID : obj.id[0],
@@ -38,7 +40,7 @@ window.__blogOnUCFormAfterShow = function(obj, text, data){
 			parentId : obj.id[1],
 			comment_post_id : obj.entitiesId[obj.id[0]][1],
 			edit_id : obj.id[1],
-			act : (obj.id[1] > 0 ? 'edit' : 'add'),
+			act : act,
 			logId : obj.entitiesId[obj.id[0]][2]
 		};
 	for (var ii in post_data)

@@ -71,7 +71,7 @@ class EstimationInitTask extends BaseTask
                             );
                         }
 
-                        return true;
+                        //return true;
                     }
                 }
             }

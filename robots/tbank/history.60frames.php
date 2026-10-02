@@ -57,7 +57,7 @@ foreach($tickers as $ticker) {
 
         echo date('Y-m-d H:i:s', $startTime) . ' - ' . date('Y-m-d H:i:s', $endTime) . ' ' . $ticker->getCode() . ' ' . $periodCode . '<br />';
 
-        $data = $connector->getWideCandles($ticker->getCode(), $tbankPeriod, $startTime, $endTime);
+        $data = $connector->getWideCandles($ticker->getCode()."_TQBR", $tbankPeriod, $startTime, $endTime);
         if (count($data) > 0) file_put_contents($pathHistory . $ticker->getCode() . '.' . $periodCode . '.json', $serializer->serialize($data, 'json'));
     }
 }

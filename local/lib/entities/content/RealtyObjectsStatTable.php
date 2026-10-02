@@ -46,6 +46,12 @@ class RealtyObjectsStatTable extends DataManager
                     'title' => "Объект",
                 ]
             ),
+            new IntegerField(
+                'UF_SECTION',
+                [
+                    'title' => "Раздел",
+                ]
+            ),
             new DateField(
                 'UF_DATE',
                 [

@@ -95,8 +95,9 @@ abstract class CoreIndicator
                     }
                 }
 
-                $indicatorVariant->setUpdatedDatatime($this->getDatetime());
-                $indicatorVariant->setIntermediateData(json_encode($this->intermediateData));
+                $indicatorVariant->setBlockedDatetime(false);
+                $indicatorVariant->setUpdatedDatetime($this->getDatetime());
+                $indicatorVariant->setIntermediateData(!empty($this->intermediateData) ? json_encode($this->intermediateData) : "");
                 $indicatorVariant->save();
             }
         }
@@ -211,10 +212,20 @@ abstract class CoreIndicator
     {
         $this->indicatorVariantObject = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(
             [
-                'filter' => ['=ID' => $indicatorVariantId],
-                'select' => ['ID', 'NAME', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS', 'UPDATE_PERIOD', 'UPDATED_DATATIME', 'URL', 'BUTTON_TITLE', 'INTERMEDIATE_DATA']
+                'filter' => ['ID' => $indicatorVariantId],
+                'select' => ['ID', 'NAME', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'TICKER.ELEMENT.CURRENT_CANDLE', 'PARAMS', 'UPDATE_PERIOD', 'UPDATED_DATETIME', 'URL', 'BUTTON_TITLE', 'INTERMEDIATE_DATA']
             ]
         )->fetchObject();
+
+        if(is_null($this->indicatorVariantObject)) {
+
+            $this->indicatorVariantObject = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(
+                [
+                    'filter' => ['ID' => $indicatorVariantId],
+                    'select' => ['ID', 'NAME', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS', 'UPDATE_PERIOD', 'UPDATED_DATETIME', 'URL', 'BUTTON_TITLE', 'INTERMEDIATE_DATA']
+                ]
+            )->fetchObject();
+        }
 
         if($this->indicatorVariantObject->getId()) {
 
@@ -247,7 +258,7 @@ abstract class CoreIndicator
     public function getSubcriptionChats(): array
     {
         $chats = [];
-        $subscriptions = \Kimet\Trade\Entities\Telegram\TelegramSubscriptionsTable::getList([
+        $subscriptions = \Kimet\Trade\Entities\Max\MaxSubscriptionsTable::getList([
             "filter" => [
                 "UF_INDICATOR_VARIANT" => $this->getIndicatorVariant()->getId()
             ],

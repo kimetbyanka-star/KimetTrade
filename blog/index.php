@@ -34,8 +34,8 @@ $APPLICATION->SetTitle("Блог");
 		"GROUP_ID" => [
 			0 => ""
 		],
-		"IMAGE_MAX_HEIGHT" => "",
-		"IMAGE_MAX_WIDTH" => "",
+		"IMAGE_MAX_HEIGHT" => "768",
+		"IMAGE_MAX_WIDTH" => "1024",
 		"MESSAGE_COUNT" => "25",
 		"MESSAGE_COUNT_MAIN" => "6",
 		"MESSAGE_LENGTH" => "100",

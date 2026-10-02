@@ -27,7 +27,7 @@ foreach ($tickers as $ticker) {
     $indicatorVariant->addToParams(new \Bitrix\Iblock\ORM\PropertyValue(90, 'LIFE_DAYS'));
     $indicatorVariant->addToParams(new \Bitrix\Iblock\ORM\PropertyValue(7, 'HALF_LIFE_DAYS'));
     $indicatorVariant->setUpdatePeriod(24);
-    $indicatorVariant->setUpdatedDatatime(new \Bitrix\Main\Type\DateTime());
+    $indicatorVariant->setUpdatedDatetime(new \Bitrix\Main\Type\DateTime());
     $indicatorVariant->save();
 }*/
 

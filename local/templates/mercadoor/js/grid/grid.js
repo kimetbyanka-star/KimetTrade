@@ -572,8 +572,10 @@ class Grid {
 
                     if (!this.row || !column.mobileRow) {
 
-                        if(this.cellsData[rowIndex] && this.cellsData[rowIndex][columnIndex] != cell.innerHTML)
+                        if(this.cellsData[rowIndex] && this.cellsData[rowIndex][columnIndex] != cell.innerHTML) {
                             cell.className += ' highlight';
+                            setTimeout(() => cell.classList.remove('highlight'), 2000);
+                        }
 
                         if(!this.cellsData[rowIndex]) this.cellsData[rowIndex] = [];
                         this.cellsData[rowIndex][columnIndex] = cell.innerHTML;

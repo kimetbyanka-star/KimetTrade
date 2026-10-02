@@ -141,6 +141,8 @@ if($step) {
                     taskDiv.find('.spinner').remove();
                     taskDiv.find('.result').removeClass("visually-hidden").html(textStatus);
 
+                    _this.numberItem++;
+
                     _this.sleep(500).then(function() {
 
                         _this.taskRunned.value = false;
@@ -241,8 +243,8 @@ if($step) {
             И вызов скрипта robots/stats/realty.stats.php
         </div>
         <hr />
-        <div><a href="/tools/realty/stats/price.objects.save.php" class="btn btn-success m-2"  target="_blank">Сохранить средние цены</a></div>
         <div><a href="/tools/realty/stats/stat.regions.php" class="btn btn-success m-2"  target="_blank">Пересчет статистики по городам</a></div>
+        <div><a href="/tools/realty/stats/price.objects.save.php" class="btn btn-success m-2"  target="_blank">Сохранить средние цены</a></div>
         <div><a href="/tools/realty/import.regions.php?step=8" class="btn btn-success m-2 plus-order"  target="_blank">Пересчет сравнений</a></div>
         <div><a href="/realty/stats/?recalc=Y" class="btn btn-success m-2"  target="_blank">Пересчет "запасов" недвижимости</a></div>
     </div>

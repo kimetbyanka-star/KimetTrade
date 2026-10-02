@@ -105,7 +105,7 @@ $nav->allowAllRecords(false)
         ->setPageSize(50)
         ->initFromUri();
 $realtyObjects = \Bitrix\Iblock\Elements\ElementRealtyObjectsTable::getList([
-        'select' => ['ID', 'CODE', 'NAME', 'PREVIEW_PICTURE', 'XML_ID', 'IBLOCK_SECTION_ID', 'AVG_PRICE', 'SQUARE_LIVING', 'SHORT_ADDR', 'DATE_READY', 'INVEST_MERGE', 'IPOTEKA_MERGE', 'DEVELOPER.ELEMENT'],
+        'select' => ['ID', 'CODE', 'NAME', 'PREVIEW_PICTURE', 'XML_ID', 'IBLOCK_SECTION_ID', 'AVG_PRICE', 'SQUARE_LIVING', 'SHORT_ADDR', 'DATE_READY', 'INVEST_MERGE', 'IPOTEKA_MERGE', 'DEVELOPER.ELEMENT', 'TITLE'],
         'filter' => [
                 'STATUS.VALUE' => 2056,
                 'IBLOCK_SECTION_ID' => $cityObject->getId()
@@ -175,6 +175,21 @@ foreach($photosCollection as $photo) {
 
 $arStats = json_decode($cityObject->getUfStats(), true);
 $arPrevStats = json_decode($cityObject->getUfPrevStats(), true);
+
+if(count($ids)) {
+    $commentStatData = [];
+    $commentStat = \Kimet\Trade\Entities\Content\CommentsStatTable::getList([
+            "filter" => [
+                    "UF_ENTITY_TYPE" => "iblock-element",
+                    "UF_ENTITY_ID" => $ids
+            ]
+    ])->fetchCollection();
+
+    foreach ($commentStat as $itemStat) {
+
+        $commentStatData[$itemStat->getUfEntityId()] = $itemStat->getUfCntComments();
+    }
+}
 
 $APPLICATION->SetTitle("Квартиры новостройки ".implode(", ", $arTitles).". Цены, динамика рынка, анализ продаж.".($nav->getCurrentPage() > 1 ? " Страница ".$nav->getCurrentPage()."." : ""));
 $APPLICATION->SetPageProperty("h1", "Новостройки ".implode(", ", $arTitles));
@@ -369,6 +384,8 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
             $stat = $stats[$realtyObject->getId()];
             $prevStat = $prevStats[$realtyObject->getId()];
             $photos = $photosByObjects[$realtyObject->getId()];
+
+            $cntComments = intval($commentStatData[$realtyObject->getId()]);
         ?>
             <div class="card widget-card border-1 mb-3">
                 <div class="card-body p-3">
@@ -427,7 +444,7 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                         <div class="col-12 col-sm-7 col-md-8 col-lg-9 col-xl-9">
                             <div class="row mb-3 mt-3 mt-sm-0">
                                 <div class="col-auto mt-1">
-                                    <h5 class="card-title border-0 mt-0 mb-0 pb-0"><a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/"><?php if($USER->IsAdmin()) { ?>#<?=$realtyObject->getId()?>, <?php } ?><?=$realtyObject->getName()?></a></h5>
+                                    <h5 class="card-title border-0 mt-0 mb-0 pb-0"><a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/"><?php if($USER->IsAdmin()) { ?>#<?=$realtyObject->getId()?>, <?php } ?><?=($realtyObject->getTitle()->getValue() ? $realtyObject->getTitle()->getValue() : $realtyObject->getName())?></a></h5>
                                     <?php if($realtyObject->getShortAddr()->getValue()) { ?>
                                     <div class="card-address mb-2 text-secondary"><small><?=$realtyObject->getShortAddr()->getValue()?></small></div>
                                     <?php } ?>
@@ -443,6 +460,7 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                                 <div class="col ms-auto text-end">
                                     <div class="developer-name"><?=$realtyObject->getDeveloper()->getElement()->getName()?></div>
                                     <button data-ajax-url="/realty/sales/ajax/developer.php?OID=<?=$realtyObject->getId()?>&ID=<?=$realtyObject->getDeveloper()->getElement()->getId()?>" class="btn btn-sm btn-outline-dark ajax-modal" data-bs-toggle="modal" data-bs-target="#developerModal">Контакты застройщика</button>
+                                    <a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/#block-comments-anchor" class="btn btn-sm btn-outline-secondary mt-2">Комментарии (<?=$cntComments?>)</a>
                                 </div>
                             </div>
 

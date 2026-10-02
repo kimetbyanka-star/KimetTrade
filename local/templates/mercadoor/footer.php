@@ -1,38 +1,38 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();?>
+        </div>
+    </div>
+    <footer class="bg-dark text-white"><div class="container">
+        <div class="row">
+            <div class="col-6 col-md">
+                <h6>Инвестиции</h6>
+                <div><a href="/fonds/" class="text-secondary">Акции</a></div>
+                <div><a href="/bonds/ofz/" class="text-secondary">Облигации</a></div>
+                <div><a href="/realty/sales/moskva-gorod/moskva/" class="text-secondary">Недвижимость</a></div>
+            </div>
+            <div class="col-6 col-md">
+                <h6>Информация</h6>
+                <div><a href="/blog/" class="text-secondary">Блог</a></div>
+                <div><a href="/prices/" class="text-secondary">Инфляция</a></div>
+                <div><a href="/realty/stats/" class="text-secondary">&laquo;Запасы&raquo; недвижимости</a></div>
+                <div><a href="/loto/stats/" class="text-secondary">Лото.Статистика</a></div>
+            </div>
+            <div class="col-12 col-md-auto text-end">
+                &copy; 2025 - <?=date("Y")?> Mercadoor<br />
+                <a href="mailto: info@mercadoor.ru" class="text-white">info@mercadoor.ru</a>
+                <?php if(false) { ?><br />
+                <!-- Yandex.Metrika informer -->
+                <a href="https://metrika.yandex.ru/stat/?id=105676545&amp;from=informer" target="_blank" rel="nofollow">
+                    <img src="https://informer.yandex.ru/informer/105676545/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
+                         style="width:88px; height:31px; border:0;"
+                         alt="Яндекс.Метрика"
+                         title="Яндекс.Метрика: данные за сегодня (просмотры, визиты и уникальные посетители)"
+                         class="ym-advanced-informer" data-cid="105676545" data-lang="ru"/>
+                </a>
+                <!-- /Yandex.Metrika informer -->
+                <?php } ?>
             </div>
         </div>
-        <footer class="bg-dark text-white"><div class="container">
-            <div class="row">
-                <div class="col-4 col-md">
-                    <h6>Инвестиции</h6>
-                    <div><a href="/fonds/" class="text-secondary">Акции</a></div>
-                    <div><a href="/crypto/" class="text-secondary">Криптовалюты</a></div>
-                    <div><a href="/realty/sales/moskva-gorod/moskva/" class="text-secondary">Недвижимость</a></div>
-                </div>
-                <div class="col-4 col-md">
-                    <h6>Информация</h6>
-                    <div><a href="/blog/" class="text-secondary">Блог</a></div>
-                    <div><a href="/prices/" class="text-secondary">Инфляция</a></div>
-                    <div><a href="/realty/stats/" class="text-secondary">&laquo;Запасы&raquo; недвижимости</a></div>
-                    <div><a href="/loto/stats/" class="text-secondary">Лото.Статистика</a></div>
-                </div>
-                <div class="col-4 col-md-auto text-end">
-                    &copy; 2025 - <?=date("Y")?> Mercadoor<br />
-                    <a href="mailto: info@mercadoor.ru" class="text-white">info@mercadoor.ru</a>
-                    <?php if(false) { ?><br />
-                    <!-- Yandex.Metrika informer -->
-                    <a href="https://metrika.yandex.ru/stat/?id=105676545&amp;from=informer" target="_blank" rel="nofollow">
-                        <img src="https://informer.yandex.ru/informer/105676545/3_1_FFFFFFFF_EFEFEFFF_0_pageviews"
-                             style="width:88px; height:31px; border:0;"
-                             alt="Яндекс.Метрика"
-                             title="Яндекс.Метрика: данные за сегодня (просмотры, визиты и уникальные посетители)"
-                             class="ym-advanced-informer" data-cid="105676545" data-lang="ru"/>
-                    </a>
-                    <!-- /Yandex.Metrika informer -->
-                    <?php } ?>
-                </div>
-            </div>
-        </div></footer>
+    </div></footer>
 <script type="text/javascript">
     $(document).ready(function () {
 

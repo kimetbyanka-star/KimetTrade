@@ -73,7 +73,31 @@ class Permissions
             'name' => 'Подписаться',
             'description' => '',
             'type' => \Kimet\Trade\Permissions\Types\Auth::class
-        ]
+        ],
+        [
+            'code' => 'pricesImport',
+            'name' => 'Импорт товаров',
+            'description' => '',
+            'type' => \Kimet\Trade\Permissions\Types\Group::class,
+            'params' => [
+                'groups' => [1]
+            ]
+        ],
+        [
+            'code' => 'commentsEdit',
+            'name' => 'Редактирование комментариев',
+            'description' => '',
+            'type' => \Kimet\Trade\Permissions\Types\Auth::class
+        ],
+        [
+            'code' => 'commentsGenerate',
+            'name' => 'Генерация комментариев',
+            'description' => '',
+            'type' => \Kimet\Trade\Permissions\Types\Group::class,
+            'params' => [
+                'groups' => [1]
+            ]
+        ],
     ];
 
     public static function list(): array

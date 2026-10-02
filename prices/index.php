@@ -10,7 +10,7 @@ $APPLICATION->SetPageProperty("keywords", "продуктовые корзины
 $collectionVariants = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(
     [
         'filter' => ['=IBLOCK_SECTION_ID' => 7, 'ACTIVE' => 'Y'],
-        'select' => ['ID', 'CODE', 'NAME', 'PREVIEW_TEXT', 'UPDATE_PERIOD', 'UPDATED_DATATIME', 'INDICATOR.ELEMENT'],
+        'select' => ['ID', 'CODE', 'NAME', 'PREVIEW_TEXT', 'UPDATE_PERIOD', 'UPDATED_DATETIME', 'INDICATOR.ELEMENT'],
         'order' => ["SORT" => "ASC"]
     ]
 )->fetchCollection();

@@ -78,7 +78,7 @@ if (!empty($_GET['backurl'])) {
     </script>
 </head>
 <body>
-    <div clas="panel"><?$APPLICATION->ShowPanel();?></div>
+    <div class="panel"><?$APPLICATION->ShowPanel();?></div>
     <div class="container">
         <header class="row mb-3" style="margin: auto;">
             <nav class="col-9 col-md navbar navbar-expand-lg navbar-fixed-top navbar-light">
@@ -86,7 +86,8 @@ if (!empty($_GET['backurl'])) {
                     <img width="190" src="<?=SITE_TEMPLATE_PATH?>/images/logo.svg" alt="Меркадор. Умные инвестиции. Анализ рынков." />
                     <div class="slogan">Умные инвестиции</div>
                 </a>
-                <a href="https://t.me/Mercadoor" class="link-dark text-decoration-none fs-3" target="_blank"><i class="fa-brands fa-telegram" style="font-style: normal;"></i></a>
+                <a href="https://t.me/Mercadoor" class="d-block link-dark text-decoration-none" target="_blank"><i class="fa-brands fa-telegram" style="font-style: normal; font-size: 28px"></i></a>
+                <a href="https://max.ru/id760213133605_biz" class="d-block link-dark text-decoration-none ms-2 bg-dark rounded rounded-circle" style="line-height: 1vh; padding: 5px;" target="_blank"><img src="/local/templates/mercadoor/images/max_logo_white.svg" width="18" height="18" alt="Меркадор в Max" /></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
@@ -142,7 +143,7 @@ if (!empty($_GET['backurl'])) {
             <?php } else if(!\CSite::InDir("/services/")) { ?>
             <div class="dropdown col-3 col-md-auto">
                 <button class="btn btn-sm btn-secondary dropdown-toggle dropdown-authorize" type="button" id="dropdownAuthButton" data-bs-toggle="dropdown" aria-expanded="false">Вход</button>
-                <div class="dropdown-menu" aria-labelledby="dropdownAuthButton">
+                <div id="authDropdownBlock" class="dropdown-menu" aria-labelledby="dropdownAuthButton">
                     <div class="description">Вы можете войти через один из сервисов:</div>
                     <div id="auth-id-block" style="min-width: 200px; overflow: hidden;"></div>
                     <div id="auth-vk-id-block" style="min-width: 200px;">
@@ -191,9 +192,24 @@ if (!empty($_GET['backurl'])) {
                                     });
                                 }
                             </script>
-                        </div>
+                    </div>
                 </div>
+                <div class="dropdown-overlay"></div>
             </div>
+            <script typeof="text/javascript">
+                document.addEventListener('DOMContentLoaded', function() {
+
+                    const dropdown = document.querySelector('.dropdown');
+                    dropdown.addEventListener('show.bs.dropdown', function () {
+                      dropdown.querySelector('.dropdown-overlay').classList.add('show');
+                    });
+
+                    // При закрытии
+                    dropdown.addEventListener('hidden.bs.dropdown', function () {
+                      dropdown.querySelector('.dropdown-overlay').classList.remove('show');
+                    });
+                });
+            </script>
             <?php } ?>
         </header>
         <div class="content">

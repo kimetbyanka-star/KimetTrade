@@ -43,7 +43,7 @@ while($ticker = $tickers->fetchObject()) {
         $code = \Kimet\Trade\Indicators\Moex\MaximumValue::generateCode($ticker->getCode(), $period->getXmlId(), 15);
         $timeRefresh = \Kimet\Trade\Indicators\Moex\MaximumValue::getTimeRefresh($period->getXmlId());
 
-        $variantExist = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(['select' => ['ID'], 'filter' => ['CODE' => $code]])->fetchObject();
+        $variantExist = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(['select' => ['ID', 'UPDATED_DATETIME'], 'filter' => ['CODE' => $code]])->fetchObject();
         if(!$variantExist) {
 
             echo $code . "<br />";
@@ -59,7 +59,7 @@ while($ticker = $tickers->fetchObject()) {
             $indicatorVariant->addToParams(new \Bitrix\Iblock\ORM\PropertyValue(15, 'CANDLES'));
             $indicatorVariant->setUpdatePeriod($timeRefresh[0]);
             $indicatorVariant->setUpdatePeriodMinutes($timeRefresh[1]);
-            $indicatorVariant->setUpdatedDatatime(new \Bitrix\Main\Type\DateTime());
+            $indicatorVariant->setUpdatedDatetime(new \Bitrix\Main\Type\DateTime());
             $indicatorVariant->setUrl("https://mercadoor.ru/fonds/ticker/".$ticker->getName()."/");
             $result = $indicatorVariant->save();
             $errors = $result->getErrors();
@@ -98,7 +98,7 @@ while($ticker = $tickers->fetchObject()) {
             $indicatorVariant->addToParams(new \Bitrix\Iblock\ORM\PropertyValue(15, 'CANDLES'));
             $indicatorVariant->setUpdatePeriod($timeRefresh[0]);
             $indicatorVariant->setUpdatePeriodMinutes($timeRefresh[1]);
-            $indicatorVariant->setUpdatedDatatime(new \Bitrix\Main\Type\DateTime());
+            $indicatorVariant->setUpdatedDatetime(new \Bitrix\Main\Type\DateTime());
             $result = $indicatorVariant->save();
             $errors = $result->getErrors();
         }

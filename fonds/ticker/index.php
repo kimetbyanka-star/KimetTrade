@@ -39,15 +39,74 @@ if($code) {
         $arPeriodSort = ["M1" => null, "M5" => null, "M15" => null, "M30" => null, "M45" => null, "M60" => null, "M120" => null, "M240" => null, "D" => null, "W" => null, "M" => null];
         foreach($periods as $period) $arPeriodSort[$period->getItem()->getXmlId()] = $period;
         ?>
-        <div class="d-flex flex-row-reverse mb-3 indicator-actions">
+        <?php
+
+        $eventObjectsStat = \Kimet\Trade\Entities\Content\InterfaxEventsTable::getList([
+                "filter" => [
+                        "UF_TICKER_ID" => $ticker->getId(),
+                        "UF_PROCESSED" => true
+                ],
+                "select" => [
+                        new \Bitrix\Main\Entity\ExpressionField(
+                                'CNT',
+                                'COUNT(*)'
+                        )
+                ],
+        ])->fetch();
+
+
+        $eventObjects = \Kimet\Trade\Entities\Content\InterfaxEventsTable::getList([
+                "filter" => [
+                        "UF_TICKER_ID" => $ticker->getId(),
+                        "UF_PROCESSED" => true
+                ],
+                "limit" => 500
+        ])->fetchCollection();
+
+
+        $dateStart = new \Bitrix\Main\Type\DateTime();
+        $dateStart->add("-3 months");
+
+        $news = \Bitrix\Iblock\Elements\ElementNewsTable::getList(
+                [
+                        'filter' => [
+                                '=ACTIVE' => 'Y',
+                                'TICKER.ELEMENT.ID' => $ticker->getId(),
+                                'NEED_ESTIMATION.ITEM.XML_ID' => 'Y',
+                                '>ACTIVE_FROM' => $dateStart
+                        ],
+                        'select' => ['ID', 'NAME', 'ACTIVE_FROM', 'PREVIEW_TEXT', 'URL', 'CONTENT_PLATFORM.SECTION'],
+                        'order' => ['ACTIVE_FROM' => 'DESC']
+                ]
+        )->fetchCollection();
+
+        $newsIds = [];
+        foreach ($news as $newsItem) $newsIds[] = $newsItem->getId();
+
+        $estimationNews = \Kimet\Trade\Entities\Content\AiEstimationNewsTable::getList([
+                'filter' => [
+                        'UF_NEWS' => $newsIds
+                ],
+                'select' => ['ID', 'UF_NEWS', 'UF_RATE', 'UF_RATE_POWER']
+        ])->fetchCollection();
+
+        $estimationNewsRates = [];
+        $estimationNewsPowers = [];
+        foreach ($estimationNews as $estimation) {
+            $estimationNewsRates[$estimation->getUfNews()][] = $estimation->getUfRate();
+            $estimationNewsPowers[$estimation->getUfNews()][] = $estimation->getUfRatePower();
+        }
+
+        ?>
+        <div class="d-flex flex-wrap flex-row-reverse mb-3 indicator-actions">
             <div class="page-actions"></div>
-            <div class="d-flex indicator-values"></div>
+            <div class="d-flex flex-wrap indicator-values"></div>
         </div>
         <div class="row">
             <div class="col">
                 <form id="updateChart" action="/fonds/ticker/ajax/series.php" method="post">
                     <input type="hidden" name="code" value="<?=$code?>">
-                    <div class="btn-group mb-4" role="group" aria-label="">
+                    <div class="btn-group btn-group-periods mb-4" role="group" aria-label="">
                         <?php foreach($arPeriodSort as $period) {
                             if($period) {  ?>
                                 <input type="radio" class="btn-check" name="period" id="period<?=$period->getItem()->getValue()?>" value="<?=$period->getItem()->getXmlId()?>"<?=(($period->getItem()->getXmlId() === $periodCode) ? " checked" : "")?> autocomplete="off">
@@ -58,7 +117,10 @@ if($code) {
                     </div>
                 </form>
             </div>
-            <div class="col-md-auto"><a href="#news" class="btn btn-sm btn-outline-secondary">Анализируемые новости</a></div>
+            <div class="col-md-auto">
+                <a href="#events" class="btn btn-sm btn-outline-secondary btn-tab-link" data-tab="events-tab">События (<?=$eventObjectsStat["CNT"]?>)</a>
+                <a href="#news" class="btn btn-sm btn-outline-secondary btn-tab-link" data-tab="news-tab">Новости (<?=count($news)?>)</a>
+            </div>
         </div>
         <figure class="highcharts-figure">
             <div id="highcharts-container" style="height: 70vh"></div>
@@ -70,87 +132,103 @@ if($code) {
             <div class="dynamic"></div>
         </div>
         <a name="news"></a>
-        <div class="ticker-analysis">
-            <?php
-            $dateStart = new \Bitrix\Main\Type\DateTime();
-            $dateStart->add("-3 months");
+        <a name="events"></a>
+        <ul class="nav nav-pills mt-4" id="tickerTab" role="tablist">
+            <li class="nav-item me-2" role="presentation">
+                <button class="nav-link active" id="news-tab" data-bs-toggle="tab" data-bs-target="#news" type="button" role="tab" aria-controls="news" aria-selected="true">Новости</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="events-tab" data-bs-toggle="tab" data-bs-target="#events" type="button" role="tab" aria-controls="events" aria-selected="false">События</button>
+            </li>
+        </ul>
+        <div class="tab-content" id="tickerTabContent">
+            <div class="tab-pane fade show active" id="news" role="tabpanel" aria-labelledby="news-tab">
+                <div class="ticker-analysis">
+                    <h2>Анализируемые новости [ оценка / вес ]</h2>
+                    <div class="ticker-news-block"><?php
+                    foreach ($news as $newsItem) {
 
-            $news = \Bitrix\Iblock\Elements\ElementNewsTable::getList(
-                [
-                    'filter' => [
-                        '=ACTIVE' => 'Y',
-                        'TICKER.ELEMENT.ID' => $ticker->getId(),
-                        'NEED_ESTIMATION.ITEM.XML_ID' => 'Y',
-                        '>ACTIVE_FROM' => $dateStart
-                    ],
-                    'select' => ['ID', 'NAME', 'ACTIVE_FROM', 'PREVIEW_TEXT', 'URL', 'CONTENT_PLATFORM.SECTION'],
-                    'order' => ['ACTIVE_FROM' => 'DESC']
-                ]
-            )->fetchCollection();
+                        $standartPreviewText = false;
+                        $previewText = trim($newsItem->getPreviewText());
+                        if(preg_match_all('/<ul>/iu', $previewText, $matches)) {
 
-            $newsIds = [];
-            foreach ($news as $newsItem) $newsIds[] = $newsItem->getId();
+                            if(count($matches[0]) == 3) $standartPreviewText = true;
+                        }
 
-            $estimationNews = \Kimet\Trade\Entities\Content\AiEstimationNewsTable::getList([
-                'filter' => [
-                    'UF_NEWS' => $newsIds
-                ],
-                'select' => ['ID', 'UF_NEWS', 'UF_RATE', 'UF_RATE_POWER']
-            ])->fetchCollection();
+                        ?>
+                        <div class="ticker-news-item">
+                            <div class="row">
+                                <div class="col">
+                                    <div class="ticker-news-date"><?=$newsItem->getActiveFrom()->format("d.m.Y H:i")?>, <strong><?=$newsItem->getContentPlatform()->getSection()->getName()?></strong></div>
+                                    <div class="ticker-news-title"><a href="<?=$newsItem->getUrl()->getValue()?>" target="_blank"><?=$newsItem->getName()?></a></div>
+                                </div>
+                                <div class="col-md-auto text-end">
+                                    <div class="row">
+                                    <?php if($estimationNewsRates[$newsItem->getId()]) {
 
-            $estimationNewsRates = [];
-            $estimationNewsPowers = [];
-            foreach ($estimationNews as $estimation) {
-                $estimationNewsRates[$estimation->getUfNews()][] = $estimation->getUfRate();
-                $estimationNewsPowers[$estimation->getUfNews()][] = $estimation->getUfRatePower();
-            }
-
-                ?>
-                <h2>Анализируемые новости [ оценка / вес ]</h2>
-                <div class="ticker-news-block"><?php
-                foreach ($news as $newsItem) {
-
-                    $standartPreviewText = false;
-                    $previewText = trim($newsItem->getPreviewText());
-                    if(preg_match_all('/<ul>/iu', $previewText, $matches)) {
-
-                        if(count($matches[0]) == 3) $standartPreviewText = true;
-                    }
-
-                    ?>
-                    <div class="ticker-news-item">
-                        <div class="row">
-                            <div class="col">
-                                <div class="ticker-news-date"><?=$newsItem->getActiveFrom()->format("d.m.Y H:i")?>, <strong><?=$newsItem->getContentPlatform()->getSection()->getName()?></strong></div>
-                                <div class="ticker-news-title"><a href="<?=$newsItem->getUrl()->getValue()?>" target="_blank"><?=$newsItem->getName()?></a></div>
-                            </div>
-                            <div class="col-md-auto text-end">
-                                <div class="row">
-                                <?php if($estimationNewsRates[$newsItem->getId()]) {
-
-                                    $rate = round(array_sum($estimationNewsRates[$newsItem->getId()]) / count($estimationNewsRates[$newsItem->getId()]), 2);
-                                    $power = round(array_sum($estimationNewsPowers[$newsItem->getId()]) / count($estimationNewsPowers[$newsItem->getId()]), 2);
-                                    ?>
-                                    <div class="col" style="white-space: nowrap; color: <?=($rate >= 0 ? "green" : "red")?>;"><strong>[ <?=$rate?> / <?=$power?> ]</strong></div>
-                                <?php } ?>
-                                    <div class="col"><a  data-bs-toggle="collapse" href="#collapseNews<?=$newsItem->getId()?>" role="button" aria-expanded="false" aria-controls="collapseNews<?=$newsItem->getId()?>" class="btn btn-sm btn-outline-secondary">Подробнее</a></div>
+                                        $rate = round(array_sum($estimationNewsRates[$newsItem->getId()]) / count($estimationNewsRates[$newsItem->getId()]), 2);
+                                        $power = round(array_sum($estimationNewsPowers[$newsItem->getId()]) / count($estimationNewsPowers[$newsItem->getId()]), 2);
+                                        ?>
+                                        <div class="col" style="white-space: nowrap; color: <?=($rate >= 0 ? "green" : "red")?>;"><strong>[ <?=$rate?> / <?=$power?> ]</strong></div>
+                                    <?php } ?>
+                                        <div class="col"><a  data-bs-toggle="collapse" href="#collapseNews<?=$newsItem->getId()?>" role="button" aria-expanded="false" aria-controls="collapseNews<?=$newsItem->getId()?>" class="btn btn-sm btn-outline-secondary">Подробнее</a></div>
+                                    </div>
                                 </div>
                             </div>
+                            <div class="ticker-news-preview<?=($standartPreviewText ? ' ticker-news-preview-normal' : '')?> collapse" id="collapseNews<?=$newsItem->getId()?>"><?=$previewText?></div>
                         </div>
-                        <div class="ticker-news-preview<?=($standartPreviewText ? ' ticker-news-preview-normal' : '')?> collapse" id="collapseNews<?=$newsItem->getId()?>"><?=$previewText?></div>
-                    </div>
-                    <?php
-                }
-                ?></div><?php
+                        <?php
+                    }
+                    ?></div><?php
 
-            ?>
+                ?>
+            </div>
+            </div>
+            <div class="tab-pane fade" id="events" role="tabpanel" aria-labelledby="events-tab">
+                <h2>События</h2>
+                <div class="ticker-events-block"><?php
+                    foreach ($eventObjects as $eventObject) {
+
+                        ?>
+                        <div class="ticker-event-item border-bottom mb-2 pb-2">
+                            <div class="date"><?=$eventObject->getUfDate()->format("d.m.Y")?></div>
+                            <div class="content"><?=$eventObject->getUfContent()?></div>
+                        </div>
+                        <?php
+                    }
+                    ?></div>
+            </div>
         </div>
+        <?php
+        $APPLICATION->IncludeFile("/ajax/comments/include/block-comments.inc.php", [
+                "ID" => $ticker->getId(),
+        ]);
+        ?>
+        <script>
+            const comments = new Comments({
+                entityType: 'iblock-element',
+                entityId: <?=$ticker->getId()?>,
+                container: $(".block-comments")[0],
+                isAuthorized: <?=($USER->IsAuthorized() ? "true" : "false")?>
+            });
+        </script>
         <script type="text/javascript">
 
             $(document).ready(function() {
 
                 const date = new Date();
                 const offset = date.getTimezoneOffset();
+
+                $(".btn-tab-link").click(function() {
+
+                    const tab = $(this).data("tab");
+                    const tabPane = $("#" + tab);
+
+                    if(tabPane.length > 0) {
+
+                        bootstrap.Tab.getOrCreateInstance(tabPane[0]).show()
+                    }
+                });
 
                 Highcharts.setOptions({
                     time: {
@@ -309,7 +387,7 @@ if($code) {
                                         name: 'Вероятность максимума',
                                         type: 'column',
                                         yAxis: 0,
-                                        data: data[3],
+                                        data: data.series[3],
                                         marker: {
                                             enabled: false
                                         },

@@ -31,6 +31,9 @@ $regionObject = null;
 $cityObject = null;
 $realtyObject = null;
 
+$timer = new \Kimet\Trade\Helpers\System\Timer();
+
+$timer->start('Получение региона');
 if($region) {
 
     $regionObject = $entity::getList([
@@ -56,38 +59,56 @@ if($regionObject->getUfIsCity()) {
         ],
     ])->fetchObject();
 }
+$timer->stop('Получение региона');
 
+$timer->start('Получение объекта недвижимости');
 $realtyObject = \Bitrix\Iblock\Elements\ElementRealtyObjectsTable::getList([
-    'select' => ['ID', 'CODE', 'NAME', 'PREVIEW_PICTURE', 'XML_ID', 'IBLOCK_SECTION_ID', 'AVG_PRICE', 'SQUARE_LIVING', 'SHORT_ADDR', 'LATITUDE', 'LONGITUDE', 'DATE_READY', 'INVEST_MERGE', 'IPOTEKA_MERGE', 'DEVELOPER.ELEMENT', 'DEVELOPER.ELEMENT.CONTACT', 'DEVELOPER.ELEMENT.PHONE', 'DEVELOPER.ELEMENT.EMAIL', 'DEVELOPER.ELEMENT.WWW'],
+    'select' => ['ID', 'CODE', 'NAME', 'PREVIEW_PICTURE', 'XML_ID', 'IBLOCK_SECTION_ID', 'AVG_PRICE', 'SQUARE_LIVING', 'SHORT_ADDR', 'LATITUDE', 'LONGITUDE', 'DATE_READY', 'INVEST_MERGE', 'IPOTEKA_MERGE', 'DEVELOPER.ELEMENT', 'DEVELOPER.ELEMENT.CONTACT', 'DEVELOPER.ELEMENT.PHONE', 'DEVELOPER.ELEMENT.EMAIL', 'DEVELOPER.ELEMENT.WWW', 'TITLE'],
     'filter' => [
         'CODE' => $object,
         'IBLOCK_SECTION_ID' => $cityObject->getId()
     ],
 ])->fetchObject();
+$timer->stop('Получение объекта недвижимости');
 
 if($cityObject && $realtyObject) {
 
+    if($realtyObject->getTitle()->getValue()) $name = $realtyObject->getTitle()->getValue();
+    else $name = str_replace('"', '', $realtyObject->getName());
 
-    $name = str_replace('"', '', $realtyObject->getName());
     $prefix = '';
-    if(preg_match('/Жилой квартал /iu', $name)) {
-        $name = str_replace("Жилой квартал ", "", $name);
-        $prefix = " Жилой квартал ";
-    } else if(!preg_match('/ЖК /iu', $name)) $prefix = " ЖК";
-    else {
-        $name = str_replace("ЖК ", "", $name);
-        $prefix = " ЖК ";
+
+    if($realtyObject->getName() != $realtyObject->getShortAddr()->getValue()) {
+
+        if (preg_match('/Жилой квартал /iu', $name)) {
+            $name = str_replace("Жилой квартал ", "", $name);
+            $prefix = " Жилой квартал ";
+        } else if (!preg_match('/ЖК /iu', $name)) $prefix = " ЖК";
+        else {
+            $name = str_replace("ЖК ", "", $name);
+            $prefix = " ЖК ";
+        }
+
+        $APPLICATION->SetTitle($prefix." &laquo;".$name."&raquo;");
+        $APPLICATION->SetPageProperty("title", $prefix.(!str_contains($realtyObject->getName(), $cityObject->getName()) ? "&laquo;".$name."&raquo;. Новостройки в жилых комплексах ".$cityObject->get("UF_R_NAME")."." : "&laquo;".$name."&raquo;"));
+        $APPLICATION->SetPageProperty("description", "Квартиры в ".$prefix.(!str_contains($realtyObject->getName(), $cityObject->getName()) ? "&laquo;".$name."&raquo;, ".$cityObject->getName() : "&laquo;".$name."&raquo;").". Цены, планировки, фото, отзывы. Узнайте всё о новостройке &laquo;".$name."&raquo; на Mercadoor.");
+        $APPLICATION->SetPageProperty("keywords", "новостройка, ".(!str_contains($realtyObject->getName(), $cityObject->getName()) ? $name.", ".$cityObject->getName() : $name).", квартиры, цены, планировки, фото, отзывы");
+
+    } else {
+
+        $APPLICATION->SetTitle($name);
+        $APPLICATION->SetPageProperty("title", (!str_contains($realtyObject->getName(), $cityObject->getName()) ? $name.". Новostройки в жилых комплексах ".$cityObject->get("UF_R_NAME")."." : $name));
+        $APPLICATION->SetPageProperty("description", "Квартиры в ".$prefix.(!str_contains($realtyObject->getName(), $cityObject->getName()) ? $name.", ".$cityObject->getName() : $name).". Цены, планировки, фото, отзывы. Узнайте всё о новostройке ".$name." на Mercadoor.");
+        $APPLICATION->SetPageProperty("keywords", "новostройка, ".(!str_contains($realtyObject->getName(), $cityObject->getName()) ? $name.", ".$cityObject->getName() : $name).", квартиры, цены, планировки, фото, отзывы");
     }
-    $APPLICATION->SetTitle($prefix." &laquo;".$name."&raquo;");
-    $APPLICATION->SetPageProperty("title", $prefix.(!str_contains($realtyObject->getName(), $cityObject->getName()) ? "&laquo;".$name."&raquo;. Новостройки в жилых комплексах ".$cityObject->get("UF_R_NAME")."." : "&laquo;".$name."&raquo;"));
-    $APPLICATION->SetPageProperty("description", "Квартиры в ".$prefix.(!str_contains($realtyObject->getName(), $cityObject->getName()) ? "&laquo;".$name."&raquo;, ".$cityObject->getName() : "&laquo;".$name."&raquo;").". Цены, планировки, фото, отзывы. Узнайте всё о новостройке &laquo;".$name."&raquo; на Mercadoor.");
-    $APPLICATION->SetPageProperty("keywords", "новостройка, ".(!str_contains($realtyObject->getName(), $cityObject->getName()) ? $name.", ".$cityObject->getName() : $name).", квартиры, цены, планировки, фото, отзывы");
+
 
     $APPLICATION->AddChainItem(
         $cityObject->getName(),
         $cityObject->getUfUrl()
     );
 
+    $timer->start('Получение статистики');
     $startStatDate = \COption::GetOptionString("kimet",  "start_stat_date", "");
     $prevStartStatDate = \COption::GetOptionString("kimet",  "prev_start_stat_date", "");
     if(empty($startStatDate)) {
@@ -121,7 +142,9 @@ if($cityObject && $realtyObject) {
             $prevStat[$statObject->getUfParam()] = $statObject->getUfValue();
         }
     }
+    $timer->stop('Получение статистики');
 
+    $timer->start('Получение фото');
     $photosByObjects = [];
     $photosCollection = RealtyObjectsPhotosTable::getList([
         "filter" => ["UF_OBJECT_ID" => $realtyObject->getId()]
@@ -130,11 +153,26 @@ if($cityObject && $realtyObject) {
 
         $photos[] = $photo;
     }
+    $timer->stop('Получение фото');
 
     if(!$USER->IsAdmin()) \Kimet\Trade\Repository\Realty\ViewsRepository::touch(false, $realtyObject->getId(), true, true, true, true, true);
 
+    $timer->start('Получение кол-во комментариев');
+    $cntComments = 0;
+    $commentStat = \Kimet\Trade\Entities\Content\CommentsStatTable::getList([
+        "filter" => [
+            "UF_ENTITY_TYPE" => "iblock-element",
+            "UF_ENTITY_ID" => $realtyObject->getId()
+        ]
+    ])->fetchObject();
+    if($commentStat) $cntComments = $commentStat->getUfCntComments();
+    $timer->stop('Получение кол-во комментариев');
+
     ?>
     <script type="text/javascript" src="https://api-maps.yandex.ru/v3/?apikey=3cf93975-17de-480a-b410-1057666e176f&lang=ru_RU"></script>
+    <div class="d-flex justify-content-end mb-2">
+        <a href="#block-comments-anchor" class="btn btn-sm btn-outline-secondary">Комментарии (<?=$cntComments?>)</a>
+    </div>
     <div class="workspace-object-realty">
         <div class="card widget-card border-1 mb-3">
         <div class="card-body p-3">
@@ -148,6 +186,7 @@ if($cityObject && $realtyObject) {
                             <div class="swiper">
                                 <div class="swiper-wrapper">
                     <?php
+                    $timer->start('Генерация галлереи');
                     $cnt = 0;
                     foreach ($photos as $photo) {
 
@@ -164,6 +203,8 @@ if($cityObject && $realtyObject) {
                         <div class="swiper-slide"><img src="<?=$renderImage["src"]?>" width="<?=($renderImage["width"] ? $renderImage["width"] : 400)?>" height="<?=($renderImage["height"] ? $renderImage["height"] : 300)?>" alt="<?=$realtyObject->getName()?>"></div>
                         <?php
                     }
+
+                    $timer->stop('Генерация галлереи');
 
                     ?>
                                 </div>
@@ -243,6 +284,7 @@ if($cityObject && $realtyObject) {
         </div>
     </div>
     <?php
+    $timer->start('Получение квартир в продаже');
     $plansData = [];
     $pricesData = [];
     $flats = \Kimet\Trade\Entities\Content\RealtyObjectsFlatsTable::getList([
@@ -250,21 +292,6 @@ if($cityObject && $realtyObject) {
                 "UF_OBJECT_ID" => $realtyObject->getId(),
                 "UF_FOR_SALE" => true
             ],
-            /*"runtime" => [
-                new \Bitrix\Main\Entity\ReferenceField(
-                    'PRICE',
-                    \Bitrix\Iblock\Elements\ElementRealtyPricePlansTable::class,
-                    ['=this.UF_PRICE' => 'ref.ID'], // или другое поле связи
-                    ['join_type' => \Bitrix\Main\ORM\Query\Join::TYPE_LEFT]
-                ),
-                new \Bitrix\Main\Entity\ReferenceField(
-                    'PLAN',
-                    \Bitrix\Iblock\Elements\ElementRealtyObjectPlansTable::class,
-                    ['=this.UF_PLAN' => 'ref.ID'], // или другое поле связи
-                    ['join_type' => \Bitrix\Main\ORM\Query\Join::TYPE_LEFT]
-                )
-            ],
-            "select" => ["*", "PRICE.PRICE", "PLAN.PREVIEW_PICTURE", "PLAN.DETAIL_PICTURE"],*/
             "order" => ["UF_ENTRANCE_NUMBER" => "ASC", "UF_FLOOR_NUMBER" => "ASC", "UF_ROOMS" => "ASC"]
     ])->fetchCollection();
 
@@ -340,6 +367,7 @@ if($cityObject && $realtyObject) {
             "square" => $flat->getUfTotalArea()
         ];
     }
+    $timer->stop('Получение квартир в продаже');
     ?>
     <?php if($flatsData) { ?>
     <div class="widjet-flats-payed">
@@ -384,7 +412,7 @@ if($cityObject && $realtyObject) {
     </div>
     <?php } ?>
         <?php
-
+        $timer->start('Получение контактов застройщика');
         $contactObject = \Bitrix\Iblock\Elements\ElementRealtyDeveloperContactsTable::getList([
                 'select' => ['ID', 'CODE', 'NAME', 'PHONE', 'EMAIL', 'WWW', 'CONTACT'],
                 'filter' => [
@@ -401,6 +429,8 @@ if($cityObject && $realtyObject) {
 
         $url = $www;
         if (!preg_match("/^http/iu", $url)) $url = "https://" . $url;
+
+        $timer->stop('Получение контактов застройщика');
 
         ?>
 
@@ -432,6 +462,7 @@ if($cityObject && $realtyObject) {
         </div>
 
         <?php
+        $timer->start('Получение квартир');
         $flatsData = [];
         $flats = \Kimet\Trade\Entities\Content\RealtyObjectsFlatsTable::getList([
             "filter" => [
@@ -457,6 +488,7 @@ if($cityObject && $realtyObject) {
 
             $flatsData[$flat->getUfRooms()] = $data;
         }
+        $timer->stop('Получение квартир');
         ?>
         <div class="widjet-flats">
             <h2 class="widjet-name">Квартиры в строящемся доме</h2>
@@ -481,6 +513,19 @@ if($cityObject && $realtyObject) {
         </div>-->
 
     </div>
+    <?php
+    $APPLICATION->IncludeFile("/ajax/comments/include/block-comments.inc.php", [
+            "ID" => $realtyObject->getId(),
+    ]);
+    ?>
+    <script>
+        const comments = new Comments({
+            entityType: 'iblock-element',
+            entityId: <?=$realtyObject->getId()?>,
+            container: $(".block-comments")[0],
+            isAuthorized: <?=($USER->IsAuthorized() ? "true" : "false")?>
+        });
+    </script>
     <script type="text/javascript">
 
         async function initMap() {
@@ -611,6 +656,9 @@ if($cityObject && $realtyObject) {
         });
 
     </script>
+    <?php if(false && $USER->IsAdmin()) { ?>
+    <pre style="font-family: monospace;"><?php $timer->printReport(); ?></pre>
+    <?php } ?>
 <?php
 
 

@@ -13,6 +13,11 @@ $app->attachEventListener(
     'OnAfterIBlockElementUpdate',
     \Kimet\Trade\Events\Iblock\Indicators\Variants\OnAfterUpdateCacheDataEvent::class);
 
+$app->attachEventListener(
+    "iblock",
+    'OnAfterIBlockElementUpdate',
+    \Kimet\Trade\Events\Iblock\Content\Reviews\OnAfterUpdateReviewDataEvent::class);
+
 /*$app->attachEventListener(
     "blog",
     'OnBeforeBlogAdd',

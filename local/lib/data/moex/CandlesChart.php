@@ -73,47 +73,54 @@ class CandlesChart extends CandlesCollection
 
     protected function deleteDoubleExtremums(): void {
 
-        $lastExtremumIndex = null;
-        foreach ($this->items as $index => $item) {
+        if($this->count() > 0) {
+            $lastExtremumIndex = null;
+            foreach ($this->items as $index => $item) {
 
-            if ($item->getExtremum() !== 0) {
+                if ($item->getExtremum() !== 0) {
 
-                if ($lastExtremumIndex !== null && $this->items[$lastExtremumIndex]->getExtremum() === $item->getExtremum()) {
+                    if ($lastExtremumIndex !== null && $this->items[$lastExtremumIndex]->getExtremum() === $item->getExtremum()) {
 
-                    if($item->isMaximum()) {
+                        if ($item->isMaximum()) {
 
-                        if($item->getValue() >= $this->items[$lastExtremumIndex]->getValue()) {
+                            if ($item->getValue() >= $this->items[$lastExtremumIndex]->getValue()) {
 
-                            $this->items[$lastExtremumIndex]->setExtremum(0);
-                            $lastExtremumIndex = $index;
+                                $this->items[$lastExtremumIndex]->setExtremum(0);
+                                $lastExtremumIndex = $index;
 
-                        } else $item->setExtremum(0);
+                            } else $item->setExtremum(0);
 
-                    } elseif($item->isMinimum()) {
+                        } elseif ($item->isMinimum()) {
 
-                        if($item->getValue() <= $this->items[$lastExtremumIndex]->getValue()) {
+                            if ($item->getValue() <= $this->items[$lastExtremumIndex]->getValue()) {
 
-                            $this->items[$lastExtremumIndex]->setExtremum(0);
-                            $lastExtremumIndex = $index;
+                                $this->items[$lastExtremumIndex]->setExtremum(0);
+                                $lastExtremumIndex = $index;
 
-                        } else $item->setExtremum(0);
-                    }
+                            } else $item->setExtremum(0);
+                        }
 
-                } else $lastExtremumIndex = $index;
+                    } else $lastExtremumIndex = $index;
+                }
             }
+
+            $lastItem = $this->items[$index];
+            $lastExtremumItem = $this->items[$lastExtremumIndex];
+
+            if ($lastExtremumItem && $lastExtremumItem->isMaximum() && $lastItem->getValue() > $lastExtremumItem->getValue())
+                $lastExtremumItem->setExtremum(0);
+            elseif ($lastExtremumItem && $lastExtremumItem->isMinimum() && $lastItem->getValue() < $lastExtremumItem->getValue())
+                $lastExtremumItem->setExtremum(0);
         }
-
-        $lastItem = $this->items[$index];
-        $lastExtremumItem = $this->items[$lastExtremumIndex];
-
-        if($lastExtremumItem->isMaximum() && $lastItem->getValue() > $lastExtremumItem->getValue())
-            $lastExtremumItem->setExtremum(0);
-        elseif($lastExtremumItem->isMinimum() && $lastItem->getValue() < $lastExtremumItem->getValue())
-            $lastExtremumItem->setExtremum(0);
     }
 
     public function merge(\Kimet\Trade\Data\Moex\CandlesChart $chart): void {
 
         foreach($chart as $key => $item) $this->items[$key] = $item;
+    }
+
+    public function sliceLastItems(int $limit) {
+
+        $this->items = array_slice($this->items, $this->count() - $limit, $limit, true);
     }
 }

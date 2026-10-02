@@ -22,9 +22,10 @@ class Collection implements \IteratorAggregate, \Countable
         $this->items = $items;
     }
 
-    public function add(object $item): void
+    public function add(object $item, string $key = null): void
     {
-        $this->items[] = $item;
+        if ($key !== null) $this->items[$key] = $item;
+        else $this->items[] = $item;
     }
 
     public function get(string $index): ?object
@@ -40,6 +41,12 @@ class Collection implements \IteratorAggregate, \Countable
     public function count(): int
     {
         return count($this->items);
+    }
+
+    public function end(): ?object
+    {
+        $item = end($this->items);
+        return $item ?? null;
     }
 
     public function getIterator(): \ArrayIterator

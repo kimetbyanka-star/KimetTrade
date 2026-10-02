@@ -12,10 +12,14 @@ use Symfony\Component\Cache\Psr16Cache;
 use SergiX44\Nutgram\Configuration;
 use Bitrix\Main\EventManager;
 
+use Bitrix\Main\Engine\CurrentUser;
+use Bitrix\Main\UserTable;
+
 class Application
 {
     private static ?Application $instance = null;
     private $logger;
+    private $currentUserObject = null;
     private static $iblockByCodes = [
         "Indicators" => 9,
         "IndicatorVariants" => 10,
@@ -25,7 +29,8 @@ class Application
         "Products" => 11,
         "News" => 6,
         "Parsers" => 7,
-        "ContentPlatforms" => 4
+        "ContentPlatforms" => 4,
+        "MarketReviews" => 15
     ];
 
     private function __construct()
@@ -106,6 +111,52 @@ class Application
         $task->destroy();
     }
 
+    public function currentUserObjectInited()
+    {
+        return !is_null($this->currentUserObject);
+    }
+
+    private function initUser()
+    {
+
+        if (!$this->currentUserObjectInited()) {
+
+            $currentUser = CurrentUser::get();
+            $userId = $currentUser->getId();
+
+            if ($userId > 0) {
+
+                $this->currentUserObject = UserTable::getList([
+                    'select' => ['ID', 'PERSONAL_PHOTO'],
+                    'filter' => ['ID' => $userId]
+                ])->fetchObject();
+            }
+        }
+    }
+
+    public function getCurrentUserPersonalPhoto($width = 100, $height = 100)
+    {
+        $this->initUser();
+
+        if ($this->currentUserObject > 0) {
+
+            $photoId = $this->currentUserObject->getPersonalPhoto();
+            if($photoId > 0) {
+
+                $photoSrc = \CFile::ResizeImageGet(
+                    $this->currentUserObject->getPersonalPhoto(),
+                    ["width" => $width, "height" => $height],
+                    BX_RESIZE_IMAGE_PROPORTIONAL,
+                    true
+                )["src"];
+
+                return $photoSrc;
+            }
+        }
+
+        return null;
+    }
+
     private function loadDependencies(): void
     {
         //$autoload = __DIR__ . '/../vendor/autoload.php';
@@ -184,6 +235,11 @@ class Application
 
         FileLoader::includeFromDirectory(
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/entities/indicators',
+            ['ContentPlatformsElementTable.php']
+        );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/entities/moex',
             ['ContentPlatformsElementTable.php']
         );
 

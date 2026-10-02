@@ -80,7 +80,7 @@ foreach($data as $action => $actionData) {
                                     $variants = \Bitrix\Iblock\Elements\ElementIndicatorVariantsTable::getList(
                                             [
                                                     'filter' => ['=ID' => $variantIds],
-                                                    'select' => ['ID', 'NAME', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS', 'UPDATE_PERIOD', 'UPDATED_DATATIME', 'BUTTON_TITLE']
+                                                    'select' => ['ID', 'NAME', 'CODE', 'INDICATOR.ELEMENT', 'TICKER.ELEMENT', 'PARAMS', 'UPDATE_PERIOD', 'UPDATED_DATETIME', 'BUTTON_TITLE']
                                             ]
                                     )->fetchCollection();
 

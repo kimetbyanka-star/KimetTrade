@@ -98,6 +98,9 @@ abstract class BaseTask
             $data["params"]["task_id"] = $taskID;
         }
 
+        $data['timestamp'] = time();
+        $data['script_name'] = '|'.$_SERVER["SCRIPT_FILENAME"];
+
         $msg = new AMQPMessage(json_encode($data));
         $this->channel->basic_publish($msg, $queue, $type);
         return true;
@@ -309,7 +312,7 @@ abstract class BaseTask
 
             $chatId = \Kimet\Trade\Bots\Max\Helpers\Bot::getChatId($userId);
 
-            $this->sendMessageInTelegramBot(
+            $this->sendMessageInMaxBot(
                 message: $message,
                 chatId: $chatId
             );

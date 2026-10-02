@@ -19,15 +19,19 @@ $step = match($periodCode) {
 
 $ticker = \Bitrix\Iblock\Elements\ElementTickersTable::getList([
         'filter' => ['CODE' => $code, 'ACTIVE' => 'Y', 'IBLOCK_SECTION_ID' => 4, 'VISIBLE.ITEM.XML_ID' => 'Y'],
-        'select' => ['ID', 'CODE', 'NAME', 'SHORTNAME', 'PREVIEW_TEXT', 'PERIODS.ITEM'],
+        'select' => ['ID', 'CODE', 'NAME', 'SHORTNAME', 'PREVIEW_TEXT', 'PERIODS.ITEM', 'CURRENT_CANDLE'],
         'order' => ["SORT" => "ASC"]
     ]
 )->fetchObject();
 ?>
 <?php
 $lastDatetime = null;
-$pathToFile = $_SERVER["DOCUMENT_ROOT"].'/data/moex/history/60frames/'.$ticker->getCode().'.'.$periodCode.'.json';
+$pathToFile = $_SERVER["DOCUMENT_ROOT"].'/data/moex/candles/candles.'.strtolower($ticker->getCode()).'.'.strtolower($periodCode).'.3000.0.json';
 $history = \Kimet\Trade\Data\Moex\CandlesChart::fromFile($pathToFile);
+
+$currentCandle = json_decode($ticker->getCurrentCandle()->getDescription(), true);
+if($currentCandle) $history->add(\Kimet\Trade\Data\Moex\Candle::fromArray($currentCandle));
+
 $history->recalcExtremums(15);
 
 $cnt = count($history) - 500;
@@ -69,12 +73,13 @@ $indicator->initIndicatorVariantByParams($code, ['LIFE_DAYS' => 90, 'HALF_LIFE_D
 if($indicator->initializedIndicatorVariant()) {
 
     $name = $indicator->getIndicatorVariant()->getButtonTitle()->getValue() ? $indicator->getIndicatorVariant()->getButtonTitle()->getValue() : $indicator->getIndicatorVariant()->getName();
+    $currentRate = $indicator->getActualRate();
 
     $actualIndicators[] = [
         'code' => $indicator->getIndicator()->getCode(),
         'name' => $name,
         'description' => $indicator->getIndicator()->getPreviewText(),
-        'value' => $indicator->getActualRate()
+        'value' => $currentRate
     ];
 
     $actions["subscription"][] = [
@@ -116,6 +121,8 @@ if($indicator->initializedIndicatorVariant()) {
 
         $dateStart->add($step);
     }
+
+    $data[1][] = [time() * 1000, $currentRate];
 }
 
 /* minimum */
@@ -125,12 +132,13 @@ $indicator->initIndicatorVariantByParams($code, ['PERIOD' => $periodCode, 'CANDL
 if($indicator->initializedIndicatorVariant()) {
 
     $name = $indicator->getIndicatorVariant()->getButtonTitle()->getValue() ? $indicator->getIndicatorVariant()->getButtonTitle()->getValue() : $indicator->getIndicatorVariant()->getName();
+    $currentRate = $indicator->getActualRate();
 
     $actualIndicators[] = [
         'code' => $indicator->getIndicator()->getCode(),
         'name' => $name,
         'description' => $indicator->getIndicator()->getPreviewText(),
-        'value' => $indicator->getActualRate()
+        'value' => $currentRate
     ];
 
     $actions["subscription"][] = [
@@ -171,6 +179,8 @@ if($indicator->initializedIndicatorVariant()) {
 
         $dateStart->add($step);
     }
+
+    $data[2][] = [time() * 1000, $currentRate];
 }
 
 /* maximum */
@@ -181,12 +191,13 @@ $indicator->initIndicatorVariantByParams($code, ['PERIOD' => $periodCode, 'CANDL
 if($indicator->initializedIndicatorVariant()) {
 
     $name = $indicator->getIndicatorVariant()->getButtonTitle()->getValue() ? $indicator->getIndicatorVariant()->getButtonTitle()->getValue() : $indicator->getIndicatorVariant()->getName();
+    $currentRate = $indicator->getActualRate();
 
     $actualIndicators[] = [
         'code' => $indicator->getIndicator()->getCode(),
         'name' => $name,
         'description' => $indicator->getIndicator()->getPreviewText(),
-        'value' => $indicator->getActualRate()
+        'value' => $currentRate
     ];
 
     $actions["subscription"][] = [
@@ -227,6 +238,8 @@ if($indicator->initializedIndicatorVariant()) {
 
         $dateStart->add($step);
     }
+
+    $data[3][] = [time() * 1000, $currentRate];
 }
 
 $return = [

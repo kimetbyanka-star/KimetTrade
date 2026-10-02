@@ -16,7 +16,6 @@ class RbkListParser extends BaseParser
     {
 
         $data = json_decode($this->fetch($this->parseUrl), true);
-        var_dump($data);
         return $data ?? [];
     }
 
