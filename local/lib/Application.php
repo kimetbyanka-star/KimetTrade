@@ -305,6 +305,11 @@ class Application
             $_SERVER['DOCUMENT_ROOT'] . '/local/lib/repository',
             []
         );
+
+        FileLoader::includeFromDirectory(
+            $_SERVER['DOCUMENT_ROOT'] . '/local/lib/usecase/realty',
+            []
+        );
     }
 
     private function initLogger(): void

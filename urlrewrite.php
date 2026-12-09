@@ -80,4 +80,13 @@ $arUrlRewrite=array (
             'PATH' => '/bonds/index.php',
             'SORT' => 700,
         ),
+    10 =>
+        array (
+            'CONDITION' => '#^/content/ideas/#',
+            'RULE' => '',
+            'ID' => 'bitrix:news',
+            'PATH' => '/content/ideas/index.php',
+            'SORT' => 500,
+        ),
+
 );

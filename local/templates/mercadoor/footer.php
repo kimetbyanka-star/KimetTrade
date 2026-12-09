@@ -1,6 +1,21 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();?>
         </div>
     </div>
+    <div class="container">
+        <div class="mt-4 mb-4 adv-yandex">
+            <!-- Yandex.RTB R-A-20292804-2 -->
+            <div id="yandex_rtb_R-A-20292804-2"></div>
+            <script>
+                window.yaContextCb.push(() => {
+                    Ya.Context.AdvManager.render({
+                        "blockId": "R-A-20292804-2",
+                        "renderTo": "yandex_rtb_R-A-20292804-2",
+                        "type": "feed"
+                    })
+                })
+            </script>
+        </div>
+    </div>
     <footer class="bg-dark text-white"><div class="container">
         <div class="row">
             <div class="col-6 col-md">

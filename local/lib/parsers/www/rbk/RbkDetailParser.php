@@ -64,6 +64,8 @@ class RbkDetailParser extends BaseParser
         ]);
         $content = $page->content();
 
+        $browser->close();
+
         return $content;
     }
 }

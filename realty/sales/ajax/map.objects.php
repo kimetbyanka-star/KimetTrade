@@ -26,16 +26,30 @@ if($CID > 0) {
         ],
     ])->fetchObject();
 
-    $realtyObjects = \Bitrix\Iblock\Elements\ElementRealtyObjectsTable::getList([
-        'select' => ['ID', 'CODE', 'NAME', 'PREVIEW_PICTURE', 'XML_ID', 'IBLOCK_SECTION_ID', 'AVG_PRICE', 'SQUARE_LIVING', 'LATITUDE', 'LONGITUDE', 'SHORT_ADDR', 'DATE_READY', 'INVEST_MERGE', 'IPOTEKA_MERGE', 'DEVELOPER.ELEMENT'],
-        'filter' => [
-            'STATUS.VALUE' => 2056,
-            'IBLOCK_SECTION_ID' => $CID
-        ],
-        "order" => ["SORT" => "ASC"],
-    ])->fetchCollection();
 
-    foreach ($realtyObjects as $realtyObject) {
+    $filter = [
+        'STATUS.VALUE' => 2056,
+        'IBLOCK_SECTION_ID' => $cityObject->getId()
+    ];
+
+    $filterData = [];
+    if($_SESSION["realty_sales_filter"] && array_key_exists($cityObject->getId(), $_SESSION["realty_sales_filter"])) {
+
+        $filterData = $_SESSION["realty_sales_filter"][$cityObject->getId()];
+
+        if($filterData["nameObject"]) $filter['%NAME'] = $filterData["nameObject"];
+        if($filterData["nameDeveloper"]) $filter['%DEVELOPER.ELEMENT.NAME'] = $filterData["nameDeveloper"];
+        if($filterData["avgPriceMin"] > 0) $filter['>=AVG_PRICE.VALUE'] = $filterData["avgPriceMin"];
+        if($filterData["avgPriceMax"] > 0) $filter['<=AVG_PRICE.VALUE'] = $filterData["avgPriceMax"];
+        if($filterData["checkSaleObjects"]) $filter['>ELEM_LIVING_SALE_CNT.VALUE'] = 0;
+    }
+
+    $realtyObjectsListUseCase = new \Kimet\UseCase\Realty\RealtyObjectsList($filter, ["SORT" => "ASC"], ['ID', 'CODE', 'NAME', 'PREVIEW_PICTURE', 'XML_ID', 'IBLOCK_SECTION_ID', 'AVG_PRICE', 'SQUARE_LIVING', 'LATITUDE', 'LONGITUDE', 'SHORT_ADDR', 'DATE_READY', 'INVEST_MERGE', 'IPOTEKA_MERGE', 'DEVELOPER.ELEMENT'], 0);
+    $realtyObjectsList = $realtyObjectsListUseCase->getList();
+
+    $realtyObjectsCollection = $realtyObjectsList->fetchCollection();
+
+    foreach ($realtyObjectsCollection as $realtyObject) {
 
         $renderImage = false;
         if($realtyObject->getPreviewPicture() > 0) {

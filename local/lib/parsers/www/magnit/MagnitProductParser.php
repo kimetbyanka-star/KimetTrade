@@ -33,7 +33,7 @@ class MagnitProductParser extends BaseParser
         $nodes = $xpath->query("//*[contains(concat(' ', normalize-space(@class), ' '), ' product-details-parameters-list__item ')]");
         foreach ($nodes as $node) {
 
-            $textNodes = $xpath->query(".//*[contains(concat(' ', normalize-space(@class), ' '), ' pl-text ')]", $node);
+            $textNodes = $xpath->query(".//*[contains(concat(' ', normalize-space(@class), ' '), 'pl-text')]", $node);
 
             $label = trim($textNodes->item(0)?->textContent);
             $value = trim($textNodes->item(1)?->textContent);
@@ -74,6 +74,7 @@ class MagnitProductParser extends BaseParser
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_HEADER, false);
+        curl_setopt($ch, CURLOPT_ENCODING, '');
         //curl_setopt($ch, CURLOPT_PROXYTYPE, CURLPROXY_SOCKS5);
         //curl_setopt($ch, CURLOPT_PROXY, $proxy);
         $content = curl_exec($ch);

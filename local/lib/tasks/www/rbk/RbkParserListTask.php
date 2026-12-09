@@ -32,7 +32,7 @@ class RbkParserListTask extends BaseTask
             $parser = new $parserClass($urlJson);
             $returnData = $parser->execute();
 
-            /*fwrite(STDOUT, "\n".print_r($returnData, true)."\n\n");*/
+            fwrite(STDOUT, "\n".print_r($returnData, true)."\n\n");
 
             if($returnData && isset($returnData["items"])) {
 

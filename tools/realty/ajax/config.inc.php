@@ -1,6 +1,8 @@
 <?php
 
 use Kimet\Trade\Application;
+use Bitrix\Main\ORM\Fields\ExpressionField;
+use Bitrix\Iblock\SectionElementTable;
 
 $step = intval($_REQUEST["step"]);
 if($step <= 0) $step = 1;
@@ -56,25 +58,45 @@ if($step == 3) {
     $cities = $entity::getList([
         "filter" => [
             "IBLOCK_ID" => $iblockId,
-            "UF_IS_CITY" => true
+            "UF_IS_CITY" => true,
+            "ACTIVE" => "Y"
         ],
         'order' => ['NAME' => 'ASC']
     ])->fetchCollection();
 
     foreach ($cities as $city) {
 
-        $tasks[] = [
-            'code' => 'objects-' . $city->getId(),
-            'name' => 'Загрузка объектов: ' . $city->getName(),
-            'url' => 'https://xn--80az8a.xn--d1aqf.xn--p1ai/%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D1%8B/api/kn/object?offset=0&limit=4000&sortField=default&sortType=desc&place=' . $city->getXmlId(),
-            'method' => 'get',
-            'class' => \Kimet\Trade\Tasks\Realty\Import\ImportObjectsTask::class,
-            'done' => false,
-            'step' => 3,
-            'params' => [
-                'sectionId' => $city->getId()
-            ]
-        ];
+        $rsCount = SectionElementTable::getList([
+            'runtime' => [
+                new ExpressionField('CNT', 'COUNT(*)')
+            ],
+            'filter' => [
+                '=IBLOCK_SECTION_ID' => $city->getId(),
+            ],
+            'select' => ['CNT']
+        ]);
+        $count = ($row = $rsCount->fetch()) ? (int)$row['CNT'] : 0;
+        $count = (int)($count * 1.2);
+
+        $offset = 0;
+
+        while ($offset < $count) {
+
+            $tasks[] = [
+                'code' => 'objects-' . $city->getId() . '-' . $offset,
+                'name' => 'Загрузка объектов [offset = ' . $offset . ', limit = 50, count = ' . $count . ']: ' . $city->getName(),
+                'url' => 'https://xn--80az8a.xn--d1aqf.xn--p1ai/%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D1%8B/api/kn/object?offset=' . $offset . '&limit=50&sortField=default&sortType=desc&place=' . $city->getXmlId(),
+                'method' => 'get',
+                'class' => \Kimet\Trade\Tasks\Realty\Import\ImportObjectsTask::class,
+                'done' => false,
+                'step' => 3,
+                'params' => [
+                    'sectionId' => $city->getId()
+                ]
+            ];
+
+            $offset += 50;
+        }
     }
 }
 

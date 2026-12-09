@@ -76,6 +76,9 @@ if (!empty($_GET['backurl'])) {
 
         gtag('config', 'G-92KX62JCTD');
     </script>
+    <!-- Yandex.RTB -->
+    <script>window.yaContextCb=window.yaContextCb||[]</script>
+    <script src="https://yandex.ru/ads/system/context.js" async></script>
 </head>
 <body>
     <div class="panel"><?$APPLICATION->ShowPanel();?></div>

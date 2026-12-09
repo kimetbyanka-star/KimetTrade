@@ -132,19 +132,26 @@ class Core extends BaseTask
 
             $file = $_SERVER["DOCUMENT_ROOT"].$cache["file"];
             $fileExist = file_exists($file);
+            $requestAllCandles = false;
 
             if($fileExist) {
 
                 $candles = $this->open($file);
-                $currentTime = time();
-                $startTime = $candles->end()->getTimestamp() - 3 * 60 * 60;
-                $limit = ceil(($currentTime - $startTime) / $this->getOffsetTime($cache["period"], 1)) - $cache["offset"];
 
-                $requestCandles = $this->getCandles($cache["period"], $limit, $cache["offset"], true);
-                $candles->merge($requestCandles);
-                if($candles->count() > $cache["limit"]) $candles->sliceLastItems($cache["limit"]);
+                if($candles) {
+                    $currentTime = time();
+                    $startTime = $candles->end()->getTimestamp() - 3 * 60 * 60;
+                    $limit = ceil(($currentTime - $startTime) / $this->getOffsetTime($cache["period"], 1)) - $cache["offset"];
 
-            } else $candles = $this->getCandles($cache["period"], $cache["limit"], $cache["offset"], true);
+                    $requestCandles = $this->getCandles($cache["period"], $limit, $cache["offset"], true);
+                    $candles->merge($requestCandles);
+                    if ($candles->count() > $cache["limit"]) $candles->sliceLastItems($cache["limit"]);
+
+                } else $requestAllCandles = true;
+
+            } else $requestAllCandles = true;
+
+            if($requestAllCandles) $candles = $this->getCandles($cache["period"], $cache["limit"], $cache["offset"], true);
 
             if (count($candles) > 0) {
 

@@ -742,6 +742,11 @@ a:active {
 	padding: 2px 6px;
 	transition: all 0.2s;
 	border-radius: 30px;
+	cursor: text;
+}
+.rating-group.active .btn-like,
+.rating-group.active .btn-dislike {
+	cursor: pointer;
 }
 .rating-group .rating-group.active .btn-like:hover, .rating-group .btn-like.active {
 	color: #198754;
@@ -802,4 +807,34 @@ a:active {
 
 .ticker-event-item .content {
 	color: #555;
+}
+
+.grecaptcha-badge {
+	display: none!important;
+}
+
+.idea-item .idea-item-author {
+	color: #444850;
+	font-weight: 700;
+	font-size: 80%;
+}
+
+.idea-item .idea-item-author .idea-author-avatar {
+	width: 24px;
+	height: 24px;
+	border-radius: 100%;
+	overflow: hidden;
+	margin-right: 12px;
+}
+
+.idea-item .idea-item-author .idea-author-avatar img {
+	width: 29px;
+	height: 29px;
+}
+
+.idea-item .idea-item-interval {
+	font-size: 80%;
+	color: #6c757d;
+	margin-left: 12px;
+	text-wrap: nowrap;
 }

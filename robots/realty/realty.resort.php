@@ -19,7 +19,7 @@ $cities = $entity::getList([
 foreach ($cities as $city) $citiesStatData[$city->getId()] = $city;
 
 $realtyObjects = \Bitrix\Iblock\Elements\ElementRealtyObjectsTable::getList([
-    'select' => ['ID', 'CODE', 'NAME', 'XML_ID', 'AVG_PRICE', 'DATE_READY', 'ELEM_LIVING_CNT'],
+    'select' => ['ID', 'CODE', 'NAME', 'XML_ID', 'AVG_PRICE', 'DATE_READY', 'ELEM_LIVING_CNT', 'AI_RATE_MIN'],
     'filter' => [
         'STATUS.VALUE' => 2056
     ]
@@ -28,6 +28,7 @@ $realtyObjects = \Bitrix\Iblock\Elements\ElementRealtyObjectsTable::getList([
 foreach ($realtyObjects as $realtyObject) {
 
     $order = rand(0, 10000);
+    if(empty($realtyObject->getAiRateMin()->getValue())) $order += 10000000;
     if(empty($realtyObject->getAvgPrice()->getValue())) $order += 10000000;
     if(empty($realtyObject->getElemLivingCnt()->getValue())) $order += 1000000;
     if(empty($realtyObject->getDateReady()->getValue())) $order += 100000;

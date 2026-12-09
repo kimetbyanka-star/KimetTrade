@@ -68,6 +68,11 @@ if(count($users)) {
         ],
     ])->fetchAll();
     foreach ($userObjects as $userObject) $users[$userObject["ID"]] = $userObject;
+
+    if (\CModule::IncludeModule('blog')) {
+        $rsBlogUsers = \CBlogUser::GetList([], ["USER_ID" => array_keys($users)], false, false, ["ID", "USER_ID", "AVATAR"]);
+        while ($arUsers = $rsBlogUsers->Fetch()) $users[$arUsers["USER_ID"]]["BLOG_AVATAR"] = $arUsers["AVATAR"];
+    }
 }
 
 $parser = (new CTextParser());
@@ -106,7 +111,17 @@ foreach ($commentObjects as $commentObject) {
     if($userObject)
     {
         $photoSrc = null;
-        if($userObject["PERSONAL_PHOTO"]) {
+        if($userObject["BLOG_AVATAR"]) {
+
+            $photoSrc = \CFile::ResizeImageGet(
+                $userObject["BLOG_AVATAR"],
+                ["width" => 100, "height" => 100],
+                BX_RESIZE_IMAGE_PROPORTIONAL,
+                true
+            )["src"];
+
+        } else if($userObject["PERSONAL_PHOTO"]) {
+
             $photoSrc = \CFile::ResizeImageGet(
                 $userObject["PERSONAL_PHOTO"],
                 ["width" => 100, "height" => 100],
@@ -132,9 +147,8 @@ foreach ($commentObjects as $commentObject) {
     $comments[] = $comment;
 }
 
-$response->setParam("count", $commentStat->getUfCntComments());
+$response->setParam("count", $commentStat ? $commentStat?->getUfCntComments() : 0);
 $response->setParam("comments", $comments);
 $response->setSuccess(true);
-
 
 $response->output();

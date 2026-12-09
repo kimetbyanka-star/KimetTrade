@@ -48,12 +48,14 @@ class EstimationRateTask extends BaseTask
             /*'runtime' => [
                 new ExpressionField('RAND', 'RAND()')
             ],*/
-            'filter' => ['ACTIVE' => 'Y'],
+            'filter' => ['ACTIVE' => 'Y'/*, 'ID' => 1715028*/],
             'order' => ['SORT' => 'ASC', 'ID' => 'ASC'],
             'limit' => 1
         ])->fetchObject();
 
         if($routerObject) {
+
+            //var_dump($routerObject->getId());
 
             $class = $routerObject->getClass()->getValue();
             $openRouter = new $class($routerObject);
@@ -146,6 +148,8 @@ class EstimationRateTask extends BaseTask
                     }
 
                 } else {
+
+                    //var_dump($response);
 
                     $chat->getRouterObject()->setSort($chat->getRouterObject()->getSort() + 1);
                     $chat->getRouterObject()->save();

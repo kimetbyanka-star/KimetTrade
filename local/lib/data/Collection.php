@@ -45,7 +45,7 @@ class Collection implements \IteratorAggregate, \Countable
 
     public function end(): ?object
     {
-        $item = end($this->items);
+        if($this->items) $item = end($this->items);
         return $item ?? null;
     }
 
@@ -75,6 +75,8 @@ class Collection implements \IteratorAggregate, \Countable
 
             $data = json_decode(file_get_contents($pathToFile), true);
             //foreach ($data as $key => $item) $data[$key]["key"] = $key;
+
+            if(!$data) $data = [];
 
             return self::fromArray($data, $dataClass);
         }

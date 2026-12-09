@@ -7,6 +7,7 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.ph
 $currentObjectAvgPrices = [];
 $currentSectionAvgPrices = [];
 $date = new \Bitrix\Main\Type\Date();
+//$date = new \Bitrix\Main\Type\Date("13.11.2026", "d.m.Y");
 $valueObjects = RealtyObjectsStatTable::getList([
     "filter" => [
         "UF_DATE" => $date,
@@ -42,7 +43,13 @@ foreach ($realtyObjects as $realtyObject) {
         $valueObject->setUfParam("avgPrice");
         $valueObject->setUfValue($avgPrice);
         $valueObject->save();
-    }
+
+    }/* else {
+
+        $valueObject = $currentObjectAvgPrices[$objectId];
+        $valueObject->setUfValue($avgPrice);
+        $valueObject->save();
+    }*/
 }
 
 $iblockId = \Kimet\Trade\Application::getEnvConfigParam("realty.iblocks.objects");
@@ -77,6 +84,11 @@ foreach ($cityObjects as $cityObject) {
                 $valueObject->save();
             }
         }
+    } else {
+
+        //$valueObject = $currentSectionAvgPrices[$objectId];
+        //$valueObject->setUfValue($stats["avgPrice"]);
+        //$valueObject->save();
     }
 }
 

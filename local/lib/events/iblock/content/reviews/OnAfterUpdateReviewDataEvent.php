@@ -14,6 +14,7 @@ class OnAfterUpdateReviewDataEvent extends \Kimet\Trade\Events\Iblock\Event
 
     public static function execute(&$arFields): bool
     {
+
         if(self::belong($arFields)) {
 
             $id = $arFields["ID"];
@@ -30,53 +31,69 @@ class OnAfterUpdateReviewDataEvent extends \Kimet\Trade\Events\Iblock\Event
                 if($reviewObject->getNews()->count() == 0 || $reviewObject->getTickers()->count() == 0 || empty($reviewObject->getJsonData()->getValue())) {
 
                     $startDate = null;
-                    if($reviewObject->getDateFromAnalyze()->getValue())
+                    if($reviewObject->getDateFromAnalyze()->getValue()) {
                         $startDate = new \Bitrix\Main\Type\Date($reviewObject->getDateFromAnalyze()->getValue(), "Y-m-d");
+                    }
 
                     $finishDate = null;
-                    if($reviewObject->getDateToAnalyze()->getValue())
+                    if($reviewObject->getDateToAnalyze()->getValue()) {
                         $finishDate = new \Bitrix\Main\Type\Date($reviewObject->getDateToAnalyze()->getValue(), "Y-m-d");
+                    }
 
                     if($startDate && $finishDate) {
 
                         $reviewObject->removeAllNews();
                         $reviewObject->removeAllTickers();
 
+                        $filter = [
+                            '=ACTIVE' => 'Y',
+                            'NEED_ESTIMATION.ITEM.XML_ID' => 'Y',
+                            '>=ACTIVE_FROM' => $startDate,
+                            '<ACTIVE_FROM' => $finishDate
+                        ];
+
+                        if($startDate == $finishDate) {
+
+                            $filter = [
+                                '=ACTIVE' => 'Y',
+                                'NEED_ESTIMATION.ITEM.XML_ID' => 'Y',
+                                '>=ACTIVE_FROM' => $startDate->format("d.m.Y")." 00:00:00",
+                                '<=ACTIVE_FROM' => $finishDate->format("d.m.Y")." 23:59:59",
+                            ];
+                        }
+
                         $news = \Bitrix\Iblock\Elements\ElementNewsTable::getList(
                             [
-                                'filter' => [
-                                    '=ACTIVE' => 'Y',
-                                    'NEED_ESTIMATION.ITEM.XML_ID' => 'Y',
-                                    '>=ACTIVE_FROM' => $startDate,
-                                    '<ACTIVE_FROM' => $finishDate
-                                ],
+                                'filter' => $filter,
                                 'select' => ['ID', 'TICKER'],
                                 'order' => ['ACTIVE_FROM' => 'DESC']
                             ]
                         )->fetchCollection();
 
-                        $tickerIds = [];
-                        foreach ($news as $newsObject) {
+                        if(count($news) > 0) {
 
-                            $tmpIds = array_column($newsObject->getTicker()->collectValues(), "VALUE");
-                            $reviewObject->addToNews($newsObject->getId());
+                            $tickerIds = [];
+                            foreach ($news as $newsObject) {
 
-                            $tickerIds = array_merge($tickerIds, $tmpIds);
-                        }
+                                $tmpIds = array_column($newsObject->getTicker()->collectValues(), "VALUE");
+                                $reviewObject->addToNews($newsObject->getId());
 
-                        $tickerIds = array_unique($tickerIds);
-                        foreach ($tickerIds as $tid) $reviewObject->addToTickers($tid);
+                                $tickerIds = array_merge($tickerIds, $tmpIds);
+                            }
 
-                        $jsonData = [];
+                            $tickerIds = array_unique($tickerIds);
+                            foreach ($tickerIds as $tid) $reviewObject->addToTickers($tid);
 
-                        $connection = \Bitrix\Main\Application::getConnection();
-                        $helper     = $connection->getSqlHelper();
+                            $jsonData = [];
 
-                        $tickerIdsSql = implode(',', array_map('intval', $tickerIds));
-                        $startDateSql = "'" . $helper->forSql($startDate->format("Y-m-d")) . "'";
-                        $finishDateSql = "'" . $helper->forSql($finishDate->format("Y-m-d")) . "'";
+                            $connection = \Bitrix\Main\Application::getConnection();
+                            $helper = $connection->getSqlHelper();
 
-                        $sql = "SELECT ID, UF_RATE, UF_DATETIME, UF_TICKER
+                            $tickerIdsSql = implode(',', array_map('intval', $tickerIds));
+                            $startDateSql = "'" . $helper->forSql($startDate->format("Y-m-d")) . "'";
+                            $finishDateSql = "'" . $helper->forSql($finishDate->format("Y-m-d")) . "'";
+
+                            $sql = "SELECT ID, UF_RATE, UF_DATETIME, UF_TICKER
                             FROM (
                                 SELECT ID, UF_RATE, UF_DATETIME, UF_TICKER,
                                        ROW_NUMBER() OVER (
@@ -92,9 +109,9 @@ class OnAfterUpdateReviewDataEvent extends \Kimet\Trade\Events\Iblock\Event
                             ORDER BY UF_DATETIME DESC
                         ";
 
-                        $startRows = $connection->query($sql)->fetchAll();
+                            $startRows = $connection->query($sql)->fetchAll();
 
-                        $sql = "SELECT ID, UF_RATE, UF_DATETIME, UF_TICKER
+                            $sql = "SELECT ID, UF_RATE, UF_DATETIME, UF_TICKER
                             FROM (
                                 SELECT ID, UF_RATE, UF_DATETIME, UF_TICKER,
                                        ROW_NUMBER() OVER (
@@ -110,32 +127,33 @@ class OnAfterUpdateReviewDataEvent extends \Kimet\Trade\Events\Iblock\Event
                             ORDER BY UF_DATETIME DESC
                         ";
 
-                        $finishRows = $connection->query($sql)->fetchAll();
+                            $finishRows = $connection->query($sql)->fetchAll();
 
-                        foreach ($startRows as $row) {
+                            foreach ($startRows as $row) {
 
-                            $jsonData[$row["UF_TICKER"]] = [
-                                "TICKER" => $row["UF_TICKER"],
-                                "START_RATE" => [
-                                    "DATE" => $row["UF_DATETIME"]->format("d.m.Y"),
-                                    "VALUE" => $row["UF_RATE"]
-                                ]
-                            ];
-                        }
-
-                        foreach ($finishRows as $row) {
-
-                            if(array_key_exists($row["UF_TICKER"], $jsonData)) {
-
-                                $jsonData[$row["UF_TICKER"]]["FINISH_RATE"] = [
-                                    "DATE" => $row["UF_DATETIME"]->format("d.m.Y"),
-                                    "VALUE" => $row["UF_RATE"]
+                                $jsonData[$row["UF_TICKER"]] = [
+                                    "TICKER" => $row["UF_TICKER"],
+                                    "START_RATE" => [
+                                        "DATE" => $row["UF_DATETIME"]->format("d.m.Y"),
+                                        "VALUE" => $row["UF_RATE"]
+                                    ]
                                 ];
                             }
-                        }
 
-                        $reviewObject->setJsonData(json_encode($jsonData));
-                        $reviewObject->save();
+                            foreach ($finishRows as $row) {
+
+                                if (array_key_exists($row["UF_TICKER"], $jsonData)) {
+
+                                    $jsonData[$row["UF_TICKER"]]["FINISH_RATE"] = [
+                                        "DATE" => $row["UF_DATETIME"]->format("d.m.Y"),
+                                        "VALUE" => $row["UF_RATE"]
+                                    ];
+                                }
+                            }
+
+                            $reviewObject->setJsonData(json_encode($jsonData));
+                            $reviewObject->save();
+                        }
                     }
                 }
             }

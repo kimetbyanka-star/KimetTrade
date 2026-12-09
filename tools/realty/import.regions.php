@@ -26,6 +26,10 @@ if($step) {
             this.numberItem = 1;
             this.order = <?=$order?>;
 
+            $.ajaxSetup({
+                cache: false
+            });
+
             this.reactive();
         }
 
@@ -253,6 +257,7 @@ if($step) {
         <div><a href="/tools/realty/import.regions.php?step=2" class="btn btn-success m-2 plus-order"  target="_blank">Загрузить города</a></div>
         <div><a href="/tools/realty/import.regions.php?step=5" class="btn btn-success m-2 plus-order"  target="_blank">Загрузить застройщиков</a></div>
         <div><a href="/tools/realty/import.regions.php?step=6" class="btn btn-success m-2 plus-order"  target="_blank">Загрузка фото объектов</a></div>
+        <div><a href="/tools/realty/clear.images.closed.objects.php" class="btn btn-success m-2 plus-order" target="_blank">Удаление старых фото объектов</a></div>
     </div>
 </div>
 <script type="text/javascript">

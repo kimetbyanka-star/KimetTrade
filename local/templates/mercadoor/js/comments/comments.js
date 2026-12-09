@@ -120,14 +120,14 @@ class Comments {
                                     </div>                                
                                     <div class="d-flex align-items-center comment-item-author">`;
 
-                if(comment.author?.avatar) {
-                    html += `<div class="comment-author-avatar">
-                                <img src="${comment.author?.avatar}" alt="${comment.author?.name}">
-                            </div>`;
-                }
+                                    if(comment.author?.avatar) {
+                                        html += `<div class="comment-author-avatar">
+                                                    <a href="/blog/user/${comment.author?.id}/"><img src="${comment.author?.avatar}" alt="${comment.author?.name}"></a>
+                                                </div>`;
+                                    }
 
-                html += `<div class="comment-author-name">
-                                            ${comment.author?.name}
+                                    html += `<div class="comment-author-name">
+                                            <a href="/blog/user/${comment.author?.id}/">${comment.author?.name}</a>
                                         </div>
                                     </div>
                                     <div class="comment-item-interval">

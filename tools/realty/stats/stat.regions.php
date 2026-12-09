@@ -97,6 +97,8 @@ if($startStat = RealtyObjectsStatTable::getList([
             }
 
             $arStatData = [
+                "minPrice" => $arAvgPrices ? min($arAvgPrices) : 0,
+                "maxPrice" => $arAvgPrices ? max($arAvgPrices) : 0,
                 "avgPrice" => count($arAvgPrices) ? round(array_sum($arAvgPrices) / count($arAvgPrices), 0) : 0,
                 "squareLiving" => $fSquareLiving,
                 "cntObjects" => count($realtyObjectBySections[$city->getId()]),
@@ -112,6 +114,8 @@ if($startStat = RealtyObjectsStatTable::getList([
 
                 $city->setUfPrevStats($city->getUfStats());
                 $city->setUfStats(json_encode($arStatData));
+                $city->setUfMinPrice($arStatData["minPrice"]);
+                $city->setUfMaxPrice($arStatData["maxPrice"]);
             }
             $city->save();
 

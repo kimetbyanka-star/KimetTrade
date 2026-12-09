@@ -17,7 +17,9 @@ $conversations = [
 ];
 
 $callbacks = [
-    "estimationNews" => \Kimet\Trade\Bots\Max\Callbacks\News\EstimationCallback::class
+    "estimationNews" => \Kimet\Trade\Bots\Max\Callbacks\News\EstimationCallback::class,
+    "requestRealty" => \Kimet\Trade\Bots\Max\Callbacks\Realty\RequestModerateCallback::class,
+    "requestIdea" => \Kimet\Trade\Bots\Max\Callbacks\Ideas\RequestModerateCallback::class
 ];
 
 
@@ -97,7 +99,11 @@ try {
 
     $dispatcher->onMessageCallback(function (MessageCallbackUpdate $update, Api $api) use ($callbacks) {
 
+        global $logger;
+
         Bot::beforeMessageCallbackRequest($api, $update, 'callback');
+
+        //$logger->error('Max bot callback error', []);
 
         foreach ($callbacks as $command => $class) {
 

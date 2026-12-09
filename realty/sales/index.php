@@ -6,6 +6,12 @@ use Kimet\Trade\Entities\Content\RealtyObjectsStatTable;
 use Kimet\Trade\Entities\Content\RealtyObjectsPhotosTable;
 use \Bitrix\Main\Page\Asset;
 
+Asset::getInstance()->addJs(SITE_TEMPLATE_PATH . "/assets/libs/highcharts/code/highcharts.js", true);
+Asset::getInstance()->addJs(SITE_TEMPLATE_PATH . "/assets/libs/highcharts/code/modules/series-label.js", true);
+Asset::getInstance()->addJs(SITE_TEMPLATE_PATH . "/assets/libs/highcharts/code/modules/exporting.js", true);
+Asset::getInstance()->addJs(SITE_TEMPLATE_PATH . "/assets/libs/highcharts/code/modules/export-data.js", true);
+Asset::getInstance()->addJs(SITE_TEMPLATE_PATH . "/assets/libs/highcharts/code/modules/accessibility.js", true);
+
 Asset::getInstance()->addJs("/realty/sales/workspace.js");
 
 Asset::getInstance()->addJs("/local/templates/mercadoor/assets/libs/swiper/swiper-bundle.min.js");
@@ -17,7 +23,13 @@ Asset::getInstance()->addCss("/local/templates/mercadoor/assets/libs/lightgaller
 //Asset::getInstance()->addJs("/local/templates/mercadoor/assets/libs/lightgallery/lightgallery.umd.js");
 Asset::getInstance()->addJs("/local/templates/mercadoor/assets/libs/lightgallery/lightgallery.min.js");
 
+Asset::getInstance()->addJs("/local/templates/mercadoor/assets/libs/imask/imask.js");
+
+Asset::getInstance()->addCss("/local/templates/mercadoor/assets/libs/noUiSlider/dist/nouislider.css");
+Asset::getInstance()->addJs("/local/templates/mercadoor/assets/libs/noUiSlider/dist/nouislider.js");
+
 Asset::getInstance()->addJs("/local/templates/mercadoor/assets/libs/lightgallery/plugins/thumbnail/lg-thumbnail.min.js");
+Asset::getInstance()->addJs("https://www.google.com/recaptcha/api.js?render=".Application::getEnvConfigParam('google.captcha.siteKey'));
 
 if($APPLICATION->GetCurDir() == "/realty/sales/") {
     LocalRedirect("/realty/sales/moskva-gorod/moskva/");
@@ -28,6 +40,21 @@ $isAjax = false;
 if(!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
     $isAjax = true;
     $APPLICATION->RestartBuffer();
+}
+
+if($_REQUEST["filter"] == "Y") {
+
+    $_SESSION["realty_sales_filter"][intval($_REQUEST["cityId"])] = [
+        "nameObject" => trim($_REQUEST["nameObject"]),
+        "nameDeveloper" => trim($_REQUEST["nameDeveloper"]),
+        "avgPriceMin" => intval(preg_replace("/[^\d]+/iu", "", $_REQUEST["avgPriceMin"])),
+        "avgPriceMax" => intval(preg_replace("/[^\d]+/iu", "", $_REQUEST["avgPriceMax"])),
+        "checkSaleObjects" => ($_REQUEST["checkSaleObjects"] == "Y")
+    ];
+
+} else if($_REQUEST["filter"] == "N") {
+
+    unset($_SESSION["realty_sales_filter"][intval($_REQUEST["cityId"])]);
 }
 
 $region = trim($_REQUEST["region"]);
@@ -43,7 +70,7 @@ $cityObject = null;
 if($region) {
 
     $regionObject = $entity::getList([
-        "select" => ["*", "UF_IS_CITY", "UF_STATS", "UF_PREV_STATS", 'UF_R_NAME', "UF_URL"],
+        "select" => ["*", "UF_IS_CITY", "UF_STATS", "UF_PREV_STATS", 'UF_R_NAME', "UF_URL", "UF_MIN_PRICE", "UF_MAX_PRICE"],
         "filter" => [
             "IBLOCK_ID" => $iblockId,
             "CODE" => $region
@@ -58,7 +85,7 @@ if($regionObject && $regionObject->getUfIsCity()) {
 } else if($city) {
 
     $cityObject = $entity::getList([
-        "select" => ["*", "UF_IS_CITY", "UF_STATS", "UF_PREV_STATS", 'UF_R_NAME', "UF_URL"],
+        "select" => ["*", "UF_IS_CITY", "UF_STATS", "UF_PREV_STATS", 'UF_R_NAME', "UF_URL", "UF_MIN_PRICE", "UF_MAX_PRICE"],
         "filter" => [
             "IBLOCK_ID" => $iblockId,
             "CODE" => $city
@@ -100,23 +127,33 @@ if($regionObject && $cityObject) {
 ?>
 <?php
 $ids = [];
-$nav = new \Bitrix\Main\UI\PageNavigation("nav");
-$nav->allowAllRecords(false)
-        ->setPageSize(50)
-        ->initFromUri();
-$realtyObjects = \Bitrix\Iblock\Elements\ElementRealtyObjectsTable::getList([
-        'select' => ['ID', 'CODE', 'NAME', 'PREVIEW_PICTURE', 'XML_ID', 'IBLOCK_SECTION_ID', 'AVG_PRICE', 'SQUARE_LIVING', 'SHORT_ADDR', 'DATE_READY', 'INVEST_MERGE', 'IPOTEKA_MERGE', 'DEVELOPER.ELEMENT', 'TITLE'],
-        'filter' => [
-                'STATUS.VALUE' => 2056,
-                'IBLOCK_SECTION_ID' => $cityObject->getId()
-        ],
-        "order" => ["SORT" => "ASC"],
-        "count_total" => true,
-        "offset" => $nav->getOffset(),
-        "limit" => $nav->getLimit()
-]);
-$nav->setRecordCount($realtyObjects->getCount());
-$realtyObjectsCollection = $realtyObjects->fetchCollection();
+$filter = [
+        'STATUS.VALUE' => 2056,
+        'IBLOCK_SECTION_ID' => $cityObject->getId()
+];
+
+$activeFilterCnt = 0;
+$filterData = [];
+if($_SESSION["realty_sales_filter"] && array_key_exists($cityObject->getId(), $_SESSION["realty_sales_filter"])) {
+
+    $filterData = $_SESSION["realty_sales_filter"][$cityObject->getId()];
+
+    if($filterData["nameObject"]) $filter['%NAME'] = $filterData["nameObject"];
+    if($filterData["nameDeveloper"]) $filter['%DEVELOPER.ELEMENT.NAME'] = $filterData["nameDeveloper"];
+    if($filterData["avgPriceMin"] > 0) $filter['>=AVG_PRICE.VALUE'] = $filterData["avgPriceMin"];
+    if($filterData["avgPriceMax"] > 0) $filter['<=AVG_PRICE.VALUE'] = $filterData["avgPriceMax"];
+    if($filterData["checkSaleObjects"]) $filter['>ELEM_LIVING_SALE_CNT.VALUE'] = 0;
+
+    if(mb_strlen($filterData["nameObject"]) > 0) $activeFilterCnt++;
+    if(mb_strlen($filterData["nameDeveloper"]) > 0) $activeFilterCnt++;
+    if($filterData["avgPriceMin"] > 0 || $filterData["avgPriceMax"] > 0) $activeFilterCnt++;
+    if($filterData["checkSaleObjects"]) $activeFilterCnt++;
+}
+
+$realtyObjectsListUseCase = new \Kimet\UseCase\Realty\RealtyObjectsList($filter, ["SORT" => "ASC"], ['ID', 'CODE', 'NAME', 'PREVIEW_PICTURE', 'XML_ID', 'IBLOCK_SECTION_ID', 'AVG_PRICE', 'SQUARE_LIVING', 'SHORT_ADDR', 'DATE_READY', 'INVEST_MERGE', 'IPOTEKA_MERGE', 'DEVELOPER.ELEMENT', 'TITLE', 'AI_RATE_MIN'], 50);
+$realtyObjectsList = $realtyObjectsListUseCase->getList();
+
+$realtyObjectsCollection = $realtyObjectsList->fetchCollection();
 foreach($realtyObjectsCollection as $realtyObject) $ids[] = $realtyObject->getId();
 
 $stats = [];
@@ -191,6 +228,8 @@ if(count($ids)) {
     }
 }
 
+$nav = $realtyObjectsListUseCase->getNav();
+
 $APPLICATION->SetTitle("Квартиры новостройки ".implode(", ", $arTitles).". Цены, динамика рынка, анализ продаж.".($nav->getCurrentPage() > 1 ? " Страница ".$nav->getCurrentPage()."." : ""));
 $APPLICATION->SetPageProperty("h1", "Новостройки ".implode(", ", $arTitles));
 $APPLICATION->SetPageProperty("keywords", "статистика продаж новостроек, новостройки ".implode(", ", $arTitles).", рынок недвижимости ".implode(", ", $arTitles).", цены на квартиры в новостройках, аналитика новостроек, процент проданных квартир, динамика продаж ЖК, средняя цена квадратного метра, рейтинг ЖК ".implode(", ", $arTitles).", данные по новостройкам, ЖК ".implode(", ", $arTitles)." ".date("Y"));
@@ -239,14 +278,25 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                     <button class="btn btn-outline-success mb-2 ajax-objects-map" data-ajax-url="/realty/sales/ajax/map.objects.php?CID=<?=$cityObject->getId()?>" data-bs-toggle="modal" data-bs-target="#mapObjectsModal"><i class="bi bi-geo-alt-fill"></i> Объекты на карте</button>
                 </div>
             </div>
-            <div class="d-flex">
-                <div style="margin-right: 12px; line-height: 15px; font-size: 0.9rem;"><small>Просмотры<br>за месяц</small></div>
-                <?php
-                $views = \Kimet\Trade\Repository\Realty\ViewsRepository::views($cityObject->getId());
-                ?>
-                <div style="padding-top: 3px;"><span class="btn btn-sm btn-outline-secondary mb-3" target="_blank"><?=($views ? $views->getUfViews() : 0)?></span></div>
+            <div class="d-flex flex-wrap justify-content-end">
+                <button class="btn btn-sm btn-outline-success mb-3 text-nowrap d-flex align-items-center position-relative" data-bs-toggle="modal" data-bs-target="#filterModal">
+                    <?php if($activeFilterCnt > 0) { ?><div class="status-block" role="status">
+                        <i class="bi bi-filter"></i>
+                        <span class="status-block-count position-absolute top-0 start-0 translate-middle badge rounded-pill bg-danger"><?=$activeFilterCnt?></span>
+                    </div><?php } else { ?><i class="bi bi-filter"></i><?php } ?>
+                    <span class="ms-1">Фильтр</span>
+                </button>
+                <?php if($USER->IsAdmin()) { ?><button class="btn btn-sm btn-outline-success ms-2 mb-3 text-nowrap" data-bs-toggle="modal" data-bs-target="#sortModal"><i class="bi bi-sort-down"></i> Сортировка</button><?php } ?>
+                <div class="d-flex ms-4">
+                    <div style="margin-right: 12px; line-height: 15px; font-size: 0.9rem;"><small>Просмотры<br>за месяц</small></div>
+                    <?php
+                    $views = \Kimet\Trade\Repository\Realty\ViewsRepository::views($cityObject->getId());
+                    ?>
+                    <div style="padding-top: 3px;"><span class="btn btn-sm btn-outline-secondary mb-3" target="_blank"><?=($views ? $views->getUfViews() : 0)?></span></div>
+                </div>
             </div>
         </div>
+            <?php if(empty($filterData)) { ?>
             <div class="container p-0 mt-2 mb-3">
             <div class="row gy-4">
                 <div class="col-12 col-md-4">
@@ -254,7 +304,10 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                         <div class="card-body p-4">
                             <div class="row">
                                 <div class="col-8">
-                                    <h5 class="card-title widget-card-title mb-3">В продаже</h5>
+                                    <h5 class="card-title widget-card-title d-flex justify-content-between mb-3">
+                                        <span>В продаже</span>
+                                        <button class="btn btn-sm btn-outline-success pt-0 pb-0 btn-ajax-highcharts-modal" data-id="<?= $cityObject->getId() ?>" data-type="city-sales" data-bs-toggle="modal" data-bs-target="#ajaxHighchartsModal"><i class="bi bi-activity fs-6"></i></button>
+                                    </h5>
                                     <h4 class="card-subtitle text-body-secondary m-0">
                                         <?php
                                         $rate = 0;
@@ -293,7 +346,10 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                         <div class="card-body p-4">
                             <div class="row">
                                 <div class="col-8">
-                                    <h5 class="card-title widget-card-title mb-3">Средняя цена</h5>
+                                    <h5 class="card-title widget-card-title d-flex justify-content-between mb-3">
+                                        <span>Средняя цена</span>
+                                        <button class="btn btn-sm btn-outline-success pt-0 pb-0 btn-ajax-highcharts-modal" data-id="<?= $cityObject->getId() ?>" data-type="city-avg-prices" data-bs-toggle="modal" data-bs-target="#ajaxHighchartsModal"><i class="bi bi-activity fs-6"></i></button>
+                                    </h5>
                                     <h4 class="card-subtitle text-body-secondary m-0">
                                     <?php
                                     $rate = 0;
@@ -340,7 +396,10 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                         <div class="card-body p-4">
                             <div class="row">
                                 <div class="col-8">
-                                    <h5 class="card-title widget-card-title mb-3">Уже продано</h5>
+                                    <h5 class="card-title widget-card-title d-flex justify-content-between mb-3">
+                                        <span>Уже продано</span>
+                                        <button class="btn btn-sm btn-outline-success pt-0 pb-0 btn-ajax-highcharts-modal" data-id="<?= $cityObject->getId() ?>" data-type="city-agg-perc" data-bs-toggle="modal" data-bs-target="#ajaxHighchartsModal"><i class="bi bi-activity fs-6"></i></button>
+                                    </h5>
                                     <h4 class="card-subtitle text-body-secondary m-0"><?=$arStats["apartmentsAggPerc"]?>%</h4>
                                 </div>
                                 <div class="col-4">
@@ -376,9 +435,11 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                 </div>
             </div>
         </div>
+            <?php } ?>
             <div class="realty-objects">
         <?php } ?>
         <?php
+        $step = 0;
         foreach($realtyObjectsCollection as $realtyObject) {
 
             $stat = $stats[$realtyObject->getId()];
@@ -387,6 +448,20 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
 
             $cntComments = intval($commentStatData[$realtyObject->getId()]);
         ?>
+            <?php if($step == 1 && !$isAjax) { ?>
+            <div class="mb-3 adv-yandex">
+                <!-- Yandex.RTB R-A-20292804-1 -->
+                <div id="yandex_rtb_R-A-20292804-1"></div>
+                <script>
+                    window.yaContextCb.push(() => {
+                        Ya.Context.AdvManager.render({
+                            "blockId": "R-A-20292804-1",
+                            "renderTo": "yandex_rtb_R-A-20292804-1"
+                        })
+                    })
+                </script>
+            </div>
+            <?php  } ?>
             <div class="card widget-card border-1 mb-3">
                 <div class="card-body p-3">
                     <div class="row">
@@ -444,7 +519,7 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                         <div class="col-12 col-sm-7 col-md-8 col-lg-9 col-xl-9">
                             <div class="row mb-3 mt-3 mt-sm-0">
                                 <div class="col-auto mt-1">
-                                    <h5 class="card-title border-0 mt-0 mb-0 pb-0"><a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/"><?php if($USER->IsAdmin()) { ?>#<?=$realtyObject->getId()?>, <?php } ?><?=($realtyObject->getTitle()->getValue() ? $realtyObject->getTitle()->getValue() : $realtyObject->getName())?></a></h5>
+                                    <h5 class="card-title border-0 mt-0 mb-0 pb-0"><a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/"><?php if(false && $USER->IsAdmin()) { ?>#<?=$realtyObject->getId()?>, <?php } ?><?=($realtyObject->getTitle()->getValue() ? $realtyObject->getTitle()->getValue() : $realtyObject->getName())?></a></h5>
                                     <?php if($realtyObject->getShortAddr()->getValue()) { ?>
                                     <div class="card-address mb-2 text-secondary"><small><?=$realtyObject->getShortAddr()->getValue()?></small></div>
                                     <?php } ?>
@@ -455,12 +530,30 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                                     <a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/" class="btn btn-sm btn-success mb-2">Подробнее</a>
                                 </div>
                                 <div class="col-auto">
-                                    <?php if($realtyObject->getAvgPrice()->getValue()) { ?><div class="p-3 pb-1 pt-1 bg-light rounded fs-6" style="line-height: 20px"><div><small>Средняя цена,  руб.</small></div><div style="text-align: center"><strong><?=number_format($realtyObject->getAvgPrice()->getValue(), 0, '.', ' ')?></strong></div></div><?php } ?>
+                                    <?php if($realtyObject->getAvgPrice()->getValue()) { ?><div class="p-3 pb-1 pt-1 bg-light rounded fs-6" style="line-height: 20px">
+                                        <div><small>Средняя цена,  руб.</small></div>
+                                        <div style="text-align: center">
+                                            <strong><?=number_format($realtyObject->getAvgPrice()->getValue(), 0, '.', ' ')?></strong>
+                                            <button class="btn btn-ajax-highcharts-modal" data-id="<?= $realtyObject->getId() ?>" data-type="object-avg-prices" data-bs-toggle="modal" data-bs-target="#ajaxHighchartsModal"><i class="bi bi-activity fs-6"></i></button>
+                                        </div>
+                                        </div><?php } ?>
                                 </div>
-                                <div class="col ms-auto text-end">
+                                <div class="col-auto">
+                                    <?php if($realtyObject->getAiRateMin()->getValue()) { ?>
+                                    <a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/" class="btn btn-sm btn-secondary" style="line-height: 20px">
+                                        <i class="bi bi-openai"></i> Есть AI оценка
+                                    </a>
+                                    <?php } ?>
+                                    <a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/#block-comments-anchor" class="d-block mt-2">Комментарии (<?=$cntComments?>)</a>
+                                </div>
+                            </div>
+                            <div class="row mb-3 mt-3 mt-sm-0">
+                                <div class="col-12 ms-auto text-end">
                                     <div class="developer-name"><?=$realtyObject->getDeveloper()->getElement()->getName()?></div>
-                                    <button data-ajax-url="/realty/sales/ajax/developer.php?OID=<?=$realtyObject->getId()?>&ID=<?=$realtyObject->getDeveloper()->getElement()->getId()?>" class="btn btn-sm btn-outline-dark ajax-modal" data-bs-toggle="modal" data-bs-target="#developerModal">Контакты застройщика</button>
-                                    <a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/#block-comments-anchor" class="btn btn-sm btn-outline-secondary mt-2">Комментарии (<?=$cntComments?>)</a>
+                                    <div class="d-flex justify-content-end">
+                                        <button data-ajax-url="/realty/sales/ajax/developer.php?OID=<?=$realtyObject->getId()?>&ID=<?=$realtyObject->getDeveloper()->getElement()->getId()?>" class="btn btn-sm btn-outline-dark ajax-modal" data-bs-toggle="modal" data-bs-target="#developerModal">Контакты</button>
+                                        <button class="btn btn-sm btn-success ms-2 object-ajax-request-form" data-id="<?=$realtyObject->getId()?>" data-bs-toggle="modal" data-bs-target="#requestFormModal">Оставить заявку</button>
+                                    </div>
                                 </div>
                             </div>
 
@@ -474,8 +567,12 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                                             <div class="card-property"><p><span>Ожидаемая готовность</span><span><strong><?=$dateReady->format("d.m.Y")?></strong></span></p></div>
                                         <?php } ?>
                                         <?php if($stat) { ?>
-                                            <div class="card-property"><p><span>Квартир в доме</span><span><strong><?=$stat["apartmentsAggTotal"]?></strong>  шт.</span></p></div>
+                                            <?php if($stat["apartmentsAggTotal"] > 0) { ?>
+                                                <div class="card-property"><p><span>Квартир в доме</span><span><strong><?=$stat["apartmentsAggTotal"]?></strong>  шт.</span></p></div>
+                                            <?php } ?>
+                                            <?php if($stat["apartmentsAggRealised"] > 0) { ?>
                                             <div class="card-property"><p><span>Квартир реализовано</span><span><strong><?=$stat["apartmentsAggRealised"]?></strong><?php if($stat["apartmentsAggRealised"] - $prevStat["apartmentsAggRealised"]) { ?><sup class="text-success">&nbsp;+<?=($stat["apartmentsAggRealised"] - $prevStat["apartmentsAggRealised"])?></sup><?php } ?></strong>  шт.</span></p></div>
+                                            <?php } ?>
                                         <?php } ?>
                                         <?php if($realtyObject->getSquareLiving()->getValue()) { ?>
                                             <div class="card-property"><p><span>Общая площадь</span><span><strong><?=number_format($realtyObject->getSquareLiving()->getValue(), 0, '.', ' ')?></strong>  кв. м.</span></p></div>
@@ -502,6 +599,7 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                 </div>
             </div>
         <?php
+            $step++;
         }
         ?>
         <?php if(!$isAjax) { ?></div><?php } ?>
@@ -581,12 +679,142 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
             </div>
         </div>
 
+        <div id="requestFormModal" class="modal fade right">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Запрос информации</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-3">
+                        <p>Ваш запрос будет направлен в отдел продаж застройщика. Пожалуйста, укажите ваши контактные данные, чтобы менеджер мог с вами связаться.</p>
+                        <form class="ajax-form" method="post" action="/realty/sales/ajax/request.php">
+                            <input type="hidden" name="oid" value="0">
+                            <div class="form-result d-none"></div>
+                            <div class="form-body">
+                                <div class="form-inputs">
+                                <div class="form-input">
+                                    <div class="d-none alert alert-danger mb-0 border-danger border-bottom-0 rounded-0 rounded-top" data-errors="name"></div>
+                                    <div class="mb-3 rounded-bottom" data-input="name">
+                                        <input required type="text" data-name="name" class="form-control" id="name" name="name" value="<?= $_SESSION["REALTY_REQUEST_NAME"] ?? '' ?>" placeholder="Введите ваше имя">
+                                    </div>
+                                </div>
+                                <div class="form-input">
+                                    <div class="d-none alert alert-danger mb-0 border-danger border-bottom-0 rounded-0 rounded-top" data-errors="phone"></div>
+                                    <div class="mb-3 rounded-bottom" data-input="phone">
+                                        <input required type="text" data-name="phone" class="form-control" id="phone" name="phone" value="<?= $_SESSION["REALTY_REQUEST_PHONE"] ?? '' ?>" placeholder="Введите ваш телефон">
+                                    </div>
+                                </div>
+                                <div class="form-input">
+                                    <div class="d-none alert alert-danger mb-0 border-danger border-bottom-0 rounded-0 rounded-top" data-errors="email"></div>
+                                    <div class="mb-3 rounded-bottom" data-input="email">
+                                        <input type="text" data-name="email" class="form-control" id="email" name="email" value="<?= $_SESSION["REALTY_REQUEST_EMAIL"] ?? '' ?>" placeholder="Введите ваш email">
+                                    </div>
+                                </div>
+                                <div class="form-input">
+                                    <div class="d-none alert alert-danger mb-0 border-danger border-bottom-0 rounded-0 rounded-top" data-errors="comment"></div>
+                                    <div class="mb-3 rounded-bottom" data-input="comment">
+                                        <label for="comment" class="form-label">Комментарий</label>
+                                        <textarea type="text" data-reset="Y" data-name="comment" class="form-control" id="comment" name="comment" placeholder="Введите ваш комментарий"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                                <button type="submit" class="btn btn-outline-success mt-3">Отправить заявку</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="filterModal" class="modal fade right">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Фильтр недвижимости</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-3">
+                        <form class="ajax-filter-form" method="post" action="<?=$APPLICATION->GetCurDir()?>">
+                            <input type="hidden" name="filter" value="Y">
+                            <input type="hidden" name="cityId" value="<?=$cityObject->getId()?>">
+                            <div class="form-result d-none"></div>
+                            <div class="form-body">
+                                <div class="form-inputs">
+                                    <div class="form-input mb-4">
+                                        <label class="form-label">
+                                            Название жилого комплекса
+                                        </label>
+                                        <input type="text" class="form-control" name="nameObject" value="<?=$filterData["nameObject"] ? htmlspecialcharsbx($filterData["nameObject"]) : ''?>">
+                                    </div>
+
+                                    <div class="form-input mb-4">
+                                        <label class="form-label">
+                                            Название застройщика
+                                        </label>
+                                        <input type="text" class="form-control" name="nameDeveloper" value="<?=$filterData["nameDeveloper"] ? htmlspecialcharsbx($filterData["nameDeveloper"]) : ''?>">
+                                    </div>
+
+                                    <div class="form-input form-input-slider mb-4" data-min="<?=intval($cityObject->getUfMinPrice())?>" data-max="<?=intval($cityObject->getUfMaxPrice())?>">
+                                        <input type="hidden" class="slider-input-min" name="avgPriceMin" value="<?=($filterData["avgPriceMin"] ? intval($filterData["avgPriceMin"]) : intval($cityObject->getUfMinPrice()))?>">
+                                        <input type="hidden" class="slider-input-max" name="avgPriceMax" value="<?=($filterData["avgPriceMax"] ? intval($filterData["avgPriceMax"]) : intval($cityObject->getUfMaxPrice()))?>">
+                                        <label class="form-label d-flex justify-content-between">
+                                            <div>Средняя цена</div>
+                                            <div class="text-secondary"><span class="slider-value-min"><?=($filterData["avgPriceMin"] ? intval($filterData["avgPriceMin"]) : intval($cityObject->getUfMinPrice()))?></span> ₽ — <span class="slider-value-max"><?=($filterData["avgPriceMax"] ? intval($filterData["avgPriceMax"]) : intval($cityObject->getUfMaxPrice()))?></span> ₽</div>
+                                        </label>
+                                        <div class="slider-block" class="mt-2"></div>
+                                    </div>
+
+                                    <div class="form-input mb-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="checkSaleObjects" value="Y" id="checkSaleObjects">
+                                            <label class="form-check-label" for="checkSaleObjects">
+                                                Есть квартиры в продаже
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="d-flex">
+                                    <button type="submit" class="btn btn-outline-success me-3 mt-3 position-relative d-flex">
+                                        <div class="status-block d-none" role="status">
+                                            <i class="bi bi-bell me-1"></i>
+                                            <span class="status-block-count position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                                        </div>
+                                        <span>Фильтровать</span>
+                                    </button>
+                                    <button class="btn btn-outline-secondary mt-3" type="reset">Сбросить</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="ajaxHighchartsModal" class="modal fade bottom">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Статистика</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="highcharts-modal-statistics-container">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <script type="text/javascript">
+
+            var RECAPTCHA_SITE_KEY = '<?=Application::getEnvConfigParam('google.captcha.siteKey')?>';
+
             $(document).ready(function () {
 
                 const workspace = new WorkspaceRealty('.workspace-realty');
                 workspace.init();
-
             });
         </script>
 

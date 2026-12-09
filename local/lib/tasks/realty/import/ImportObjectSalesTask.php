@@ -31,15 +31,22 @@ class ImportObjectSalesTask extends SyncTask
             $date = new \Bitrix\Main\Type\Date();
             $saleStart = true;
 
+            $apartmentsAggTotal = 0;
+            $apartmentsAggRealised = 0;
+
             foreach ($this->data["data"] as $paramCode => $data) {
 
                 $name = str_replace("Data", "", $paramCode)."Total";
                 $value = intval($data["total"]);
                 $this->setValue("sales", $name, $value);
 
+                if($name == "apartmentsAggTotal") $apartmentsAggTotal = $value;
+
                 $name = str_replace("Data", "", $paramCode)."Realised";
                 $value = intval($data["realised"]);
                 $this->setValue("sales", $name, $value);
+
+                if($name == "apartmentsAggRealised") $apartmentsAggRealised = $value;
 
                 $name = str_replace("Data", "", $paramCode)."Perc";
                 $value = floatval($data["perc"]);
@@ -59,6 +66,9 @@ class ImportObjectSalesTask extends SyncTask
 
             $realtyObject->setSaleStart($saleStart ? 1 : 0);
             $realtyObject->setSaleFinish($saleFinish ? 1 : 0);
+
+            if($apartmentsAggTotal > 0 || $apartmentsAggRealised > 0) $realtyObject->setElemLivingSaleCnt($apartmentsAggTotal - $apartmentsAggRealised);
+
             $realtyObject->save();
         }
 
@@ -69,6 +79,7 @@ class ImportObjectSalesTask extends SyncTask
 
         $objectId = $this->getOption("objectId");
         $date = new \Bitrix\Main\Type\Date();
+        //$date = new \Bitrix\Main\Type\Date("13.11.2026", "d.m.Y");
 
         $valueObject = RealtyObjectsStatTable::getList([
             "filter" => [

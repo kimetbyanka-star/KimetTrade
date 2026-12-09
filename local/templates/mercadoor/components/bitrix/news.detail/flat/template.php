@@ -86,6 +86,20 @@ function getRateType($rate)
             <div class="review-preview-content text-secondary"><?=$arResult["PREVIEW_TEXT"]?></div>
         </div>
         <?php } ?>
+        <div class="mt-3">
+            <div class="adv-yandex">
+                <!-- Yandex.RTB R-A-20292804-1 -->
+                <div id="yandex_rtb_R-A-20292804-1"></div>
+                <script>
+                    window.yaContextCb.push(() => {
+                        Ya.Context.AdvManager.render({
+                            "blockId": "R-A-20292804-1",
+                            "renderTo": "yandex_rtb_R-A-20292804-1"
+                        })
+                    })
+                </script>
+            </div>
+        </div>
         <?php if($arResult["JSON_DATA"]) { ?>
             <a name="ticker-rates-block"></a>
             <div class="border border-1 rounded rounded-1 p-3 mt-3">

@@ -26,9 +26,9 @@ class InterfaxParserListTask extends BaseTask
         ])->fetchObject();
 
         $urlJson = 'https://www.e-disclosure.ru/api/events/page?companyId='.$tickerObject->getInterfaxCompanyId()->getValue().'&year='.date("Y");
-        var_dump($urlJson);
+        //var_dump($urlJson);
         $content = $this->fetch($urlJson);
-        var_dump($content); exit;
+        //var_dump($content); exit;
 
         if($parserClass) {
 

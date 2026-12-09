@@ -69,6 +69,291 @@ class WorkspaceRealty {
                 }
             });
         });
+
+        $(document).on('click', '.object-ajax-request-form', function() {
+
+            const objectId = $(this).data('id');
+            $('#requestFormModal input[name="oid"]').val(objectId);
+            $('#requestFormModal form .form-body').show();
+            $('#requestFormModal form').find(".form-result").addClass('d-none').html('');
+
+        });
+
+        $(".ajax-form").on('submit', function(e) {
+
+            e.preventDefault();
+
+            var $form = $(this);
+            var $btn = $form.find('button[type="submit"]');
+            var originalText = $btn.text();
+
+            $btn.prop('disabled', true).text('Отправка...');
+            $form.find(".alert").addClass('d-none');
+
+            grecaptcha.ready(function() {
+
+                grecaptcha.execute(RECAPTCHA_SITE_KEY, {action: 'submit'})
+                    .then(function (token) {
+
+                        $.ajax({
+                            url: $form.attr('action'),
+                            type: $form.attr('method') || 'POST',
+                            data: $form.serialize() + '&g-recaptcha-response=' + token,
+                            dataType: 'json',
+                            success: function (response) {
+
+                                if(response.success) {
+
+                                    $form.find(".form-result").removeClass('d-none').addClass("alert alert-success").html(response.message);
+                                    $form.find("[data-reset='Y']").val('');
+                                    $form.find(".form-body").hide();
+
+                                } else {
+
+                                    Object.entries(response.errors).forEach(([key, error]) => {
+
+                                        const $input = $form.find("[data-errors=" + key + "]");
+                                        if($input.length > 0) $input.html(error).removeClass('d-none');
+                                    });
+                                }
+
+                                $btn.prop('disabled', false).text(originalText);
+                            },
+                            error: function (xhr, status, error) {
+
+                                console.error('Ошибка:', error);
+                                $btn.prop('disabled', false).text(originalText);
+                            }
+                        });
+
+                    });
+            });
+        });
+
+        $("input[name=phone]").each(function() {
+            IMask(
+                this,
+                {
+                    mask: '+{7} (000) 000-00-00'/*,
+                    lazy: false,
+                    placeholderChar: '_'*/
+                }
+            )
+        });
+
+        $(".form-input-slider").each(function() {
+
+            const thisElement = $(this);
+            const sliderElement = $(this).find(".slider-block");
+            const minElement = $(this).find(".slider-value-min");
+            const maxElement = $(this).find(".slider-value-max");
+            const minInputElement = $(this).find(".slider-input-min");
+            const maxInputElement = $(this).find(".slider-input-max");
+
+
+            noUiSlider.create(sliderElement[0], {
+                start: [parseInt(minElement.text()), parseInt(maxElement.text())],
+                connect: true,
+                step: 100,
+                range: { 'min': parseInt(thisElement.data('min')), 'max': parseInt(thisElement.data('max')) }
+            });
+
+            sliderElement[0].noUiSlider.on('update', (values) => {
+                const minValue = Math.round(values[0]).toLocaleString('ru-RU');
+                const maxValue = Math.round(values[1]).toLocaleString('ru-RU');
+
+                minElement.text(minValue);
+                maxElement.text(maxValue);
+
+                minInputElement.val(minValue);
+                maxInputElement.val(maxValue);
+            });
+
+            sliderElement[0].noUiSlider.on('change', (values) => {
+
+                _this.changeAjaxFilterForm(sliderElement[0]);
+            });
+
+        });
+
+        this.initAjaxFilterForm();
+
+        const date = new Date();
+        const offset = date.getTimezoneOffset();
+
+        Highcharts.setOptions({
+            time: {
+                timezoneOffset: offset
+            }
+        });
+
+        $(".btn-ajax-highcharts-modal").click(function() {
+
+            $.ajax({
+                url: '/realty/sales/ajax/statistics/?id=' + $(this).data("id") + '&type=' + $(this).data("type"),
+                success: function (response) {
+
+                    if(response.success) {
+
+                        $("#ajaxHighchartsModal .modal-title").html(response.title);
+
+                        let yAxis = [];
+                        response.data.yAxis.forEach((item, index) => {
+                            yAxis.push({
+                                labels: {
+                                    format: '{value}'
+                                },
+                                title: {
+                                    text: item.title,
+                                },
+                                opposite: (index % 2 === 0 ? false : true)
+                            });
+                        });
+
+                        let series = [];
+                        response.data.series.forEach((item, index) => {
+                            series.push({
+                                name: item.title,
+                                type: 'spline',
+                                yAxis: item.yAxis,
+                                data: item.data,
+                                marker: {
+                                    enabled: false
+                                },
+                                dashStyle: 'line',
+                                tooltip: {
+                                    valueSuffix: ''
+                                }
+                            });
+                        });
+
+                        _this.initHighchartsContainer(
+                            'highcharts-modal-statistics-container',
+                            yAxis,
+                            series
+                        );
+                    }
+                }
+            });
+        });
+    }
+
+    initHighchartsContainer(id, yAxis, series) {
+
+        Highcharts.chart(id, {
+            chart: {
+                zooming: {
+                    type: 'xy'
+                }
+            },
+            title: {
+                text: '',
+                align: 'left',
+            },
+            xAxis: {
+                type: 'datetime'
+            },
+            yAxis: yAxis,
+            tooltip: {
+                shared: true,
+                formatter: function () {
+                    var s = [];
+
+                    $.each(this.points, function(i, point) {
+                        s.push('<div>'+ point.series.name +' : '+
+                            point.y +'</div>');
+                    });
+
+                    return '<strong>' + Highcharts.dateFormat('%e.%m.%Y', new Date(this.x)) + '</strong><br />' + s.join('<br />');
+                }
+            },
+            scrollbar: {
+                enabled: false,
+            },
+            series: series,
+            responsive: {
+                rules: [{
+                    condition: {
+                        maxWidth: 500
+                    },
+                    chartOptions: {
+                        legend: {
+                            floating: false,
+                            layout: 'horizontal',
+                            align: 'center',
+                            verticalAlign: 'bottom',
+                            x: 0,
+                            y: 0
+                        },
+                        yAxis: [{
+                            labels: {
+                                align: 'right',
+                                x: 0,
+                                y: -6
+                            },
+                            showLastLabel: false
+                        }, {
+                            visible: false
+                        }]
+                    }
+                }]
+            },
+            credits: {
+                enabled: false
+            }
+        }, function(chart) {
+            var arr = chart.options.exporting.buttons.contextButton.menuItems;
+            var index = arr.indexOf("viewData");
+            if (index !== -1) arr.splice(index, 1);
+        });
+    }
+
+    initAjaxFilterForm() {
+
+        const _this = this;
+
+        /*$(".ajax-filter-form").on('submit', function(e) {
+
+            e.preventDefault();
+
+            var $form = $(this);
+            var $btn = $form.find('button[type="submit"]');
+        });*/
+
+        $(".ajax-filter-form").on('reset', function(e) {
+
+            $(this).find('input[name=filter]').val('N');
+            $(this).submit();
+        });
+
+        $(".ajax-filter-form input, .ajax-filter-form select").on('change', function() {
+
+            _this.changeAjaxFilterForm(this);
+        });
+    }
+
+    changeAjaxFilterForm(input) {
+
+        var $form = $(input).closest(".ajax-filter-form");
+        var $btn = $form.find('button[type="submit"]');
+
+        $.ajax({
+            url: "/realty/sales/ajax/filter.count.php",
+            type: $form.attr('method') || 'GET',
+            data: $form.serialize(),
+            dataType: 'json',
+            success: function (response) {
+
+                if(response.success) {
+                    $btn.find('.status-block').removeClass('d-none');
+                    $btn.find('.status-block-count').text(response.count);
+                }
+            },
+            error: function (xhr, status, error) {
+
+                console.error('Ошибка:', error);
+            }
+        });
     }
 
     async initMap(data) {

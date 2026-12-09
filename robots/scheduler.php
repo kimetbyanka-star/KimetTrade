@@ -30,6 +30,7 @@ $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/moex/history.daily.3months.ph
 //$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/exmo/history.daily.60frames.w.php')->at('0 * * * *');
 //$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/exmo/history.daily.60frames.m.php')->at('0 * * * *');
 
+$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/system/robot.system.clear.php')->at('*/30 * * * *');
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/system/robot.system.candles.cache.php')->at('* * * * *');
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/moex/moex.reload.bonds.php')->at('0 */1 * * *');
 
@@ -47,11 +48,16 @@ $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/stats/cbr.avg.proc.stav.php')
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/stats/cbr.inflation.php')->at('0 0 * * *');
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/stats/realty.stats.php')->at('0 0 1 * *');
 
+$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/realty/realty.similar.objects.php')->at('0 0 2 * *');
+
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/system/robot.system.remove.files.php')->at('0 0 * * *');
 
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/realty/realty.resort.php')->at('0 */8 * * *');
 
 $scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/realty/realty.subscribe.php')->at('*/8 * * * *');
+
+$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/realty/realty.ai.rate.php')->at('*/30 * * * *');
+$scheduler->php($_SERVER['DOCUMENT_ROOT'].'/robots/news/robot.ai.news.day.php')->at('0 8-21 * * *');
 
 $scheduler->run();
 

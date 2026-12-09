@@ -197,72 +197,62 @@ class Bond
      */
     private function calculateYTM(): ?float
     {
-        // Если нет купонов — это бескупонная облигация
-        if (empty($this->coupons)) {
-            $yearsToMaturity = $this->getYearsToMaturity();
-            if ($yearsToMaturity <= 0 || $this->currentPrice <= 0) return 0;
-            // Простая формула для бескупонной облигации
-            return pow($this->nominalPrice / $this->currentPrice, 1 / $yearsToMaturity) - 1;
+        $today = new \DateTime();
+        $today->setTime(0, 0, 0);
+
+        // Оставляем только будущие купоны
+        $future = [];
+        foreach ($this->coupons as $c) {
+            $d = new \DateTime($c['date']);
+            $d->setTime(0, 0, 0);
+            if ($d > $today) $future[] = ['date' => $d, 'amount' => $c['amount']];
         }
 
-        // Функция расчета цены при заданной доходности за период
-        $priceFunction = function ($yieldPerPeriod) {
-            $pvSum = 0.0;
-            $totalPeriods = count($this->coupons);
+        $dirtyPrice = $this->currentPrice + $this->accruedInterest;
 
-            foreach ($this->coupons as $index => $coupon) {
-                $period = $index + 1;
-                $cashFlow = $coupon['amount'];
+        if (empty($future)) {
+            // все купоны позади — остаётся только погашение номинала
+            $years = max($this->getYearsToMaturity(), 1e-9);
+            return pow($this->nominalPrice / $dirtyPrice, 1 / $years) - 1;
+        }
 
-                // В последний период добавляем номинал
-                if ($period === $totalPeriods) {
-                    $cashFlow += $this->nominalPrice;
-                }
+        // среднее число дней в периоде
+        $daysInPeriod = 365.25 / $this->periodsPerYear;
 
-                $pvSum += $cashFlow / pow((1 + $yieldPerPeriod), $period);
+        $priceFunction = function (float $y) use ($future, $today, $daysInPeriod) {
+            $pv = 0.0;
+            $last = count($future) - 1;
+            foreach ($future as $i => $c) {
+                $days = $today->diff($c['date'])->days;
+                $t    = $days / $daysInPeriod;          // дробный период от сегодня
+                $cf   = $c['amount'];
+                if ($i === $last) $cf += $this->nominalPrice;
+                $pv += $cf / pow(1 + $y, $t);
             }
-
-            return $pvSum;
+            return $pv;
         };
 
-        // Бисекция
-        $low = 0.0001;
-        $high = 0.5;
+        $f = fn($y) => $priceFunction($y) - $dirtyPrice;
 
-        $fLow = $priceFunction($low) - $this->currentPrice;
-        $fHigh = $priceFunction($high) - $this->currentPrice;
+        $low = -0.5; $high = 1.0;                        // широкий диапазон
+        $fLow = $f($low); $fHigh = $f($high);
+        if ($fLow * $fHigh > 0) return 0;             // корня нет
 
-        // Если корня нет в интервале — расширяем
-        if ($fLow * $fHigh > 0) {
-            $high = 1.0;
-            $fHigh = $priceFunction($high) - $this->currentPrice;
-            if ($fLow * $fHigh > 0) {
-                return 0;
-            }
+        $tol = 1e-8;
+        for ($i = 0; $i < 200; $i++) {
+            $mid  = ($low + $high) / 2;
+            $fMid = $f($mid);
+            if (abs($fMid) < $tol) break;
+            if ($fMid * $fLow < 0) { $high = $mid; $fHigh = $fMid; }
+            else                   { $low  = $mid; $fLow  = $fMid; }
         }
 
-        $tolerance = 0.00001;
-        $maxIterations = 100;
+        $yPerPeriod = ($low + $high) / 2;
+        // эффективная годовая YTM (та же конвенция, что и в бескупонной ветке):
+        return pow(1 + $yPerPeriod, $this->periodsPerYear) - 1;
 
-        for ($i = 0; $i < $maxIterations; $i++) {
-            $mid = ($low + $high) / 2;
-            $fMid = $priceFunction($mid) - $this->currentPrice;
-
-            if (abs($fMid) < $tolerance) {
-                return $mid * $this->periodsPerYear;
-            }
-
-            if ($fMid * $fLow < 0) {
-                $high = $mid;
-                $fHigh = $fMid;
-            } else {
-                $low = $mid;
-                $fLow = $fMid;
-            }
-        }
-
-        $mid = ($low + $high) / 2;
-        return $mid * $this->periodsPerYear;
+        // если нужна номинальная (bond-equivalent) — верните:
+        // return $yPerPeriod * $this->periodsPerYear;
     }
 
     /**
@@ -270,37 +260,53 @@ class Bond
      */
     private function calculateDuration(float $ytm): array
     {
-        if($this->periodsPerYear <= 0) {
+        if ($this->periodsPerYear <= 0) {
             return ['macaulay' => 0.0, 'modified' => 0.0];
         }
-        $yieldPerPeriod = $ytm / $this->periodsPerYear;
-        $weightedSum = 0.0;
-        $pvSum = 0.0;
-        $totalPeriods = count($this->coupons);
 
-        foreach ($this->coupons as $index => $coupon) {
-            $period = $index + 1;
-            $cashFlow = $coupon['amount'];
+        $today = new \DateTime();
+        $today->setTime(0, 0, 0);
 
-            if ($period === $totalPeriods) {
-                $cashFlow += $this->nominalPrice;
-            }
-
-            $pv = $cashFlow / pow((1 + $yieldPerPeriod), $period);
-            $timeInYears = $period / $this->periodsPerYear;
-
-            $weightedSum += $timeInYears * $pv;
-            $pvSum += $pv;
+        // Только будущие купоны — как в calculateYTM
+        $future = [];
+        foreach ($this->coupons as $c) {
+            $d = new \DateTime($c['date']);
+            $d->setTime(0, 0, 0);
+            if ($d > $today) $future[] = ['date' => $d, 'amount' => $c['amount']];
+        }
+        if (empty($future)) {
+            return ['macaulay' => 0.0, 'modified' => 0.0];
         }
 
-        $price = ($pvSum > 0) ? $pvSum : $this->currentPrice;
-        $macaulayDuration = ($price > 0) ? $weightedSum / $price : 0.0;
-        $modifiedDuration = $macaulayDuration / (1 + $yieldPerPeriod);
+        // Периодная ставка из ЭФФЕКТИВНОЙ годовой YTM
+        $yieldPerPeriod = pow(1 + $ytm, 1 / $this->periodsPerYear) - 1;
+        $daysInPeriod   = 365.25 / $this->periodsPerYear;
 
-        return [
-            'macaulay' => $macaulayDuration,
-            'modified' => $modifiedDuration
-        ];
+        $weightedSum = 0.0;
+        $pvSum       = 0.0;
+        $last        = count($future) - 1;
+
+        foreach ($future as $i => $c) {
+            $days = $today->diff($c['date'])->days;
+            $t    = $days / $daysInPeriod;              // дробные периоды от сегодня
+            $cf   = $c['amount'];
+            if ($i === $last) $cf += $this->nominalPrice;
+
+            $pv = $cf / pow(1 + $yieldPerPeriod, $t);
+            $timeInYears = $days / 365.25;              // годы от сегодня
+
+            $weightedSum += $timeInYears * $pv;
+            $pvSum       += $pv;
+        }
+
+        if ($pvSum <= 0) {
+            return ['macaulay' => 0.0, 'modified' => 0.0];
+        }
+
+        $macaulay = $weightedSum / $pvSum;
+        $modified = $macaulay / (1 + $ytm);             // для эффективной YTM
+
+        return ['macaulay' => $macaulay, 'modified' => $modified];
     }
 
     /**

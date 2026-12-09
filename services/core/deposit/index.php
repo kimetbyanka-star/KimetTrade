@@ -12,7 +12,7 @@ $APPLICATION->SetPageProperty("not_show_nav_chain", "Y");
 
 $startSum = 100;
 $startSumDeposit = 100;
-$startDate = new \Bitrix\Main\Type\Date("01.09.2013", "d.m.Y");
+$startDate = new \Bitrix\Main\Type\Date("01.09.2018", "d.m.Y");
 
 $inflationSignals = [];
 $inflationsByDate = [];
