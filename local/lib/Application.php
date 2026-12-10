@@ -327,14 +327,14 @@ class Application
         return $this->logger;
     }
 
-    public function attachEventListener(string $module, string $eventName, string $class): void
+    public function attachEventListener(string $module, string $eventName, string $class, string $function = "execute"): void
     {
         $handler = EventManager::getInstance()->addEventHandler(
             $module,
             $eventName,
             [
                 $class,
-                "execute"
+                $function
             ]
         );
     }
