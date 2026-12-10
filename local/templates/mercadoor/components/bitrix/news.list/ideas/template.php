@@ -35,33 +35,14 @@ foreach($arResult["ITEMS"] as $arItem):?>
 
                 if($userObject) {
 
-                    if ($userObject["BLOG_AVATAR"]) {
-
-                        $photoSrc = \CFile::ResizeImageGet(
-                                $userObject["BLOG_AVATAR"],
-                                ["width" => 100, "height" => 100],
-                                BX_RESIZE_IMAGE_PROPORTIONAL,
-                                true
-                        )["src"];
-
-                    } else if ($userObject["PERSONAL_PHOTO"]) {
-
-                        $photoSrc = \CFile::ResizeImageGet(
-                                $userObject["PERSONAL_PHOTO"],
-                                ["width" => 100, "height" => 100],
-                                BX_RESIZE_IMAGE_PROPORTIONAL,
-                                true
-                        )["src"];
-                    }
-
-                    $nameAuthor = $userObject["BLOG_ALIAS"];
-                    if (!$nameAuthor) $nameAuthor = trim($userObject["NAME"] . " " . $userObject["LAST_NAME"]);
-                    if (!$nameAuthor) $nameAuthor = $userObject["LOGIN"];
+                    $photo = \Kimet\Trade\Helpers\System\User::getPhotoFromUserArray($userObject, 100, 100);
+                    $nameAuthor = \Kimet\Trade\Helpers\System\User::getNameFromUserArray($userObject);
                 }
+
                 ?>
-                <?php if($photoSrc) { ?>
+                <?php if($photo) { ?>
                 <div class="idea-author-avatar">
-                    <a href="/blog/user/<?=$userObject["ID"]?>/"><img src="<?=$photoSrc?>" alt="<?=$nameAuthor?>"></a>
+                    <a href="/blog/user/<?=$userObject["ID"]?>/"><img src="<?=$photo->getSrc()?>" alt="<?=$nameAuthor?>"></a>
                 </div>
                 <?php } ?>
                 <div class="idea-author-name">
