@@ -25,7 +25,24 @@ $this->setFrameMode(true);
                 </div>
             </div>
             <div class="d-flex">
+                <?php
+                $photoSrc = null;
+                $nameAuthor = null;
+
+                $userObject = \Kimet\Trade\Helpers\System\User::get($arResult["PROPERTIES"]["OWNER"]["VALUE"]);
+                if($userObject) {
+
+                    $photo = \Kimet\Trade\Helpers\System\User::getPhoto($userObject, 100, 100);
+                    //$nameAuthor = \Kimet\Trade\Helpers\System\User::getNameFromUserArray($userObject);
+                }
+
+                ?>
                 <div class="d-flex align-items-center idea-item-author">
+                    <?php if($photo) { ?>
+                        <div class="idea-author-avatar">
+                            <a href="/blog/user/<?=$userObject["ID"]?>/"><img src="<?=$photo->getSrc()?>" alt="<?=$nameAuthor?>"></a>
+                        </div>
+                    <?php } ?>
                     <a class="idea-author-name" href="/blog/user/1/">
                         МаринаС
                     </a>
