@@ -2,6 +2,10 @@
 
 namespace Kimet\Trade\Entities\Moex\Portfolio;
 
+use Bitrix\Main\DB\SqlExpression;
+use Bitrix\Main\ORM\Event;
+use Bitrix\Main\SystemException;
+
 use Bitrix\Main\Localization\Loc;
 use Bitrix\Main\ORM\Data\DataManager;
 use Bitrix\Main\ORM\Fields\DateField;
