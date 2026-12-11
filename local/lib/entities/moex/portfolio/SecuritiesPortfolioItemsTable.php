@@ -50,7 +50,7 @@ class SecuritiesPortfolioItemsTable extends DataManager
                 'UF_VOLUME' => new SqlExpression('COALESCE(?#, 0) + ?f', 'UF_VOLUME', $delta),
             ]);
         } else {
-            var_dump($key); exit;
+
             $result = SecuritiesPortfolioTable::add($key + [
                     'UF_TITLE' => (string)($fields['UF_TITLE'] ?? ''),
                     'UF_VOLUME' => $delta,

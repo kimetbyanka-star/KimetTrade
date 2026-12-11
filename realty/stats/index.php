@@ -42,26 +42,30 @@ if($_REQUEST["recalc"] == "Y") {
     $prevStartStatDate = \COption::GetOptionString("kimet", "prev_start_stat_date", "");
 
     $stats = [];
+    $statsCities = [];
     $statObjects = RealtyObjectsStatTable::getList([
-            "select" => ["UF_OBJECT", "UF_PARAM", "UF_VALUE"],
+            "select" => ["UF_OBJECT", "UF_SECTION", "UF_PARAM", "UF_VALUE"],
             "filter" => ["UF_DATE" => $startStatDate, "UF_BLOCK" => "sales"]
     ])->fetchAll();
     foreach ($statObjects as $statObject) {
 
         //$stats[$statObject->getUfObject()][$statObject->getUfParam()] = $statObject->getUfValue();
-        $stats[$statObject["UF_OBJECT"]][$statObject["UF_PARAM"]] = $statObject["UF_VALUE"];
+        if($statObject["UF_OBJECT"]) $stats[$statObject["UF_OBJECT"]][$statObject["UF_PARAM"]] = $statObject["UF_VALUE"];
+        if($statObject["UF_SECTION"]) $statsCities[$statObject["UF_SECTION"]][$statObject["UF_PARAM"]] = $statObject["UF_VALUE"];
     }
     unset($statObjects);
 
     $prevStats = [];
+    $prevStatsCities = [];
     $statObjects = RealtyObjectsStatTable::getList([
-            "select" => ["UF_OBJECT", "UF_PARAM", "UF_VALUE"],
+            "select" => ["UF_OBJECT", "UF_SECTION", "UF_PARAM", "UF_VALUE"],
             "filter" => ["UF_DATE" => $prevStartStatDate, "UF_BLOCK" => "sales"]
     ])->fetchAll();
     foreach ($statObjects as $statObject) {
 
         //$prevStats[$statObject->getUfObject()][$statObject->getUfParam()] = $statObject->getUfValue();
-        $prevStats[$statObject["UF_OBJECT"]][$statObject["UF_PARAM"]] = $statObject["UF_VALUE"];
+        if($statObject["UF_OBJECT"]) $prevStats[$statObject["UF_OBJECT"]][$statObject["UF_PARAM"]] = $statObject["UF_VALUE"];
+        if($statObject["UF_SECTION"]) $prevStatsCities[$statObject["UF_SECTION"]][$statObject["UF_PARAM"]] = $statObject["UF_VALUE"];
     }
     unset($statObjects);
 
@@ -104,6 +108,7 @@ if($_REQUEST["recalc"] == "Y") {
                     'name' => $city->getName(),
                     'apartmentsAggRealised' => $apartmentsAggRealised,
                     'apartmentsAggTotal' => $apartmentsAggTotal,
+                    'avgPrice' => $statsCities[$city->getId()]["avgPrice"] ?? "-",
                     'months' => $apartmentsAggRealised > 0 ? round($apartmentsAggTotal / $apartmentsAggRealised, 1) : "-",
                     'years' => $apartmentsAggRealised > 0 ? round(($apartmentsAggTotal / $apartmentsAggRealised) / 12, 1) : "-",
             ];
@@ -182,6 +187,17 @@ if($_REQUEST["recalc"] == "Y") {
     $filenameAll = $_SERVER["DOCUMENT_ROOT"] . '/tools/realty/stats/data.all.json';
     $contentAll = json_decode(file_get_contents($filenameAll), true);
 
+    $stats = [];
+    $statObjects = RealtyObjectsStatTable::getList([
+            "select" => ["UF_OBJECT", "UF_PARAM", "UF_VALUE"],
+            "filter" => ["UF_DATE" => $startStatDate, "UF_BLOCK" => "sales"]
+    ])->fetchAll();
+    foreach ($statObjects as $statObject) {
+
+        //$stats[$statObject->getUfObject()][$statObject->getUfParam()] = $statObject->getUfValue();
+        $stats[$statObject["UF_OBJECT"]][$statObject["UF_PARAM"]] = $statObject["UF_VALUE"];
+    }
+
     $data = [];
     foreach($content as $item) {
 
@@ -222,6 +238,7 @@ if($_REQUEST["recalc"] == "Y") {
         <thead>
         <tr>
             <th>Город</th>
+            <th>Средняя цена, руб.</th>
             <th>Реализовано квартир за мес.</th>
             <th>Всего квартир в продаже</th>
             <th>Навес, лет</th>
@@ -238,6 +255,13 @@ if($_REQUEST["recalc"] == "Y") {
                 ?>
                 <tr>
                     <td><a href="<?=$item["url"]?>" target="_blank"><?=$item["name"]?></a></td>
+                    <?php $delta = ($item["avgPrice"] - $itemPrev["avgPrice"]); ?>
+                    <td>
+                        <?=number_format($item["avgPrice"], 0, '.', ' ')?>
+                        <?php if($delta != 0 && $delta != $item["avgPrice"]) { ?>
+                            <sup class="<?=$delta > 0 ? "text-success" : "text-danger"?>">&nbsp;<?=sprintf("%+d", $delta)?></sup>
+                        <?php } ?>
+                    </td>
                     <?php $delta = ($item["apartmentsAggRealised"] - $itemPrev["apartmentsAggRealised"]); ?>
                     <td><?=$item["apartmentsAggRealised"]?><sup class="<?=$delta > 0 ? "text-success" : "text-danger"?>">&nbsp;<?=sprintf("%+d", $delta)?></sup></td>
                     <?php $delta = ($item["apartmentsAggTotal"] - $itemPrev["apartmentsAggTotal"]); ?>
