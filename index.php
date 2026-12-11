@@ -112,6 +112,8 @@ $APPLICATION->SetPageProperty("not_show_h1", "Y");
         <p style="text-align: right;"><a class="btn btn-secondary" href="/fonds/">Все акции</a></p>
     </div>
     <div class="col-12 col-lg-4">
+        <div class="mt-4 mb-4" data-ajax-component="true" data-entity="portfolio" data-params="{id: 181287}">
+        </div>
         <?php
         $estimations = \Kimet\Trade\Entities\Indicators\IndicatorEstimationsTable::getList([
                 'select' => ['ID', 'UF_RATE', 'UF_DATETIME', 'UF_TICKER', 'UF_INDICATOR', 'UF_INDICATOR_VARIANT'],

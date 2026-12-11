@@ -150,7 +150,13 @@ class SecuritiesPortfolioItemsTable extends DataManager
             new FloatField(
                 'UF_PRICE',
                 [
-                    'title' => "Цена",
+                    'title' => "Цена, руб.",
+                ]
+            ),
+            new FloatField(
+                'UF_NKD',
+                [
+                    'title' => "НКД, руб.",
                 ]
             ),
             new FloatField(
