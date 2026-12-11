@@ -32,6 +32,7 @@ if ($isAdmin) {
         $portfolioId = (int)array_key_first($portfolios);
     }
 
+    $tickers[0] = 'Деньги';
     $rows = ElementTickersTable::getList([
         'select' => ['ID', 'NAME'],
         'filter' => ['=ACTIVE' => 'Y'],
@@ -153,7 +154,6 @@ if (!$isAdmin) {
     <div class="col-md-4"><label class="form-label">Тикер</label>
         <select class="form-select" name="ticker" required>
             <option value="">Выберите</option>
-            <option value="0">Деньги</option>
             <?php foreach ($tickers as $id => $name): ?>
                 <option value="<?= $id ?>" <?= $id === (int)($_POST['ticker'] ?? 0) ? 'selected' : '' ?>><?= htmlspecialcharsbx($name) ?></option>
             <?php endforeach; ?>
