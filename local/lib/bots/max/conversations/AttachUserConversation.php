@@ -15,7 +15,7 @@ class AttachUserConversation extends Conversation {
     {
         if(\Kimet\Trade\Bots\Max\Helpers\Bot::initChat($this->request)) {
 
-            $userId = \Kimet\Trade\Bots\Telegram\Helpers\Bot::getUserId();
+            $userId = \Kimet\Trade\Bots\Max\Helpers\Bot::getUserId();
 
             if($userId) {
 

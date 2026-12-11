@@ -21,6 +21,14 @@ class RequestModerateCallback extends Callback {
 
     }
 
+    public function access(): bool {
+
+        if(\Kimet\Trade\Bots\Max\Helpers\Bot::initCallbackChat($this->getRequest()))
+            return \Kimet\Trade\Bots\Max\Helpers\Bot::isManagerChat();
+
+        return false;
+    }
+
     protected function call(): void
     {
         $reqID = $this->getParam("REQID");

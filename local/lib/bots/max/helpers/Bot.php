@@ -49,6 +49,35 @@ class Bot
         return self::$chatData;
     }
 
+    static public function initCallbackChat(\BushlanovDev\MaxMessengerBot\Models\Updates\MessageCallbackUpdate $request) {
+
+        if(!self::$chatData) {
+
+            $chatId = $request->message->recipient->chatId;
+
+            self::$chatData = \Kimet\Trade\Entities\Max\MaxChatsTable::getList([
+                'select' => ['ID', 'UF_USER_ID'],
+                'filter' => [
+                    '=UF_CHAT_ID' => $chatId,
+                ],
+            ])->fetch();
+
+            if (!self::$chatData) {
+
+                $id = \Kimet\Trade\Entities\Max\MaxChatsTable::add([
+                    'UF_CHAT_ID' => $chatId,
+                    'UF_USERNAME' => $request->sender->username,
+                    'UF_FIRSTNAME' => $request->sender->firstName,
+                    'UF_LASTNAME' => $request->sender->lastName
+                ]);
+
+                if ($id) self::$chatData = ["ID" => $id, "UF_USER_ID" => null];
+            }
+        }
+
+        return self::$chatData;
+    }
+
     static public function getMessageData(\BushlanovDev\MaxMessengerBot\Models\Updates\MessageCreatedUpdate $request) {
 
         if (!self::$messageData && self::initChat($request)) {
@@ -139,6 +168,20 @@ class Bot
         );
 
         return $arManagerIds;
+    }
+
+    static public function isManagerChat(): bool {
+
+        $userId = self::getUserId();
+
+        if($userId) {
+
+            $arManagerIds = self::getManageUserIds();
+
+            if(in_array($userId, $arManagerIds)) return true;
+        }
+
+        return false;
     }
 
     static function getChatId($userId)

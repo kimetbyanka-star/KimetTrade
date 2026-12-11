@@ -21,6 +21,11 @@ abstract class Callback
         $this->request = $request;
     }
 
+    public function access(): bool {
+
+        return true;
+    }
+
     public function chatId()
     {
         return $this->request ? $this->request->message->recipient->chatId : 0;
@@ -32,6 +37,15 @@ abstract class Callback
 
         $this->params = $this->parse($this->request->callback->payload);
         if($this->params == false) return false;
+        if($this->access() == false) {
+
+            $this->bot->sendMessage(
+                chatId: $this->chatId(),
+                text: 'Доступ запрещен',
+            );
+
+            return false;
+        }
 
         $this->call();
 
@@ -88,5 +102,10 @@ abstract class Callback
     public function getParam($code): string {
 
         return $this->params[$code] ?? '';
+    }
+
+    public function getRequest() {
+
+        return $this->request;
     }
 }
