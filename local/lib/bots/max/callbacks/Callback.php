@@ -23,7 +23,7 @@ abstract class Callback
 
     public function access(): bool {
 
-        return true;
+        return false;
     }
 
     public function chatId()
