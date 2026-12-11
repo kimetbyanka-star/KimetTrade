@@ -53,6 +53,16 @@ if ($isAdmin) {
         $price = $number('price');
         $comBroker = $number('com_broker');
         $comMarket = $number('com_market');
+        $nkd = $number('nkd');
+        $coupon = $number('sum');
+        $title = trim((string)($_POST['title'] ?? ''));
+        $isTrade = in_array($operation, [ItemsTable::OPERATION_BUY, ItemsTable::OPERATION_SELL], true);
+        if ($operation === ItemsTable::OPERATION_COMMISSION) {
+            $tickerId = ItemsTable::MONEY_TICKER_ID;
+        }
+        if (!$isTrade) {
+            $volume = $price = $nkd = 0.0;
+        }
         $date = \DateTime::createFromFormat('Y-m-d\TH:i', (string)($_POST['datetime'] ?? ''));
 
         if (!check_bitrix_sessid()) {
@@ -64,11 +74,20 @@ if ($isAdmin) {
         if (!isset($tickers[$tickerId]) && $tickerId != 0) {
             $errors[] = 'Выберите тикер.';
         }
-        if (!in_array($operation, [ItemsTable::OPERATION_BUY, ItemsTable::OPERATION_SELL], true)) {
+        if (!$isTrade && !in_array($operation, [ItemsTable::OPERATION_COMMISSION, ItemsTable::OPERATION_COUPON], true)) {
             $errors[] = 'Выберите тип операции.';
         }
-        if ($volume <= 0 || $price <= 0 || $comBroker < 0 || $comMarket < 0) {
-            $errors[] = 'Объём и цена должны быть больше нуля, комиссии не меньше нуля.';
+        if (min($volume, $price, $nkd, $comBroker, $comMarket, $coupon) < 0) {
+            $errors[] = 'Значения не могут быть отрицательными.';
+        }
+        if ($isTrade && ($volume <= 0 || $price <= 0)) {
+            $errors[] = 'Объём и цена должны быть больше нуля.';
+        }
+        if ($operation === ItemsTable::OPERATION_COMMISSION && $comBroker + $comMarket <= 0) {
+            $errors[] = 'Укажите сумму комиссии.';
+        }
+        if ($operation === ItemsTable::OPERATION_COUPON && ($coupon <= 0 || $tickerId === ItemsTable::MONEY_TICKER_ID)) {
+            $errors[] = 'Для купона укажите бумагу и сумму выплаты.';
         }
         if (!$date) {
             $errors[] = 'Укажите дату и время сделки.';
@@ -92,12 +111,17 @@ if ($isAdmin) {
                 $result = ItemsTable::add([
                     'UF_PORTFOLIO_ID' => $portfolioId,
                     'UF_USER_ID' => $userId,
-                    'UF_TITLE' => $tickers[$tickerId],
+                    'UF_TITLE' => $title !== '' ? $title : ($tickers[$tickerId] ?? 'Деньги'),
                     'UF_TICKER_ID' => $tickerId,
                     'UF_OPERATION' => $operation,
                     'UF_VOLUME' => $volume,
                     'UF_PRICE' => $price,
-                    'UF_SUM' => round($volume * $price, 2),
+                    'UF_NKD' => $nkd,
+                    'UF_SUM' => match (true) {
+                        $isTrade => round($volume * ($price + $nkd), 2),
+                        $operation === ItemsTable::OPERATION_COUPON => $coupon,
+                        default => round($comBroker + $comMarket, 2),
+                    },
                     'UF_COM_BROCKER' => $comBroker,
                     'UF_COM_MARKET' => $comMarket,
                     'UF_DATETIME' => DateTime::createFromPhp($date),
@@ -163,12 +187,17 @@ if (!$isAdmin) {
         <select class="form-select" name="operation">
             <option value="<?= ItemsTable::OPERATION_BUY ?>">Покупка</option>
             <option value="<?= ItemsTable::OPERATION_SELL ?>" <?= (int)($_POST['operation'] ?? 0) === ItemsTable::OPERATION_SELL ? 'selected' : '' ?>>Продажа</option>
+            <?php foreach ([ItemsTable::OPERATION_COMMISSION => 'Комиссия', ItemsTable::OPERATION_COUPON => 'Купон'] as $id => $label): ?>
+                <option value="<?= $id ?>" <?= (int)($_POST['operation'] ?? 0) === $id ? 'selected' : '' ?>><?= $label ?></option>
+            <?php endforeach; ?>
         </select>
     </div>
     <?php foreach ([
         'datetime' => ['Дата и время', 'datetime-local', date('Y-m-d\TH:i')],
         'volume' => ['Объём, шт.', 'number', ''],
         'price' => ['Цена', 'number', ''],
+        'nkd' => ['НКД на одну бумагу, руб.', 'number', '0'],
+        'sum' => ['Сумма купона, руб.', 'number', ''],
         'com_broker' => ['Комиссия брокера', 'number', '0'],
         'com_market' => ['Комиссия биржи', 'number', '0'],
     ] as $name => [$label, $type, $default]): ?>
@@ -178,8 +207,33 @@ if (!$isAdmin) {
                 value="<?= htmlspecialcharsbx((string)($_POST[$name] ?? $default)) ?>">
         </div>
     <?php endforeach; ?>
+    <div class="col-md-8"><label class="form-label">Название (необязательно)</label>
+        <input class="form-control" type="text" name="title" maxlength="255" value="<?= htmlspecialcharsbx((string)($_POST['title'] ?? '')) ?>">
+    </div>
     <div class="col-12"><button class="btn btn-primary" type="submit">Сохранить сделку</button></div>
 </form>
+
+<script>
+(function () {
+    const operation = document.querySelector('select[name="operation"]');
+    const trade = [<?= ItemsTable::OPERATION_BUY ?>, <?= ItemsTable::OPERATION_SELL ?>];
+    const commission = <?= ItemsTable::OPERATION_COMMISSION ?>;
+    const coupon = <?= ItemsTable::OPERATION_COUPON ?>;
+    const rules = {ticker: [...trade, coupon], volume: trade, price: trade, nkd: trade, sum: [coupon]};
+
+    function update() {
+        Object.entries(rules).forEach(([name, allowed]) => {
+            const field = operation.form.elements[name];
+            const visible = allowed.includes(Number(operation.value));
+            field.disabled = !visible;
+            field.parentElement.classList.toggle('d-none', !visible);
+        });
+    }
+
+    operation.addEventListener('change', update);
+    update();
+})();
+</script>
 
 <h4>Текущий портфель</h4>
 <table class="table table-striped">
