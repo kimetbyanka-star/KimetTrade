@@ -21,26 +21,46 @@ class SecuritiesPortfolioItemsTable extends DataManager
 {
     public const OPERATION_BUY = 14;
     public const OPERATION_SELL = 15;
+    public const MONEY_TICKER_ID = 0;
 
     public static function onAfterAdd(\Bitrix\Main\ORM\Event $event)
     {
         $fields = $event->getParameter('fields');
 
         $sign = match ((int)($fields['UF_OPERATION'] ?? 0)) {
-            SecuritiesPortfolioItemsTable::OPERATION_BUY => 1,
-            SecuritiesPortfolioItemsTable::OPERATION_SELL => -1,
+            self::OPERATION_BUY => 1,
+            self::OPERATION_SELL => -1,
             default => 0,
         };
 
         $key = [
             'UF_PORTFOLIO_ID' => (int)($fields['UF_PORTFOLIO_ID'] ?? 0),
-            'UF_USER_ID' => (int)($fields['UF_USER_ID'] ?? 0)
+            'UF_USER_ID' => (int)($fields['UF_USER_ID'] ?? 0),
         ];
-        $delta = $sign * abs((float)($fields['UF_VOLUME'] ?? 0));
+        $volume = abs((float)($fields['UF_VOLUME'] ?? 0));
 
-        if ($delta == 0 || in_array(0, $key, true)) return;
+        if ($sign === 0 || $volume == 0 || in_array(0, $key, true)) {
+            return;
+        }
 
-        $key['UF_TICKER_ID'] = (int)($fields['UF_TICKER_ID'] ?? 0);
+        $tickerId = (int)($fields['UF_TICKER_ID'] ?? 0);
+        self::changePosition($key, $tickerId, (string)($fields['UF_TITLE'] ?? ''), $sign * $volume);
+
+        // Сделка по самим деньгам уже учтена выше
+        if ($tickerId === self::MONEY_TICKER_ID) {
+            return;
+        }
+
+        $sum = abs((float)($fields['UF_SUM'] ?? 0)) ?: $volume * abs((float)($fields['UF_PRICE'] ?? 0));
+        $commission = (float)($fields['UF_COM_BROCKER'] ?? 0) + (float)($fields['UF_COM_MARKET'] ?? 0);
+
+        // Покупка: -(сумма + комиссии). Продажа: сумма - комиссии
+        self::changePosition($key, self::MONEY_TICKER_ID, 'Деньги', -$sign * $sum - $commission);
+    }
+
+    private static function changePosition(array $key, int $tickerId, string $title, float $delta): void
+    {
+        $key['UF_TICKER_ID'] = $tickerId;
 
         $position = SecuritiesPortfolioTable::getList([
             'select' => ['ID'],
@@ -54,11 +74,10 @@ class SecuritiesPortfolioItemsTable extends DataManager
                 'UF_VOLUME' => new SqlExpression('COALESCE(?#, 0) + ?f', 'UF_VOLUME', $delta),
             ]);
         } else {
-
             $result = SecuritiesPortfolioTable::add($key + [
-                    'UF_TITLE' => (string)($fields['UF_TITLE'] ?? ''),
-                    'UF_VOLUME' => $delta,
-                ]);
+                'UF_TITLE' => $title,
+                'UF_VOLUME' => $delta,
+            ]);
         }
 
         if (!$result->isSuccess()) {
