@@ -11,53 +11,29 @@
 /** @var string $componentPath */
 /** @var CBitrixComponent $component */
 $this->setFrameMode(true);
+$this->addExternalCss(SITE_TEMPLATE_PATH . '/css/ideas.css');
+$this->addExternalJs(SITE_TEMPLATE_PATH . '/js/ideas/votes.js');
+
 
 ?>
-<div class="idea" id="<?echo $this->GetEditAreaId($arResult['ID'])?>">
-    <div class="idea-content">
-        <div class="d-flex justify-content-between align-items-center idea-item-header">
-            <div class="d-flex justify-content-center me-2 idea-item-rating">
-                <button data-id="<?=$arResult['ID']?>" class="btn btn-sm btn-success fs-6 me-2">
-                    <i class="bi bi-hand-thumbs-up"></i>
-                </button>
-                <div class="bg-secondary text-white rounded px-2 py-1">
-                     0 <?=\Kimet\Trade\Helpers\System\DateInterval::plural(0, ["голос", "голоса", "голосов"])?>
-                </div>
-            </div>
-            <div class="d-flex">
-                <?php
-                $photoSrc = null;
-                $nameAuthor = null;
-
-                $userObject = \Kimet\Trade\Helpers\System\User::get($arResult["PROPERTIES"]["OWNER"]["VALUE"]);
-                if($userObject) {
-
-                    $photo = \Kimet\Trade\Helpers\System\User::getPhoto($userObject->getID(), 100, 100);
-                    //$nameAuthor = \Kimet\Trade\Helpers\System\User::getNameFromUserArray($userObject);
-                }
-
-                ?>
-                <div class="d-flex align-items-center idea-item-author">
-                    <?php if($photo) { ?>
-                        <div class="idea-author-avatar">
-                            <a href="/blog/user/<?=$userObject["ID"]?>/"><img src="<?=$photo->getSrc()?>" alt="<?=$nameAuthor?>"></a>
-                        </div>
-                    <?php } ?>
-                    <a class="idea-author-name" href="/blog/user/1/">
-                        МаринаС
-                    </a>
-                </div>
-                <?php
-                $currentTime = new \Bitrix\Main\Type\DateTime();
-                $interval = new \Kimet\Trade\Helpers\System\DateInterval(new \Bitrix\Main\Type\DateTime($arResult["TIMESTAMP_X"]), $currentTime);
-                ?>
-                <div class="idea-interval text-secondary">
-                    <?=$interval->show()?>
-                </div>
-            </div>
+<?php
+$ownerId = (int)$arResult["PROPERTIES"]["OWNER"]["VALUE"];
+$owner = $ownerId ? \CUser::GetByID($ownerId)->Fetch() : null;
+$interval = new \Kimet\Trade\Helpers\System\DateInterval(new \Bitrix\Main\Type\DateTime($arResult["TIMESTAMP_X"]), new \Bitrix\Main\Type\DateTime());
+?>
+<article class="idea-card idea-card-detail" id="<?=$this->GetEditAreaId($arResult['ID'])?>">
+    <div class="idea-body">
+        <div class="idea-meta">
+            <?php if($owner && ($photo = \Kimet\Trade\Helpers\System\User::getPhoto($ownerId, 100, 100))) { ?><img class="idea-avatar" src="<?=$photo->getSrc()?>" alt=""><?php } ?>
+            <?php if($owner) { ?><a href="/blog/user/<?=$ownerId?>/"><?=htmlspecialcharsbx(\Kimet\Trade\Helpers\System\User::getNameFromUserArray($owner))?></a><?php } ?>
+            <span><?=$interval->show()?></span>
         </div>
-        <div class="mt-2 mb-4">
-            <?echo $arResult["DETAIL_TEXT"];?>
+        <div class="idea-text"><?=$arResult["DETAIL_TEXT"] ?: $arResult["PREVIEW_TEXT"]?></div>
+        <div class="idea-actions">
+        <button type="button" class="idea-vote" data-idea-vote="<?=(int)$arResult['ID']?>" aria-pressed="false" title="Поддержать идею">
+            <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i><span class="idea-vote-count">…</span>
+        </button>
+            <a href="#block-comments-anchor">Обсудить</a>
         </div>
     </div>
-</div>
+</article>

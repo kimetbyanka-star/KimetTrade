@@ -11,66 +11,37 @@
 /** @var string $componentPath */
 /** @var CBitrixComponent $component */
 $this->setFrameMode(true);
+$this->addExternalCss(SITE_TEMPLATE_PATH . '/css/ideas.css');
+$this->addExternalJs(SITE_TEMPLATE_PATH . '/js/ideas/votes.js');
+
 
 ?>
 <div class="bx-newslist">
 <?if($arParams["DISPLAY_TOP_PAGER"]):?>
 	<?=$arResult["NAV_STRING"]?><br />
 <?endif;?>
-<div class="tickers-list-block">
-<?php
-$cnt = 0;
-foreach($arResult["ITEMS"] as $arItem):?>
-	<?
-	$this->AddEditAction($arItem['ID'], $arItem['EDIT_LINK'], CIBlock::GetArrayByID($arItem["IBLOCK_ID"], "ELEMENT_EDIT"));
-	$this->AddDeleteAction($arItem['ID'], $arItem['DELETE_LINK'], CIBlock::GetArrayByID($arItem["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BNL_ELEMENT_DELETE_CONFIRM')));
-	?>
-	<div class="mb-2 p-2 ps-4 pe-4 idea-item rounded rounded-2<?=($cnt++ % 2 == 0 ? " bg-light" : "")?>" id="<?=$this->GetEditAreaId($arItem['ID']);?>">
-        <div class="d-flex align-items-center mb-2 mt-2">
-            <div class="d-flex align-items-center idea-item-author">
-                <?php
-                $userObject = $arResult["USERS"][$arItem["PROPERTIES"]["OWNER"]["VALUE"]];
-                $photoSrc = null;
-                $nameAuthor = null;
-
-                if($userObject) {
-
-                    $photo = \Kimet\Trade\Helpers\System\User::getPhotoFromUserArray($userObject, 100, 100);
-                    $nameAuthor = \Kimet\Trade\Helpers\System\User::getNameFromUserArray($userObject);
-                }
-
-                ?>
-                <?php if($photo) { ?>
-                <div class="idea-author-avatar">
-                    <a href="/blog/user/<?=$userObject["ID"]?>/"><img src="<?=$photo->getSrc()?>" alt="<?=$nameAuthor?>"></a>
-                </div>
-                <?php } ?>
-                <div class="idea-author-name">
-                    <a href="/blog/user/<?=$userObject["ID"]?>/"><?=$nameAuthor?></a>
-                </div>
+<div class="idea-list">
+<?foreach($arResult["ITEMS"] as $arItem):
+    $this->AddEditAction($arItem['ID'], $arItem['EDIT_LINK'], CIBlock::GetArrayByID($arItem["IBLOCK_ID"], "ELEMENT_EDIT"));
+    $this->AddDeleteAction($arItem['ID'], $arItem['DELETE_LINK'], CIBlock::GetArrayByID($arItem["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BNL_ELEMENT_DELETE_CONFIRM')));
+    $userObject = $arResult["USERS"][$arItem["PROPERTIES"]["OWNER"]["VALUE"]] ?? null;
+    $interval = new \Kimet\Trade\Helpers\System\DateInterval(new \Bitrix\Main\Type\DateTime($arItem["TIMESTAMP_X"]), new \Bitrix\Main\Type\DateTime());
+    ?>
+    <article class="idea-card" id="<?=$this->GetEditAreaId($arItem['ID']);?>">
+        <button type="button" class="idea-vote" data-idea-vote="<?=(int)$arItem['ID']?>" aria-pressed="false" title="Поддержать идею">
+            <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i><span class="idea-vote-count">…</span>
+        </button>
+        <div class="idea-body">
+            <h3 class="idea-title"><a href="<?=$arItem["DETAIL_PAGE_URL"]?>"><?=$arItem["NAME"]?></a></h3>
+            <?if($arItem["PREVIEW_TEXT"]):?><div class="idea-text"><?=$arItem["PREVIEW_TEXT"]?></div><?endif;?>
+            <div class="idea-meta">
+                <?if($userObject && ($photo = \Kimet\Trade\Helpers\System\User::getPhotoFromUserArray($userObject, 100, 100))):?><img class="idea-avatar" src="<?=$photo->getSrc()?>" alt=""><?endif;?>
+                <?if($userObject):?><a href="/blog/user/<?=(int)$userObject["ID"]?>/"><?=htmlspecialcharsbx(\Kimet\Trade\Helpers\System\User::getNameFromUserArray($userObject))?></a><?endif;?>
+                <span><?=$interval->show()?></span>
+                <a href="<?=$arItem["DETAIL_PAGE_URL"]?>#block-comments-anchor"><i class="bi bi-chat" aria-hidden="true"></i> <?=(int)($arResult["COMMENTS"][$arItem["ID"]] ?? 0)?></a>
             </div>
-            <?php
-            $currentTime = new \Bitrix\Main\Type\DateTime();
-            $interval = new \Kimet\Trade\Helpers\System\DateInterval(new \Bitrix\Main\Type\DateTime($arItem["TIMESTAMP_X"]), $currentTime);
-            ?>
-            <div  class="idea-item-interval me-2"><?=$interval->show()?></div>
-            <div class="idea-item-other"> | <a href="<?echo $arItem["DETAIL_PAGE_URL"]?>#block-comments-anchor" class="text-decoration-none ps-1">Комментарии: <?=intval($arResult["COMMENTS"][$arItem["ID"]])?></a></div>
         </div>
-        <?if($arParams["DISPLAY_NAME"]!="N" && $arItem["NAME"]):?>
-			<h3 class="bx-newslist-title">
-				<?if(!$arParams["HIDE_LINK_WHEN_NO_DETAIL"] || ($arItem["DETAIL_TEXT"] && $arResult["USER_HAVE_ACCESS"])):?>
-					<a href="<?echo $arItem["DETAIL_PAGE_URL"]?>"><?echo $arItem["NAME"]?></a>
-				<?else:?>
-					<?echo $arItem["NAME"]?>
-				<?endif;?>
-			</h3>
-		<?endif;?>
-		<?if($arParams["DISPLAY_PREVIEW_TEXT"]!="N" && $arItem["PREVIEW_TEXT"]):?>
-			<div class="bx-newslist-content">
-			<?echo $arItem["PREVIEW_TEXT"];?>
-			</div>
-		<?endif;?>
-	</div>
+    </article>
 <?endforeach;?>
 </div>
 <?if($arParams["DISPLAY_BOTTOM_PAGER"]):?>

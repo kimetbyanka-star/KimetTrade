@@ -81,16 +81,11 @@ class IdeaVotesTable extends DataManager
         $elementId = (int)($data['UF_IDEA_ID'] ?? 0);
 
         if ($elementId > 0) {
-
-            $objectIdea = \Bitrix\Iblock\Elements\ElementIdeasTable::getList([
-                'select' => ['ID', 'VOTES'],
-                'filter' => [
-                    '=ID' => $elementId
-                ],
-                'limit' => 1
-            ])->fetchObject();
-
-            $objectIdea->save();
+            \Bitrix\Main\Loader::includeModule('iblock');
+            \CIBlockElement::SetPropertyValuesEx($elementId, 24, [
+                'VOTES' => static::getCount(['=UF_IDEA_ID' => $elementId]),
+            ]);
+            \CIBlock::clearIblockTagCache(24);
         }
     }
 }
