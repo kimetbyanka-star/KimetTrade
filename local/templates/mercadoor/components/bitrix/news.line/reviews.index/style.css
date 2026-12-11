@@ -1,3 +1,18 @@
 .news-date-time {
 	color:#486DAA;
 }
+
+/* Обзоры за неделю и за день */
+.news-line-index .review-week { border: 1px solid #d6e2f0; border-radius: 1rem; overflow: hidden; }
+.news-line-index .review-week-head { padding: 1.25rem 1.5rem; background: linear-gradient(120deg, #0a3a6e, #0e5196 60%, #1668b8); color: #fff; }
+.news-line-index .review-week-body { padding: 1.25rem 1.5rem; }
+.news-line-index .review-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: .6rem; font-size: .875rem; color: #6c757d; }
+.news-line-index .review-chip { padding: .2rem .7rem; border-radius: 2rem; background: #e7f0fb; color: #0e5196; font-weight: 600; }
+.news-line-index .review-week-head .review-meta { color: #d6e6f8; }
+.news-line-index .review-week-head .review-chip { background: #fff; }
+.news-line-index .review-title { display: block; color: #14263d; font-size: 1.1rem; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.news-line-index .review-week-head .review-title { color: #fff; font-size: 1.5rem; }
+.news-line-index .review-btn { background: #0e5196; color: #fff; padding-inline: 1.1rem; }
+.news-line-index .review-btn:hover { background: #0a3a6e; color: #fff; }
+.news-line-index .review-day { padding: 1.1rem 1.25rem; border: 1px solid #d6e2f0; border-top: 4px solid #0e5196; border-radius: .75rem; background: #f7faff; transition: box-shadow .2s, border-color .2s; }
+.news-line-index .review-day:hover, .news-line-index .review-day:focus-within { border-color: #0e5196; box-shadow: 0 .5rem 1.25rem rgba(14, 81, 150, .15); }

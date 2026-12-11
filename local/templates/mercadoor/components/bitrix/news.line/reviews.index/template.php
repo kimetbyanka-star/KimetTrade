@@ -21,16 +21,18 @@ $this->setFrameMode(true);
 		$this->AddEditAction($arItem['ID'], $arItem['EDIT_LINK'], CIBlock::GetArrayByID($arItem["IBLOCK_ID"], "ELEMENT_EDIT"));
 		$this->AddDeleteAction($arItem['ID'], $arItem['DELETE_LINK'], CIBlock::GetArrayByID($arItem["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BNL_ELEMENT_DELETE_CONFIRM')));
 		?>
-		<div class="news-line-item border-bottom border-1" id="<?=$this->GetEditAreaId($arItem['ID']);?>">
-            <?php if($arItem["PROPERTY_DATE_FROM_ANALYZE_VALUE"] && $arItem["PROPERTY_DATE_TO_ANALYZE_VALUE"]) { ?>
-            <div class="mb-1">
-                <span class="bg-light d-inline-block ps-3 pe-3 pt-1 pb-1 rounded rounded-3 mb-1">Обзор за неделю</span> <span class="bg-light d-inline-block ps-3 pe-3 pt-1 pb-1 rounded rounded-3 mb-1"><?=$arItem["PROPERTY_DATE_FROM_ANALYZE_VALUE"]?> - <?=$arItem["PROPERTY_DATE_TO_ANALYZE_VALUE"]?></span>
+		<article class="news-line-item review-week" id="<?=$this->GetEditAreaId($arItem['ID']);?>">
+            <header class="review-week-head">
+                <?php if($arItem["PROPERTY_DATE_FROM_ANALYZE_VALUE"] && $arItem["PROPERTY_DATE_TO_ANALYZE_VALUE"]) { ?>
+                <div class="review-meta"><span class="review-chip">Обзор за неделю</span><span><?=$arItem["PROPERTY_DATE_FROM_ANALYZE_VALUE"]?> - <?=$arItem["PROPERTY_DATE_TO_ANALYZE_VALUE"]?></span></div>
+                <?php } ?>
+                <a href="<?=$arItem["DETAIL_PAGE_URL"]?>" class="review-title"><?=$arItem["NAME"]?></a>
+            </header>
+            <div class="review-week-body">
+                <div class="news-item-text"><?=($arItem["PREVIEW_TEXT"] ?: $arItem["DETAIL_TEXT"])?></div>
+                <a href="<?=$arItem["DETAIL_PAGE_URL"]?>" class="btn btn-sm review-btn">Подробнее</a>
             </div>
-            <?php } ?>
-            <div class="mb-2"><a href="<?echo $arItem["DETAIL_PAGE_URL"]?>" class="news-item-subtitle fg-3"><?echo $arItem["NAME"]?></a></div>
-            <p class="news-item-text"><?echo ($arItem["PREVIEW_TEXT"] ? $arItem["PREVIEW_TEXT"] : $arItem["DETAIL_TEXT"]) ?></p>
-            <a href="<?echo $arItem["DETAIL_PAGE_URL"]?>" class="btn btn-sm btn-outline-success mb-3">Подробнее</a>
-        </div>
+        </article>
         <?php break; } ?>
 	<?endforeach;?>
     <div class="row g-3 mt-1 mb-1">
@@ -44,13 +46,13 @@ $this->setFrameMode(true);
         $this->AddEditAction($arItem['ID'], $arItem['EDIT_LINK'], CIBlock::GetArrayByID($arItem["IBLOCK_ID"], "ELEMENT_EDIT"));
         $this->AddDeleteAction($arItem['ID'], $arItem['DELETE_LINK'], CIBlock::GetArrayByID($arItem["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BNL_ELEMENT_DELETE_CONFIRM')));
         ?>
-        <div class="col-12 col-md-4 ps-4 news-line-item" id="<?=$this->GetEditAreaId($arItem['ID']);?>">
-            <?php if($arItem["PROPERTY_DATE_FROM_ANALYZE_VALUE"] && $arItem["PROPERTY_DATE_TO_ANALYZE_VALUE"]) { ?>
-                <div class="mb-1">
-                    <span class="bg-light d-inline-block ps-3 pe-3 pt-1 pb-1 rounded rounded-3 mb-1">Обзор за день</span> <span class="bg-light d-inline-block ps-3 pe-3 pt-1 pb-1 rounded rounded-3 mb-1"><?=$arItem["PROPERTY_DATE_FROM_ANALYZE_VALUE"]?></span>
-                </div>
-            <?php } ?>
-            <div class="mb-2"><a href="<?echo $arItem["DETAIL_PAGE_URL"]?>" class="news-item-subtitle fg-3"><?echo $arItem["NAME"]?></a></div>
+        <div class="col-12 col-md-4 news-line-item" id="<?=$this->GetEditAreaId($arItem['ID']);?>">
+            <article class="review-day position-relative h-100">
+                <?php if($arItem["PROPERTY_DATE_FROM_ANALYZE_VALUE"] && $arItem["PROPERTY_DATE_TO_ANALYZE_VALUE"]) { ?>
+                    <div class="review-meta"><span class="review-chip">Обзор за день</span><span><?=$arItem["PROPERTY_DATE_FROM_ANALYZE_VALUE"]?></span></div>
+                <?php } ?>
+                <a href="<?=$arItem["DETAIL_PAGE_URL"]?>" class="review-title stretched-link"><?=$arItem["NAME"]?></a>
+            </article>
         </div>
         <?php
             if($cnt >= 2) break;
