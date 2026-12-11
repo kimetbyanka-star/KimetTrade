@@ -84,7 +84,7 @@ if (!empty($_GET['backurl'])) {
 <body>
     <div class="panel"><?$APPLICATION->ShowPanel();?></div>
     <div class="container">
-        <header class="row mb-3" style="margin: auto;">
+        <header class="row mb-3 sticky-top bg-white border-bottom" style="margin: auto;">
             <nav class="col-9 col-md navbar navbar-expand-lg navbar-fixed-top navbar-light">
                 <a class="navbar-brand" href="<?=SITE_DIR?>">
                     <img width="190" src="<?=SITE_TEMPLATE_PATH?>/images/logo.svg" alt="Меркадор. Умные инвестиции. Анализ рынков." />
