@@ -79,28 +79,28 @@ $APPLICATION->SetPageProperty("not_show_h1", "Y");
 
                 ?>
                 <div class="ticker-news-item">
-                    <div class="row">
-                        <div class="col-2">
-                            <a class="btn btn-sm btn-outline-secondary" href="/fonds/ticker/<?=$ticker->getCode()?>/"><?=$ticker->getName()?></a>
+                    <div class="ticker-news-row">
+                        <div class="ticker-news-ticker">
+                            <a class="ticker-news-code" href="/fonds/ticker/<?=$ticker->getCode()?>/"><?=$ticker->getName()?></a>
                         </div>
-                        <div class="col">
+                        <div class="ticker-news-main">
                             <div class="ticker-news-date"><?=$newsItem->getActiveFrom()->format("d.m.Y H:i")?>, <strong><?=$newsItem->getContentPlatform()->getSection()->getName()?></strong></div>
-                            <div class="ticker-news-title"><a href="<?=$newsItem->getUrl()->getValue()?>" target="_blank"><?=$newsItem->getName()?></a></div>
+                            <div class="ticker-news-title"><a href="<?=$newsItem->getUrl()->getValue()?>" target="_blank" rel="noopener"><?=$newsItem->getName()?></a></div>
                         </div>
-                        <div class="col-md-auto text-end">
-                            <div class="row">
+                        <div class="ticker-news-actions">
+                            <div class="ticker-news-tools">
                                 <?php if($estimationNewsRates[$newsItem->getId()]) {
 
                                     $rate = round(array_sum($estimationNewsRates[$newsItem->getId()]) / count($estimationNewsRates[$newsItem->getId()]), 2);
                                     $power = round(array_sum($estimationNewsPowers[$newsItem->getId()]) / count($estimationNewsPowers[$newsItem->getId()]), 2);
 
                                     ?>
-                                    <div class="col" style="white-space: nowrap; color: <?=($rate >= 0 ? "green" : "red")?>;">
-                                        <div class="badge p-2 <?=($rate > 0 ? "bg-success" : "bg-danger")?>"><i class="bi bi-bar-chart-line"></i>&nbsp;<?=sprintf("%+.1f", $rate)?></div>
-                                        <div class="badge p-2 bg-secondary"><i class="bi bi-fuel-pump"></i>&nbsp;<?=sprintf("%.1f", abs($power))?></div>
+                                    <div class="ticker-news-rates">
+                                        <div class="ticker-news-rate <?=($rate > 0 ? "is-up" : "is-down")?>" title="Оценка новости"><i class="bi bi-bar-chart-line"></i>&nbsp;<?=sprintf("%+.1f", $rate)?></div>
+                                        <div class="ticker-news-rate" title="Сила влияния"><i class="bi bi-fuel-pump"></i>&nbsp;<?=sprintf("%.1f", abs($power))?></div>
                                     </div>
                                 <?php } ?>
-                                <div class="col"><a  data-bs-toggle="collapse" href="#collapseNews<?=$newsItem->getId()?>" role="button" aria-expanded="false" aria-controls="collapseNews<?=$newsItem->getId()?>" class="btn btn-sm btn-outline-secondary">Подробнее</a></div>
+                                <div><a data-bs-toggle="collapse" href="#collapseNews<?=$newsItem->getId()?>" role="button" aria-expanded="false" aria-controls="collapseNews<?=$newsItem->getId()?>" class="ticker-news-more">Подробнее</a></div>
                             </div>
                         </div>
                     </div>
