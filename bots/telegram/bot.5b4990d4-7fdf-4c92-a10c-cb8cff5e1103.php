@@ -2,6 +2,8 @@
 $_SERVER["DOCUMENT_ROOT"] = realpath(__DIR__ . '/../..');
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
 
+exit;
+
 use Kimet\Trade\Application;
 use SergiX44\Nutgram\Nutgram;
 use SergiX44\Nutgram\RunningMode\Webhook;
