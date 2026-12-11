@@ -83,8 +83,8 @@ if (!empty($_GET['backurl'])) {
 </head>
 <body>
     <div class="panel"><?$APPLICATION->ShowPanel();?></div>
-    <div class="container">
-        <header class="row mb-3 sticky-top bg-white border-bottom" style="margin: auto;">
+    <div class="border-bottom sticky-top bg-white mb-4">
+        <header class="container row" style="margin: auto;">
             <nav class="col-9 col-md navbar navbar-expand-lg navbar-fixed-top navbar-light">
                 <a class="navbar-brand" href="<?=SITE_DIR?>">
                     <img width="190" src="<?=SITE_TEMPLATE_PATH?>/images/logo.svg" alt="Меркадор. Умные инвестиции. Анализ рынков." />
@@ -101,22 +101,22 @@ if (!empty($_GET['backurl'])) {
                         <button type="button" class="btn-close btn-close-black" data-bs-dismiss="offcanvas" aria-label="Close"></button>
                     </div>
                     <div class="offcanvas-body justify-content-md-end">
-                    <?$APPLICATION->IncludeComponent("bitrix:menu", "top", Array(
-                            "ALLOW_MULTI_SELECT" => "N",
-                            "CHILD_MENU_TYPE" => "left",
-                            "DELAY" => "N",
-                            "MAX_LEVEL" => "2",
-                            "MENU_CACHE_GET_VARS" => array(
-                                0 => "",
-                            ),
-                            "MENU_CACHE_TIME" => "3600",
-                            "MENU_CACHE_TYPE" => "A",
-                            "MENU_CACHE_USE_GROUPS" => "Y",
-                            "ROOT_MENU_TYPE" => "top",
-                            "USE_EXT" => "N"
+                        <?$APPLICATION->IncludeComponent("bitrix:menu", "top", Array(
+                                "ALLOW_MULTI_SELECT" => "N",
+                                "CHILD_MENU_TYPE" => "left",
+                                "DELAY" => "N",
+                                "MAX_LEVEL" => "2",
+                                "MENU_CACHE_GET_VARS" => array(
+                                        0 => "",
+                                ),
+                                "MENU_CACHE_TIME" => "3600",
+                                "MENU_CACHE_TYPE" => "A",
+                                "MENU_CACHE_USE_GROUPS" => "Y",
+                                "ROOT_MENU_TYPE" => "top",
+                                "USE_EXT" => "N"
                         ),
-                        false
-                    );?>
+                                false
+                        );?>
                     </div>
                 </div>
             </nav>
@@ -145,12 +145,12 @@ if (!empty($_GET['backurl'])) {
                     </div>
                 </div>
             <?php } else if(!\CSite::InDir("/services/")) { ?>
-            <div class="dropdown col-3 col-md-auto">
-                <button class="btn btn-sm btn-secondary dropdown-toggle dropdown-authorize" type="button" id="dropdownAuthButton" data-bs-toggle="dropdown" aria-expanded="false">Вход</button>
-                <div id="authDropdownBlock" class="dropdown-menu" aria-labelledby="dropdownAuthButton">
-                    <div class="description">Вы можете войти через один из сервисов:</div>
-                    <div id="auth-id-block" style="min-width: 200px; overflow: hidden;"></div>
-                    <div id="auth-vk-id-block" style="min-width: 200px;">
+                <div class="dropdown col-3 col-md-auto">
+                    <button class="btn btn-sm btn-secondary dropdown-toggle dropdown-authorize" type="button" id="dropdownAuthButton" data-bs-toggle="dropdown" aria-expanded="false">Вход</button>
+                    <div id="authDropdownBlock" class="dropdown-menu" aria-labelledby="dropdownAuthButton">
+                        <div class="description">Вы можете войти через один из сервисов:</div>
+                        <div id="auth-id-block" style="min-width: 200px; overflow: hidden;"></div>
+                        <div id="auth-vk-id-block" style="min-width: 200px;">
                             <script nonce="csp_nonce" src="https://unpkg.com/@vkid/sdk@<3.0.0/dist-sdk/umd/index.js"></script>
                             <script nonce="csp_nonce" type="text/javascript">
                                 if ('VKIDSDK' in window) {
@@ -196,26 +196,28 @@ if (!empty($_GET['backurl'])) {
                                     });
                                 }
                             </script>
+                        </div>
                     </div>
+                    <div class="dropdown-overlay"></div>
                 </div>
-                <div class="dropdown-overlay"></div>
-            </div>
-            <script typeof="text/javascript">
-                document.addEventListener('DOMContentLoaded', function() {
+                <script typeof="text/javascript">
+                    document.addEventListener('DOMContentLoaded', function() {
 
-                    const dropdown = document.querySelector('.dropdown');
-                    dropdown.addEventListener('show.bs.dropdown', function () {
-                      dropdown.querySelector('.dropdown-overlay').classList.add('show');
-                    });
+                        const dropdown = document.querySelector('.dropdown');
+                        dropdown.addEventListener('show.bs.dropdown', function () {
+                            dropdown.querySelector('.dropdown-overlay').classList.add('show');
+                        });
 
-                    // При закрытии
-                    dropdown.addEventListener('hidden.bs.dropdown', function () {
-                      dropdown.querySelector('.dropdown-overlay').classList.remove('show');
+                        // При закрытии
+                        dropdown.addEventListener('hidden.bs.dropdown', function () {
+                            dropdown.querySelector('.dropdown-overlay').classList.remove('show');
+                        });
                     });
-                });
-            </script>
+                </script>
             <?php } ?>
         </header>
+    </div>
+    <div class="container">
         <div class="content">
             <?$APPLICATION->IncludeComponent("bitrix:breadcrumb", "", Array(
                     "START_FROM" => "0",
