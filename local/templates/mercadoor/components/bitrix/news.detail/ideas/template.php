@@ -32,7 +32,7 @@ $this->setFrameMode(true);
                 $userObject = \Kimet\Trade\Helpers\System\User::get($arResult["PROPERTIES"]["OWNER"]["VALUE"]);
                 if($userObject) {
 
-                    $photo = \Kimet\Trade\Helpers\System\User::getPhoto($userObject, 100, 100);
+                    $photo = \Kimet\Trade\Helpers\System\User::getPhoto($userObject->getID(), 100, 100);
                     //$nameAuthor = \Kimet\Trade\Helpers\System\User::getNameFromUserArray($userObject);
                 }
 
