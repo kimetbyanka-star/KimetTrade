@@ -872,3 +872,50 @@ header .navbar-nav .nav-link:focus-visible {
 	outline: 2px solid #0e5196;
 	outline-offset: 1px;
 }
+
+/* Подвал: тёмный графит, тонкая сетка, приглушённые ссылки */
+body footer.bg-dark {
+	margin-top: 40px;
+	padding: 32px 0 28px;
+	border-top: 1px solid #0e5196;
+	background: #111925 !important;
+	font-size: .9rem;
+	line-height: 1.5;
+}
+
+footer.bg-dark h6 {
+	margin-bottom: 12px;
+	font-size: .72rem;
+	font-weight: 600;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: #6f819a;
+}
+
+footer.bg-dark a {
+	display: inline-block;
+	padding: 3px 0;
+	color: #c3ccd9 !important;
+	text-decoration: none;
+	transition: color .15s;
+}
+
+footer.bg-dark a:hover,
+footer.bg-dark a:focus-visible {
+	color: #fff !important;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+footer.bg-dark .col-md-auto {
+	color: #6f819a;
+}
+
+@media (max-width: 767px) {
+	footer.bg-dark .col-md-auto {
+		margin-top: 20px;
+		padding-top: 16px;
+		border-top: 1px solid #243042;
+		text-align: left !important;
+	}
+}
