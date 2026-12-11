@@ -695,3 +695,79 @@ z-index: 0;
 	background: #eee;
 	border: 1px solid #f5f5f5;
 }
+/* Правая колонка блога: современный вид в палитре сайта */
+.blog-body-content .blog-sidebar, .blog-sidebar {
+    --side-accent: #0e5196;
+    --side-line: #dee2e6;
+    --side-muted: #6c757d;
+    --side-hover: #f8f9fa;
+    align-self: flex-start;
+    border: 1px solid var(--side-line);
+    padding: .5rem 1rem 1rem;
+    font-size: .9375rem;
+}
+.blog-sidebar ul, .blog-sidebar ul li ul { padding: 0; }
+.blog-sidebar .blog-sidebar-title {
+    margin: 1.25rem 0 .5rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--side-line);
+    font-size: 1rem;
+    font-weight: 600;
+}
+.blog-sidebar a { color: var(--side-accent); text-decoration: none; }
+.blog-sidebar a:focus-visible { outline: 2px solid var(--side-accent); outline-offset: 2px; }
+
+/* Меню */
+.blog-sidebar ul li ul li a {
+    display: block;
+    padding: .4rem .6rem;
+    border-radius: .375rem;
+    color: inherit;
+}
+.blog-sidebar ul li ul li a:hover { background: var(--side-hover); color: var(--side-accent); text-decoration: none; }
+
+/* Теги: размер по популярности заменён на одинаковые метки */
+.blog-sidebar div.blog-tags-cloud { display: flex; flex-wrap: wrap; gap: .375rem; width: auto !important; }
+.blog-sidebar div.blog-tags-cloud b { display: contents; }
+.blog-sidebar div.blog-tags-cloud a {
+    font-size: .8125rem !important;
+    padding: .2rem .65rem;
+    border: 1px solid var(--side-line);
+    border-radius: 2rem;
+}
+.blog-sidebar div.blog-tags-cloud a:hover { background: var(--side-accent); border-color: var(--side-accent); color: #fff; }
+
+/* Календарь и архив */
+.blog-sidebar table { width: 100%; border: 0; }
+.blog-sidebar table.blog-calendar-table th,
+.blog-sidebar table.blog-calendar-table td {
+    padding: .3rem 0;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.blog-sidebar table.blog-calendar-table th { color: var(--side-muted); font-size: .75rem; font-weight: 400; }
+.blog-sidebar .digits td { border-radius: .375rem; }
+.blog-sidebar .digits td.blogCalWeekend { color: var(--side-muted); }
+.blog-sidebar .digits td.blogCalHighlight { background: var(--side-hover); }
+.blog-sidebar .digits td.blogCalToday { box-shadow: inset 0 0 0 1px var(--side-accent); }
+.blog-sidebar .digits td.blogCalSelected { background: var(--side-accent); color: #fff; }
+.blog-sidebar .digits td.blogCalSelected a { color: #fff; }
+.blog-sidebar .digits td a { display: block; font-weight: 700; }
+
+/* Поиск */
+.blog-sidebar input[type="text"] {
+    max-width: 100%;
+    padding: .375rem .75rem;
+    border: 1px solid var(--side-line);
+    border-radius: .375rem;
+}
+.blog-sidebar input[type="submit"] {
+    margin-top: .5rem;
+    padding: .375rem .9rem;
+    border: 0;
+    border-radius: .375rem;
+    background: var(--side-accent);
+    color: #fff;
+}
