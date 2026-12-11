@@ -83,7 +83,7 @@ foreach($arResult as $arPost)
                 </div>
             </div>
             <div class="mt-2 mb-3 fs-5"><a href="<?=$arPost["urlToPost"]?>"><?echo $arPost["TITLE"]; ?></a></div>
-            <div class="card-text"><?=$arPost["TEXT_FORMATED"]?></div>
+            <div class="card-text"><?=\Kimet\Trade\Helpers\System\InlineWidgetCode::render((string)$arPost["TEXT_FORMATED"])?></div>
             <div class="d-flex gap-3 card-meta">
                 <div class="item views">
                     <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">

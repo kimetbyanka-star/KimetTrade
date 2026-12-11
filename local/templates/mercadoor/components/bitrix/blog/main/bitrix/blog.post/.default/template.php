@@ -168,7 +168,7 @@ else
 		</div>
 		</div>
 		<div class="blog-post-content">
-			<?=$arResult["Post"]["textFormated"]?>
+			<?=\Kimet\Trade\Helpers\System\InlineWidgetCode::render((string)$arResult["Post"]["textFormated"])?>
 			<?if(!empty($arResult["images"]))
 			{
 				?>

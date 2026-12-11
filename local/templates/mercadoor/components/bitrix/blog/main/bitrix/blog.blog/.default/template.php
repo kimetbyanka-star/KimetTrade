@@ -159,7 +159,7 @@ if(
                 </div>
                 <div class="mt-2 mb-3 fs-5"><a href="<?=$CurPost["urlToPost"]?>" title="<?=$CurPost["TITLE"]?>"><?=$CurPost["TITLE"]?></a></div>
 				<div class="blog-post-content">
-					<?=$CurPost["TEXT_FORMATED"]?>
+					<?=\Kimet\Trade\Helpers\System\InlineWidgetCode::render((string)$CurPost["TEXT_FORMATED"])?>
 					<?
 					if ($CurPost["CUT"] == "Y")
 					{

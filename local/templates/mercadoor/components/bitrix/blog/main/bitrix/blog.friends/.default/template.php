@@ -132,7 +132,7 @@ else
 					<div class="blog-post-date"><?=$CurPost["DATE_PUBLISH_FORMATED"]?></div>
 				</div>
 				<div class="blog-post-content">
-					<?=$CurPost["TEXT_FORMATED"]?>
+					<?=\Kimet\Trade\Helpers\System\InlineWidgetCode::render((string)$CurPost["TEXT_FORMATED"])?>
 					<?
 					if ($CurPost["CUT"] == "Y")
 					{

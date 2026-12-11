@@ -172,7 +172,7 @@ elseif (is_array($arResult['POST']) && !empty($arResult['POST']))
 				</div>
 				<div class="blog-post-content">
 					<div class="blog-post-avatar"><?=$CurPost["BlogUser"]["AVATAR_img"]?></div>
-					<?=$CurPost["TEXT_FORMATED"]?>
+					<?=\Kimet\Trade\Helpers\System\InlineWidgetCode::render((string)$CurPost["TEXT_FORMATED"])?>
 					<?if(!empty($CurPost["arImages"]))
 					{
 						?>

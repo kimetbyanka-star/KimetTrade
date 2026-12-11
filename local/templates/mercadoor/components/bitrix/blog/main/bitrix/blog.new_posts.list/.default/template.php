@@ -125,7 +125,7 @@ if(count($arResult["POSTS"])>0)
 				</div>
 				<div class="blog-post-content">
 					<div class="blog-post-avatar"><?=$CurPost["BlogUser"]["AVATAR_img"]?></div>
-					<?=$CurPost["TEXT_FORMATED"]?>
+					<?=\Kimet\Trade\Helpers\System\InlineWidgetCode::render((string)$CurPost["TEXT_FORMATED"])?>
 					<?
 					if ($CurPost["CUT"] == "Y")
 					{
