@@ -223,3 +223,6 @@ if (!empty($_GET['backurl'])) {
                 )
             );?>
             <?php $APPLICATION->ShowProperty("h1"); ?>
+            <?php if ($APPLICATION->GetDirProperty('right_menu') === 'Y' && $USER->IsAdmin()): ?>
+            <div class="container"><div class="row"><div class="col-md-9">
+            <?php endif; ?>

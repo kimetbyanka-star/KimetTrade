@@ -1,6 +1,3 @@
-<?
-$sSectionName = "Управление";
-$arDirProperties = Array(
-
-);
-?>
+<?php
+$sSectionName = 'Управление';
+$arDirProperties = ['right_menu' => 'Y'];

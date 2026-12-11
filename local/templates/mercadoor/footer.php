@@ -1,4 +1,9 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();?>
+            <?php if ($APPLICATION->GetDirProperty('right_menu') === 'Y' && $USER->IsAdmin()): ?>
+            </div><aside class="col-md-3">
+                <?php $APPLICATION->IncludeComponent("bitrix:menu", "right", ["ROOT_MENU_TYPE" => "right", "MAX_LEVEL" => "1", "USE_EXT" => "N", "MENU_CACHE_TYPE" => "N"]); ?>
+            </aside></div></div>
+            <?php endif; ?>
         </div>
     </div>
     <div class="container">
