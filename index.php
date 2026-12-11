@@ -5,6 +5,7 @@ $APPLICATION->SetTitle("Mercadoor.Ru - анализ новостей, котир
 $APPLICATION->SetPageProperty("description", "Индекс информационного фона акций. Показатель, который оценивает тональность и насыщенность публикаций в СМИ и социальных сетях об определенной компании.");
 $APPLICATION->SetPageProperty("keywords", "ИИФ, акции, индекс, ММВБ");
 $APPLICATION->SetPageProperty("not_show_h1", "Y");
+\Bitrix\Main\Page\Asset::getInstance()->addCss(SITE_TEMPLATE_PATH . "/css/home-moex.css");
 ?>
 <div class="row mb-4">
     <div class="col-12 col-lg-12">
@@ -163,7 +164,7 @@ $APPLICATION->SetPageProperty("not_show_h1", "Y");
 
         ?>
         <h3>ММВБ</h3>
-        <div class="ticker-estimations-block bg-light p-2">
+        <div class="ticker-estimations-block moex-board">
             <?php foreach($estimations as $estimation) {
 
                 $ticker = $ticketObjects[4][$estimation->getUfTicker()];

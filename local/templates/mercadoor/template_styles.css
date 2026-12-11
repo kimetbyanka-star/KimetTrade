@@ -936,7 +936,7 @@ footer.bg-dark .col-md-auto {
 .ticker-news-title a:hover { color: #0e5196; }
 .ticker-news-tools, .ticker-news-rates { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .ticker-news-tools { justify-content: flex-end; gap: 16px; }
-.ticker-news-rate { padding: 2px 8px; border-radius: 6px; background: #f0f2f5; color: #556275; font-size: .78rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ticker-news-rate { padding: 2px 8px; border-radius: 4px; background: #f0f2f5; color: #556275; font-size: .78rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ticker-news-rate.is-up { background: #e8f5ee; color: #14733f; }
 .ticker-news-rate.is-down { background: #fcecec; color: #b02a2a; }
 .ticker-news-more { display: inline-block; padding: 4px 0; color: #0e5196; font-size: .85rem; text-decoration: none; }

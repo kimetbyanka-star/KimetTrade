@@ -1,0 +1,35 @@
+/* Блок ММВБ на главной */
+.moex-board { margin-bottom: 24px; border: 0px solid #e5e9ef; border-radius: 6px; overflow: hidden; background: #fafafa; }
+.moex-board > .ticker-news-item { margin: 0; padding: 10px 14px !important; border-bottom: 1px solid #eef1f5; transition: background-color .15s; }
+.moex-board > .ticker-news-item:hover { background: #f8fafc; }
+.moex-board .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) 72px; gap: 12px; align-items: center; margin: 0; }
+.moex-board .row > .col { width: auto; min-width: 0; margin: 0; padding: 0; }
+.moex-board .row > .col:last-child { text-align: right; }
+
+/* Тикер и время */
+.moex-board .row > .col > a.btn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 0; border: 0; background: none; color: #1d2733; font-weight: 600; }
+.moex-board .row > .col > a.btn:hover { color: #0e5196; }
+.moex-board small { color: #8a94a3; font-size: .72rem; font-variant-numeric: tabular-nums; }
+
+/* Индикатор и оценка */
+.moex-board .badge { padding: 3px 8px !important; border-radius: 4px; font-size: .75rem; font-variant-numeric: tabular-nums; }
+.moex-board .badge.bg-secondary { max-width: 100%; background: transparent !important; color: #6c7a8d; font-weight: 500; text-align: right !important; white-space: normal; }
+.moex-board .badge.bg-secondary > div { padding: 0 !important; }
+.moex-board .badge.bg-success { background: #e8f5ee !important; color: #14733f; }
+.moex-board .badge.bg-danger { background: #fcecec !important; color: #b02a2a; }
+.moex-board > .m-2 { margin: 0 !important; padding: 10px 14px; text-align: center; }
+.moex-board > .m-2 .btn { padding: 2px 0; border: 0; background: none; color: #0e5196; font-size: .875rem; }
+.moex-board > .m-2 .btn:hover { text-decoration: underline; }
+
+/* Планшет: блок идёт на всю ширину, строки в две колонки */
+@media (min-width: 576px) and (max-width: 991px) {
+	.moex-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.moex-board > .ticker-news-item:nth-child(odd) { border-right: 1px solid #eef1f5; }
+	.moex-board > .m-2 { grid-column: 1 / -1; }
+}
+
+@media (max-width: 359px) {
+	.moex-board .row { grid-template-columns: minmax(0, 1fr) auto; }
+	.moex-board .row > .col:nth-child(2) { grid-row: 2; grid-column: 1 / -1; text-align: left; }
+	.moex-board .row > .col:last-child { grid-row: 1; grid-column: 2; }
+}

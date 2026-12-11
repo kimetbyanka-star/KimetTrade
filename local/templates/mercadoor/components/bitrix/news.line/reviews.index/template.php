@@ -30,7 +30,7 @@ $this->setFrameMode(true);
             </header>
             <div class="review-week-body">
                 <div class="news-item-text"><?=($arItem["PREVIEW_TEXT"] ?: $arItem["DETAIL_TEXT"])?></div>
-                <a href="<?=$arItem["DETAIL_PAGE_URL"]?>" class="btn btn-sm review-btn">Подробнее</a>
+                <a href="<?=$arItem["DETAIL_PAGE_URL"]?>" class="btn btn-sm review-btn mt-3">Подробнее</a>
             </div>
         </article>
         <?php break; } ?>
