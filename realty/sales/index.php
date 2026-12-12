@@ -463,7 +463,7 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                 </script>
             </div>
             <?php  } ?>
-            <div class="card widget-card border-1 mb-3">
+            <div class="card widget-card border-1 mb-3 realty-card">
                 <div class="card-body p-3">
                     <div class="row">
                         <div class="col-12 col-sm-5 col-md-4 col-lg-3 col-xl-3">
@@ -524,11 +524,6 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                                     <?php if($realtyObject->getShortAddr()->getValue()) { ?>
                                     <div class="card-address mb-2 text-secondary"><small><?=$realtyObject->getShortAddr()->getValue()?></small></div>
                                     <?php } ?>
-                                    <button class="btn btn-sm btn-outline-success mb-2 ajax-map" data-ajax-url="/realty/sales/ajax/map.php?ID=<?=$realtyObject->getId()?>" data-bs-toggle="modal" data-bs-target="#mapModal"><i class="bi bi-geo-alt-fill"></i> На карте</button>
-                                    <?php if($USER->IsAdmin()) { ?>
-                                        <button class="btn btn-sm btn-outline-secondary mb-2">Квартиры в продаже</button>
-                                    <?php } ?>
-                                    <a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/" class="btn btn-sm btn-success mb-2">Подробнее</a>
                                 </div>
                                 <div class="col-auto">
                                     <?php if($realtyObject->getAvgPrice()->getValue()) { ?><div class="p-3 pb-1 pt-1 bg-light rounded fs-6" style="line-height: 20px">
@@ -546,15 +541,6 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                                     </a>
                                     <?php } ?>
                                     <a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/#block-comments-anchor" class="d-block mt-2">Комментарии (<?=$cntComments?>)</a>
-                                </div>
-                            </div>
-                            <div class="row mb-3 mt-3 mt-sm-0">
-                                <div class="col-12 ms-auto text-end">
-                                    <div class="developer-name"><?=$realtyObject->getDeveloper()->getElement()->getName()?></div>
-                                    <div class="d-flex justify-content-end">
-                                        <button data-ajax-url="/realty/sales/ajax/developer.php?OID=<?=$realtyObject->getId()?>&ID=<?=$realtyObject->getDeveloper()->getElement()->getId()?>" class="btn btn-sm btn-outline-dark ajax-modal" data-bs-toggle="modal" data-bs-target="#developerModal">Контакты</button>
-                                        <button class="btn btn-sm btn-success ms-2 object-ajax-request-form" data-id="<?=$realtyObject->getId()?>" data-bs-toggle="modal" data-bs-target="#requestFormModal">Оставить заявку</button>
-                                    </div>
                                 </div>
                             </div>
 
@@ -594,6 +580,18 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                                         <?php } ?>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="realty-footer">
+                            <div class="realty-dev-name"><?=$realtyObject->getDeveloper()->getElement()->getName()?></div>
+                            <div class="realty-actions">
+                            <?php if($USER->IsAdmin()) { ?>
+                            <button class="btn btn-outline-success btn-sm rb-admin"><i class="bi bi-key"></i> Квартиры в продаже</button>
+                            <?php } ?>
+                            <button class="btn btn-outline-success btn-sm rb-map ajax-map" data-ajax-url="/realty/sales/ajax/map.php?ID=<?=$realtyObject->getId()?>" data-bs-toggle="modal" data-bs-target="#mapModal"><i class="bi bi-geo-alt-fill"></i> На карте</button>
+                            <button data-ajax-url="/realty/sales/ajax/developer.php?OID=<?=$realtyObject->getId()?>&ID=<?=$realtyObject->getDeveloper()->getElement()->getId()?>" class="btn btn-outline-success btn-sm rb-contacts ajax-modal" data-bs-toggle="modal" data-bs-target="#developerModal"><i class="bi bi-telephone"></i> Контакты</button>
+                            <button class="btn btn-success btn-sm rb-request object-ajax-request-form" data-id="<?=$realtyObject->getId()?>" data-bs-toggle="modal" data-bs-target="#requestFormModal"><i class="bi bi-send"></i> Оставить заявку</button>
+                            <a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/" class="btn btn-outline-success btn-sm rb-main">Подробнее <i class="bi bi-arrow-right"></i></a>
+                            </div>
                             </div>
                         </div>
                     </div>
