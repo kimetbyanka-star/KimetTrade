@@ -1,0 +1,25 @@
+/* /realty/sales/: блоки «В продаже», «Средняя цена», «Уже продано» */
+.card.realty-stat {
+	height: 100%;
+	border: 0;
+	border-radius: 10px;
+	color: #fff;
+}
+/* !important и --bs-card-bg: иначе фон перебивает .card из Bootstrap */
+.card.realty-stat-sales { --bs-card-bg: #1d5fbf; background: #1d5fbf !important; }
+.card.realty-stat-avg   { --bs-card-bg: #0f766e; background: #0f766e !important; }
+.card.realty-stat-sold  { --bs-card-bg: #c2570c; background: #c2570c !important; }
+
+.realty-stat .widget-card-title { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+.realty-stat .card-subtitle { color: #fff !important; font-size: 1.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.realty-stat .card-subtitle sup { font-size: .5em; color: #fff !important; }
+.realty-stat .text-secondary { color: rgba(255, 255, 255, .85) !important; }
+.realty-stat .rounded-circle { background: rgba(255, 255, 255, .22) !important; color: #fff !important; }
+.realty-stat .bg-success-subtle { background: rgba(255, 255, 255, .22) !important; color: #fff !important; }
+.realty-stat .btn-outline-success { border-color: rgba(255, 255, 255, .7); color: #fff; }
+.realty-stat .btn-outline-success:hover,
+.realty-stat .btn-outline-success:focus-visible { background: #fff; border-color: #fff; color: #1d2733; }
+
+@media (max-width: 991px) {
+	.realty-stat .card-subtitle { font-size: 1.5rem; }
+}

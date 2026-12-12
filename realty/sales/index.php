@@ -13,6 +13,7 @@ Asset::getInstance()->addJs(SITE_TEMPLATE_PATH . "/assets/libs/highcharts/code/m
 Asset::getInstance()->addJs(SITE_TEMPLATE_PATH . "/assets/libs/highcharts/code/modules/accessibility.js", true);
 
 Asset::getInstance()->addJs("/realty/sales/workspace.js");
+Asset::getInstance()->addCss(SITE_TEMPLATE_PATH . "/css/realty-sales.css");
 
 Asset::getInstance()->addJs("/local/templates/mercadoor/assets/libs/swiper/swiper-bundle.min.js");
 Asset::getInstance()->addCss("/local/templates/mercadoor/assets/libs/swiper/swiper-bundle.min.css");
@@ -300,7 +301,7 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
             <div class="container p-0 mt-2 mb-3">
             <div class="row gy-4">
                 <div class="col-12 col-md-4">
-                    <div class="card widget-card border-light bg-light">
+                    <div class="card widget-card realty-stat realty-stat-sales">
                         <div class="card-body p-4">
                             <div class="row">
                                 <div class="col-8">
@@ -342,7 +343,7 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                     </div>
                 </div>
                 <div class="col-12 col-md-4">
-                    <div class="card widget-card border-light bg-light">
+                    <div class="card widget-card realty-stat realty-stat-avg">
                         <div class="card-body p-4">
                             <div class="row">
                                 <div class="col-8">
@@ -392,7 +393,7 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                     </div>
                 </div>
                 <div class="col-12 col-md-4">
-                    <div class="card widget-card border-light bg-light">
+                    <div class="card widget-card realty-stat realty-stat-sold">
                         <div class="card-body p-4">
                             <div class="row">
                                 <div class="col-8">
