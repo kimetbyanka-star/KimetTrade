@@ -144,3 +144,32 @@
 @media (max-width: 575px) {
 	.realty-price-card { min-width: 0; width: 100%; }
 }
+
+/* ---------- Карточки объектов: плоский список, чередующийся фон, разделители ---------- */
+.card.realty-card {
+	margin-bottom: 0 !important;
+	border: 0;
+	border-bottom: 1px solid #d5dfeb;
+	border-radius: 0;
+	background: #fff;
+	box-shadow: none;
+	transition: background-color .15s;
+}
+.card.realty-card.realty-card-alt { background: #f4f7fb; }
+.card.realty-card:hover,
+.card.realty-card:focus-within { background: #eaf2fb; }
+
+/* Вложенные плашки: контрастны на любом фоне строки, без скруглений */
+.card.realty-card .realty-price-card { border-radius: 0; background: #f4f7fb; }
+.card.realty-card.realty-card-alt .realty-price-card,
+.card.realty-card:hover .realty-price-card,
+.card.realty-card .realty-comments { background: #fff; }
+.card.realty-card .realty-comments,
+.card.realty-card .rb { border-radius: 4px; }
+.card.realty-card .rb-map,
+.card.realty-card .rb-contacts { background: #fff; }
+.card.realty-card .realty-footer { border-top-color: #dfe7f1; }
+
+@media (prefers-reduced-motion: reduce) {
+	.card.realty-card { transition: none; }
+}

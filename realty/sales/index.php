@@ -463,7 +463,7 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                 </script>
             </div>
             <?php  } ?>
-            <div class="card widget-card border-1 mb-3 realty-card">
+            <div class="card widget-card border-1 mb-3 realty-card<?= (($nav->getCurrentPage() - 1) * $nav->getPageSize() + $step) % 2 ? ' realty-card-alt' : '' ?>">
                 <div class="card-body p-3">
                     <div class="row">
                         <div class="col-12 col-sm-5 col-md-4 col-lg-3 col-xl-3">
