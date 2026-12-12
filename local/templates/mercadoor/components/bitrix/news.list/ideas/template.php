@@ -32,6 +32,7 @@ $this->addExternalJs(SITE_TEMPLATE_PATH . '/js/ideas/votes.js');
             <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i><span class="idea-vote-count">…</span>
         </button>
         <div class="idea-body">
+            <span class="idea-status<?= empty($arItem["PROPERTIES"]["STATUS"]["VALUE"]) ? ' d-none' : '' ?>" data-idea-status-label="<?=(int)$arItem["ID"]?>"><?=htmlspecialcharsbx((string)$arItem["PROPERTIES"]["STATUS"]["VALUE"])?></span>
             <h3 class="idea-title"><a href="<?=$arItem["DETAIL_PAGE_URL"]?>"><?=$arItem["NAME"]?></a></h3>
             <?if($arItem["PREVIEW_TEXT"]):?><div class="idea-text"><?=$arItem["PREVIEW_TEXT"]?></div><?endif;?>
             <div class="idea-meta">

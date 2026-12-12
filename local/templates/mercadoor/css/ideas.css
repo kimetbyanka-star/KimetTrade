@@ -23,3 +23,7 @@
 }
 .idea-meta { align-items: center; }
 .idea-avatar { width: 24px; height: 24px; margin-right: -8px; border-radius: 50%; object-fit: cover; }
+.idea-status { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border: 1px solid #b9cde4; border-radius: 20px; background: #eaf1f9; color: #0e5196; font-size: .75rem; font-weight: 600; }
+.idea-status-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.idea-status-row .idea-status { margin: 0; }
+.idea-status-select { width: auto; max-width: 100%; margin-left: auto; }

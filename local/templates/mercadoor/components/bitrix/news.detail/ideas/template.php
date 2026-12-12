@@ -13,6 +13,7 @@
 $this->setFrameMode(true);
 $this->addExternalCss(SITE_TEMPLATE_PATH . '/css/ideas.css');
 $this->addExternalJs(SITE_TEMPLATE_PATH . '/js/ideas/votes.js');
+$this->addExternalJs(SITE_TEMPLATE_PATH . '/js/ideas/status.js');
 
 
 ?>
@@ -23,6 +24,9 @@ $interval = new \Kimet\Trade\Helpers\System\DateInterval(new \Bitrix\Main\Type\D
 ?>
 <article class="idea-card idea-card-detail" id="<?=$this->GetEditAreaId($arResult['ID'])?>">
     <div class="idea-body">
+        <div class="idea-status-row" data-idea-status="<?=(int)$arResult["ID"]?>">
+            <span class="idea-status<?= empty($arResult["PROPERTIES"]["STATUS"]["VALUE"]) ? ' d-none' : '' ?>" data-idea-status-label="<?=(int)$arResult["ID"]?>"><?=htmlspecialcharsbx((string)$arResult["PROPERTIES"]["STATUS"]["VALUE"])?></span>
+        </div>
         <div class="idea-meta">
             <?php if($owner && ($photo = \Kimet\Trade\Helpers\System\User::getPhoto($ownerId, 100, 100))) { ?><img class="idea-avatar" src="<?=$photo->getSrc()?>" alt=""><?php } ?>
             <?php if($owner) { ?><a href="/blog/user/<?=$ownerId?>/"><?=htmlspecialcharsbx(\Kimet\Trade\Helpers\System\User::getNameFromUserArray($owner))?></a><?php } ?>
