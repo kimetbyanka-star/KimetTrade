@@ -307,14 +307,14 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                                 <div class="col-8">
                                     <h5 class="card-title widget-card-title d-flex justify-content-between mb-3">
                                         <span>В продаже</span>
-                                        <button class="btn btn-sm btn-outline-success pt-0 pb-0 btn-ajax-highcharts-modal" data-id="<?= $cityObject->getId() ?>" data-type="city-sales" data-bs-toggle="modal" data-bs-target="#ajaxHighchartsModal"><i class="bi bi-activity fs-6"></i></button>
+                                        <button class="btn btn-sm btn-outline-success pt-0 pb-0 btn-ajax-highcharts-modal" data-id="<?= $cityObject->getId() ?>" data-type="city-sales" data-bs-toggle="modal" data-bs-target="#ajaxHighchartsModal" title="Показать график изменения за период" aria-label="Показать график"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></button>
                                     </h5>
                                     <h4 class="card-subtitle text-body-secondary m-0">
                                         <?php
                                         $rate = 0;
                                         if($arStats["cntObjects"] > 0) $rate = (1 - $arPrevStats["cntObjects"] / $arStats["cntObjects"]) * 100; ?>
                                         <?php if($arPrevStats && $rate != 0) { ?>
-                                        <?=$arStats["cntObjects"]?><sup class="text-success"><?=sprintf("%+.1f", $rate)?>%</sup>
+                                        <sup class="rate-badge <?=($rate > 0 ? 'is-up' : 'is-down')?>"><?=sprintf("%+.1f", $rate)?>%</sup><?=$arStats["cntObjects"]?>
                                         <?php } else { ?><?=$arStats["cntObjects"]?><?php } ?>
                                     домов</h4>
                                 </div>
@@ -349,7 +349,7 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                                 <div class="col-8">
                                     <h5 class="card-title widget-card-title d-flex justify-content-between mb-3">
                                         <span>Средняя цена</span>
-                                        <button class="btn btn-sm btn-outline-success pt-0 pb-0 btn-ajax-highcharts-modal" data-id="<?= $cityObject->getId() ?>" data-type="city-avg-prices" data-bs-toggle="modal" data-bs-target="#ajaxHighchartsModal"><i class="bi bi-activity fs-6"></i></button>
+                                        <button class="btn btn-sm btn-outline-success pt-0 pb-0 btn-ajax-highcharts-modal" data-id="<?= $cityObject->getId() ?>" data-type="city-avg-prices" data-bs-toggle="modal" data-bs-target="#ajaxHighchartsModal" title="Показать график изменения за период" aria-label="Показать график"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></button>
                                     </h5>
                                     <h4 class="card-subtitle text-body-secondary m-0">
                                     <?php
@@ -357,7 +357,7 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                                     if($arStats["avgPrice"] > 0) $rate = (1 - $arPrevStats["avgPrice"] / $arStats["avgPrice"]) * 100;
                                     ?>
                                     <?php if($arPrevStats && $rate != 0) { ?>
-                                        <?=number_format($arStats["avgPrice"], 0, '.', ' ')?><sup class="text-success">&nbsp;<?=sprintf("%+.1f", $rate)?>%</sup>
+                                        <sup class="rate-badge <?=($rate > 0 ? 'is-up' : 'is-down')?>"><?=sprintf("%+.1f", $rate)?>%</sup><?=number_format($arStats["avgPrice"], 0, '.', ' ')?>
                                     <?php } else { ?><?=number_format($arStats["avgPrice"], 0, '.', ' ')?><?php } ?>
                                         &#8381;</h4>
                                 </div>
@@ -399,7 +399,7 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                                 <div class="col-8">
                                     <h5 class="card-title widget-card-title d-flex justify-content-between mb-3">
                                         <span>Уже продано</span>
-                                        <button class="btn btn-sm btn-outline-success pt-0 pb-0 btn-ajax-highcharts-modal" data-id="<?= $cityObject->getId() ?>" data-type="city-agg-perc" data-bs-toggle="modal" data-bs-target="#ajaxHighchartsModal"><i class="bi bi-activity fs-6"></i></button>
+                                        <button class="btn btn-sm btn-outline-success pt-0 pb-0 btn-ajax-highcharts-modal" data-id="<?= $cityObject->getId() ?>" data-type="city-agg-perc" data-bs-toggle="modal" data-bs-target="#ajaxHighchartsModal" title="Показать график изменения за период" aria-label="Показать график"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></button>
                                     </h5>
                                     <h4 class="card-subtitle text-body-secondary m-0"><?=$arStats["apartmentsAggPerc"]?>%</h4>
                                 </div>

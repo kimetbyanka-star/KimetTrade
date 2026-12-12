@@ -23,3 +23,75 @@
 @media (max-width: 991px) {
 	.realty-stat .card-subtitle { font-size: 1.5rem; }
 }
+
+/* Круг-декор в правом верхнем углу */
+.card.realty-stat { position: relative; overflow: hidden; }
+.realty-stat::after {
+	content: "";
+	position: absolute;
+	top: -40px;
+	right: -40px;
+	width: 140px;
+	height: 140px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, .14);
+	pointer-events: none;
+}
+.realty-stat .card-body { position: relative; z-index: 1; }
+
+/* Иконки блоков без круга-подложки */
+.realty-stat .rounded-circle { background: transparent !important; padding: 0 !important; }
+.realty-stat .rounded-circle .bi { font-size: 1.9rem !important; opacity: .95; }
+
+/* Процент над основной цифрой, одной строкой */
+.realty-stat .card-subtitle { position: relative; }
+.realty-stat .card-subtitle sup.rate-badge {
+	display: block;
+	width: max-content;
+	margin: 0 0 4px;
+	padding: 2px 8px;
+	border: 1px solid rgba(255, 255, 255, .35);
+	border-radius: 6px;
+	background: rgba(0, 0, 0, .22);
+	font-size: .72rem;
+	font-weight: 600;
+	letter-spacing: .02em;
+	line-height: 1.4;
+	white-space: nowrap;
+	vertical-align: baseline;
+	font-variant-numeric: tabular-nums;
+}
+.realty-stat sup.rate-badge::before { margin-right: 4px; font-size: .6rem; }
+.realty-stat sup.rate-badge.is-up   { color: #bbf7d0 !important; }
+.realty-stat sup.rate-badge.is-up::before   { content: "▲"; }
+.realty-stat sup.rate-badge.is-down { color: #fecaca !important; }
+.realty-stat sup.rate-badge.is-down::before { content: "▼"; }
+
+/* Заголовок и кнопка графика в одной строке */
+.realty-stat .widget-card-title { flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; }
+.realty-stat .widget-card-title > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.realty-stat .btn-ajax-highcharts-modal {
+	display: inline-grid;
+	flex: 0 0 auto;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	padding: 0 !important;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	color: #1d2733;
+	cursor: pointer;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+	transition: transform .15s, box-shadow .15s;
+}
+.realty-stat .btn-ajax-highcharts-modal:hover,
+.realty-stat .btn-ajax-highcharts-modal:focus-visible {
+	background: #fff;
+	transform: scale(1.1);
+	box-shadow: 0 4px 10px rgba(0, 0, 0, .35);
+}
+.realty-stat .btn-ajax-highcharts-modal i { font-size: .95rem; line-height: 1; }
+.realty-stat-sales .btn-ajax-highcharts-modal i { color: #1d5fbf; }
+.realty-stat-avg   .btn-ajax-highcharts-modal i { color: #0f766e; }
+.realty-stat-sold  .btn-ajax-highcharts-modal i { color: #c2570c; }
