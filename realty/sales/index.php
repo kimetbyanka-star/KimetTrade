@@ -518,29 +518,34 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                         <?php } ?>
                         </div>
                         <div class="col-12 col-sm-7 col-md-8 col-lg-9 col-xl-9">
-                            <div class="row mb-3 mt-3 mt-sm-0">
+                            <div class="row justify-content-between mb-3 mt-3 mt-sm-0">
                                 <div class="col-auto mt-1">
                                     <h5 class="card-title border-0 mt-0 mb-0 pb-0"><a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/"><?php if(false && $USER->IsAdmin()) { ?>#<?=$realtyObject->getId()?>, <?php } ?><?=($realtyObject->getTitle()->getValue() ? $realtyObject->getTitle()->getValue() : $realtyObject->getName())?></a></h5>
                                     <?php if($realtyObject->getShortAddr()->getValue()) { ?>
                                     <div class="card-address mb-2 text-secondary"><small><?=$realtyObject->getShortAddr()->getValue()?></small></div>
                                     <?php } ?>
                                 </div>
-                                <div class="col-auto">
-                                    <?php if($realtyObject->getAvgPrice()->getValue()) { ?><div class="p-3 pb-1 pt-1 bg-light rounded fs-6" style="line-height: 20px">
-                                        <div><small>Средняя цена,  руб.</small></div>
-                                        <div style="text-align: center">
-                                            <strong><?=number_format($realtyObject->getAvgPrice()->getValue(), 0, '.', ' ')?></strong>
-                                            <button class="btn btn-ajax-highcharts-modal" data-id="<?= $realtyObject->getId() ?>" data-type="object-avg-prices" data-bs-toggle="modal" data-bs-target="#ajaxHighchartsModal"><i class="bi bi-activity fs-6"></i></button>
-                                        </div>
-                                        </div><?php } ?>
-                                </div>
-                                <div class="col-auto">
-                                    <?php if($realtyObject->getAiRateMin()->getValue()) { ?>
-                                    <a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/" class="btn btn-sm btn-secondary" style="line-height: 20px">
-                                        <i class="bi bi-openai"></i> Есть AI оценка
-                                    </a>
+                                <div class="col-auto d-flex gap-2">
+                                    <div>
+                                        <a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/#block-comments-anchor" class="realty-comments" title="Комментарии" aria-label="Комментарии: <?=(int)$cntComments?>"><i class="bi bi-chat-dots" aria-hidden="true"></i><span><?=(int)$cntComments?></span></a>
+                                    </div>
+                                    <div>
+                                    <?php $hasPrice = (bool)$realtyObject->getAvgPrice()->getValue(); $hasAi = (bool)$realtyObject->getAiRateMin()->getValue(); ?>
+                                    <?php if($hasPrice || $hasAi) { ?>
+                                    <div class="realty-price-card">
+                                    <?php if($hasPrice) { ?>
+                                    <div class="rpc-head">
+                                    <span>Средняя цена, руб.</span>
+                                    <button class="btn btn-ajax-highcharts-modal rpc-chart" data-id="<?= $realtyObject->getId() ?>" data-type="object-avg-prices" data-bs-toggle="modal" data-bs-target="#ajaxHighchartsModal" title="Показать график изменения цены"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> График</button>
+                                    </div>
+                                    <div class="rpc-value"><?=number_format($realtyObject->getAvgPrice()->getValue(), 0, '.', ' ')?></div>
                                     <?php } ?>
-                                    <a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/#block-comments-anchor" class="d-block mt-2">Комментарии (<?=$cntComments?>)</a>
+                                    <?php if($hasAi) { ?>
+                                    <a href="<?=$cityObject->getUfUrl()?>object/<?=$realtyObject->getCode()?>/" class="rpc-ai"><span><i class="bi bi-openai" aria-hidden="true"></i> Есть AI оценка</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                                    <?php } ?>
+                                    </div>
+                                    <?php } ?>
+                                    </div>
                                 </div>
                             </div>
 
