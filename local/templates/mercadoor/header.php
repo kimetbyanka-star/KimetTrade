@@ -13,6 +13,8 @@ Asset::getInstance()->addJs("https://unpkg.com/@popperjs/core@2.0.0-rc.1");
 Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/js/pageactions.js");
 Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/js/reactivevalue.js");
 Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/js/ajax-component.js");
+Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/js/charts-theme.js");
+Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/css/charts.css");
 
 Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/js/grid/grid.js");
 Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/js/grid/grid.css");

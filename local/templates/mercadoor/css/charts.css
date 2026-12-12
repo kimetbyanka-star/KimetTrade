@@ -1,0 +1,11 @@
+/* Окно с графиком */
+#ajaxHighchartsModal .modal-content { border: 0; border-radius: 8px; box-shadow: 0 20px 48px -20px rgba(14, 55, 105, .45); }
+#ajaxHighchartsModal .modal-header { padding: 14px 20px; border-bottom: 1px solid #eef1f5; }
+#ajaxHighchartsModal .modal-title { font-size: 1rem; font-weight: 600; color: #1d2733; }
+#ajaxHighchartsModal .btn-close { opacity: .5; }
+#ajaxHighchartsModal .btn-close:hover { opacity: 1; }
+#ajaxHighchartsModal .modal-body { padding: 16px 20px 20px; }
+
+/* Контейнеры графиков */
+.highcharts-container { font-family: inherit !important; }
+.highcharts-tooltip-container { z-index: 1090 !important; }
