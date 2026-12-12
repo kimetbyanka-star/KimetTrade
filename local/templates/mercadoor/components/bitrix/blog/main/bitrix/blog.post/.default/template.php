@@ -358,3 +358,16 @@ else
 }
 ?>
 </div>
+<?php
+$structuredAuthor = $arResult["BlogUser"]["~ALIAS"] ?? '';
+if (!$structuredAuthor && !empty($arResult["Post"]["AUTHOR_ID"])) {
+    $structuredUser = \CUser::GetByID((int)$arResult["Post"]["AUTHOR_ID"])->Fetch();
+    $structuredAuthor = $structuredUser ? \Kimet\Trade\Helpers\System\User::getNameFromUserArray($structuredUser) : '';
+}
+echo \Kimet\Trade\Helpers\System\StructuredData::article('BlogPosting', [
+    'title' => $arResult["Post"]["TITLE"],
+    'description' => \Kimet\Trade\Helpers\System\StructuredData::text($arResult["Post"]["textFormated"] ?? ''),
+    'published' => \Kimet\Trade\Helpers\System\StructuredData::iso($arResult["Post"]["DATE_PUBLISH"]),
+    'author' => $structuredAuthor,
+]);
+?>

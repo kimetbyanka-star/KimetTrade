@@ -179,3 +179,9 @@ function getRateType($rate)
         <?php } ?>
     </div>
 </div>
+<?=\Kimet\Trade\Helpers\System\StructuredData::article('NewsArticle', [
+    'title' => $arResult["NAME"],
+    'description' => \Kimet\Trade\Helpers\System\StructuredData::text($arResult["PREVIEW_TEXT"] ?: $arResult["DETAIL_TEXT"]),
+    'published' => \Kimet\Trade\Helpers\System\StructuredData::iso($arResult["ACTIVE_FROM"] ?: $arResult["DATE_CREATE"]),
+    'modified' => \Kimet\Trade\Helpers\System\StructuredData::iso($arResult["TIMESTAMP_X"]),
+])?>

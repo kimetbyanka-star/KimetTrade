@@ -441,6 +441,7 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
         <?php } ?>
         <?php
         $step = 0;
+        $structuredItems = [];
         foreach($realtyObjectsCollection as $realtyObject) {
 
             $stat = $stats[$realtyObject->getId()];
@@ -603,7 +604,14 @@ $APPLICATION->SetPageProperty("description", "Актуальная статис�
                 </div>
             </div>
         <?php
+            $structuredItems[] = [
+                'name' => ($realtyObject->getTitle()->getValue() ? $realtyObject->getTitle()->getValue() : $realtyObject->getName()),
+                'url' => $cityObject->getUfUrl() . 'object/' . $realtyObject->getCode() . '/',
+            ];
             $step++;
+        }
+        if (!$isAjax && $structuredItems) {
+            echo \Kimet\Trade\Helpers\System\StructuredData::itemList($APPLICATION->GetTitle(), $structuredItems);
         }
         ?>
         <?php if(!$isAjax) { ?></div><?php } ?>

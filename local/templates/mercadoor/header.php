@@ -34,6 +34,7 @@ if (!empty($_GET['backurl'])) {
 <head>
 	<title><?$APPLICATION->ShowTitle()?></title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <?=\Kimet\Trade\Helpers\System\StructuredData::site()?>
     <link rel="canonical" href="https://<?=SITE_SERVER_NAME?><?=preg_replace("/\/nav\/page\-[0-9]+\//iu", "/", $APPLICATION->GetCurDir())?>" />
     <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
     <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">

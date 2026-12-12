@@ -41,3 +41,10 @@ $interval = new \Kimet\Trade\Helpers\System\DateInterval(new \Bitrix\Main\Type\D
         </div>
     </div>
 </article>
+<?=\Kimet\Trade\Helpers\System\StructuredData::article('DiscussionForumPosting', [
+    'title' => $arResult["NAME"],
+    'description' => \Kimet\Trade\Helpers\System\StructuredData::text($arResult["DETAIL_TEXT"] ?: $arResult["PREVIEW_TEXT"]),
+    'published' => \Kimet\Trade\Helpers\System\StructuredData::iso($arResult["DATE_CREATE"] ?: $arResult["TIMESTAMP_X"]),
+    'modified' => \Kimet\Trade\Helpers\System\StructuredData::iso($arResult["TIMESTAMP_X"]),
+    'author' => !empty($owner) ? \Kimet\Trade\Helpers\System\User::getNameFromUserArray($owner) : null,
+])?>
