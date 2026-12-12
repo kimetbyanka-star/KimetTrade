@@ -34,6 +34,13 @@ $aMenuLinks = Array(
         Array(),
         Array(),
         ""
+    ),
+    Array(
+        "Идеи",
+        "/content/ideas/",
+        Array(),
+        Array(),
+        ""
     )
 );
 ?>

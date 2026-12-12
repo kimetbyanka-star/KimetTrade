@@ -163,3 +163,25 @@ if ($arParams["TEMPLATE_THEME"] != "")
 }
 if ($arParams["TEMPLATE_THEME"] == "")
 	$arParams["TEMPLATE_THEME"] = "blue";
+
+/* Автор идеи: те же поля и алиас блога, что и в списке идей */
+$arResult["OWNER_USER"] = null;
+$ownerId = (int)($arResult["PROPERTIES"]["OWNER"]["VALUE"] ?? 0);
+if ($ownerId && \CModule::IncludeModule('blog')) {
+	$owner = \Bitrix\Main\UserTable::getList([
+		"select" => ["ID", "LOGIN", "NAME", "LAST_NAME", "SECOND_NAME", "PERSONAL_PHOTO", "BLOG_ALIAS" => "BLOG_USER.ALIAS"],
+		"filter" => ["ID" => $ownerId],
+		"runtime" => [
+			new \Bitrix\Main\ORM\Fields\Relations\Reference(
+				"BLOG_USER",
+				\Bitrix\Blog\Internals\BlogUserTable::class,
+				\Bitrix\Main\ORM\Query\Join::on("this.ID", "ref.USER_ID")
+			),
+		],
+	])->fetch();
+	if ($owner) {
+		$blogUser = \CBlogUser::GetList([], ["USER_ID" => $ownerId], false, false, ["ID", "USER_ID", "AVATAR"])->Fetch();
+		$owner["BLOG_AVATAR"] = $blogUser["AVATAR"] ?? null;
+		$arResult["OWNER_USER"] = $owner;
+	}
+}

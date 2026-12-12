@@ -19,7 +19,7 @@ $this->addExternalJs(SITE_TEMPLATE_PATH . '/js/ideas/status.js');
 ?>
 <?php
 $ownerId = (int)$arResult["PROPERTIES"]["OWNER"]["VALUE"];
-$owner = $ownerId ? \CUser::GetByID($ownerId)->Fetch() : null;
+$owner = $arResult["OWNER_USER"];
 $interval = new \Kimet\Trade\Helpers\System\DateInterval(new \Bitrix\Main\Type\DateTime($arResult["TIMESTAMP_X"]), new \Bitrix\Main\Type\DateTime());
 ?>
 <article class="idea-card idea-card-detail" id="<?=$this->GetEditAreaId($arResult['ID'])?>">
@@ -28,7 +28,7 @@ $interval = new \Kimet\Trade\Helpers\System\DateInterval(new \Bitrix\Main\Type\D
             <span class="idea-status<?= empty($arResult["PROPERTIES"]["STATUS"]["VALUE"]) ? ' d-none' : '' ?>" data-idea-status-label="<?=(int)$arResult["ID"]?>"><?=htmlspecialcharsbx((string)$arResult["PROPERTIES"]["STATUS"]["VALUE"])?></span>
         </div>
         <div class="idea-meta">
-            <?php if($owner && ($photo = \Kimet\Trade\Helpers\System\User::getPhoto($ownerId, 100, 100))) { ?><img class="idea-avatar" src="<?=$photo->getSrc()?>" alt=""><?php } ?>
+            <?php if($owner && ($photo = \Kimet\Trade\Helpers\System\User::getPhotoFromUserArray($owner, 100, 100))) { ?><img class="idea-avatar" src="<?=$photo->getSrc()?>" alt=""><?php } ?>
             <?php if($owner) { ?><a href="/blog/user/<?=$ownerId?>/"><?=htmlspecialcharsbx(\Kimet\Trade\Helpers\System\User::getNameFromUserArray($owner))?></a><?php } ?>
             <span><?=$interval->show()?></span>
         </div>
